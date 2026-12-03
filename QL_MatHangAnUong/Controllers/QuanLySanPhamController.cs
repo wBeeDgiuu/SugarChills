@@ -65,7 +65,7 @@ namespace QL_MatHangAnUong.Controllers
         {
             NapDanhSachLoai();
             ViewBag.Title = Ngu.S("SellerProd_ThemTitle");
-            return View(new SanPham { DangBan = true, SoLuongTon = 100 });
+            return View(new SanPham { DangBan = true, QuanLyTonKho = true, SoLuongTon = 100 });
         }
 
         // POST: /QuanLySanPham/Them
@@ -139,7 +139,9 @@ namespace QL_MatHangAnUong.Controllers
             sanPham.GiaKhuyenMai = sp.GiaKhuyenMai;
             sanPham.HinhAnh = sp.HinhAnh;
             sanPham.MoTa = sp.MoTa;
-            sanPham.SoLuongTon = sp.SoLuongTon;
+            sanPham.QuanLyTonKho = sp.QuanLyTonKho;
+            // Món pha chế: ô số lượng bị ẩn trên form nên giữ nguyên số đang lưu
+            if (sp.QuanLyTonKho) sanPham.SoLuongTon = sp.SoLuongTon;
             sanPham.DangBan = sp.DangBan;
             sanPham.NoiBat = sp.NoiBat;
 
@@ -329,8 +331,13 @@ namespace QL_MatHangAnUong.Controllers
             if (sp.GiaKhuyenMai.HasValue && sp.GiaKhuyenMai.Value > 0 && sp.GiaKhuyenMai.Value >= sp.Gia)
                 ModelState.AddModelError("GiaKhuyenMai", Ngu.S("SellerProd_GiaKMPhaiNhoHonGiaBan"));
 
-            // CHECK (SoLuongTon >= 0)
-            if (sp.SoLuongTon < 0)
+            // CHECK (SoLuongTon >= 0) — món không quản lý tồn kho thì bỏ qua lỗi của ô đang ẩn
+            if (!sp.QuanLyTonKho)
+            {
+                ModelState.Remove("SoLuongTon");
+                sp.SoLuongTon = Math.Max(0, sp.SoLuongTon);
+            }
+            else if (sp.SoLuongTon < 0)
                 ModelState.AddModelError("SoLuongTon", "Số lượng tồn không được âm.");
         }
 

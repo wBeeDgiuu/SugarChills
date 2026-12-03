@@ -28,7 +28,7 @@
             <div class="fw-bold" style="font-size:17px">@Model.TenSP</div>
             <div class="sc-text-muted small">
                 @(Model.LoaiSanPham != null ? Model.LoaiSanPham.TenLoai : "-") •
-                @DinhDang.Tien(giaBan) • @(string.Format(Resources.Strings.SellerProd_TonFormat, Model.SoLuongTon))
+                @DinhDang.Tien(giaBan) • @(Model.QuanLyTonKho ? string.Format(Resources.Strings.SellerProd_TonFormat, Model.SoLuongTon) : Resources.Strings.SellerProd_PhaChe)
             </div>
         </div>
     </div>

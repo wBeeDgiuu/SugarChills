@@ -529,6 +529,18 @@
   <data name="Detail_TamHet" xml:space="preserve">
     <value>Out of Stock</value>
   </data>
+  <data name="Detail_ConLaiFormat" xml:space="preserve">
+    <value>{0} left</value>
+  </data>
+  <data name="SellerProd_QuanLyTonKho" xml:space="preserve">
+    <value>Track stock</value>
+  </data>
+  <data name="SellerProd_QuanLyTonKhoHint" xml:space="preserve">
+    <value>Check for ready-made items (cakes). Uncheck for made-to-order drinks: stop selling them when ingredients run out.</value>
+  </data>
+  <data name="SellerProd_PhaChe" xml:space="preserve">
+    <value>Made to order</value>
+  </data>
   <data name="Detail_ChonSize" xml:space="preserve">
     <value>Choose Size</value>
   </data>

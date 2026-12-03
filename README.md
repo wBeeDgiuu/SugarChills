@@ -49,7 +49,8 @@ Trong `Secrets.config` điền `SmtpUser` (địa chỉ Gmail) và `SmtpPass` (*
 * Trạng thái đơn: Chờ xác nhận → Đã xác nhận → Đang giao → Hoàn thành; hoặc Đã hủy. Đơn Hoàn thành/Đã hủy không đổi nữa.
 * Đơn chuyển **Hoàn thành** thì tự đánh dấu **đã thanh toán** (`SoTienConLai = 0`).
 * Doanh thu chỉ tính đơn **Hoàn thành**.
-* Đặt hàng trừ tồn kho + cộng lượt bán; hủy đơn (khách hoặc người bán) hoàn lại.
+* Mỗi sản phẩm có tùy chọn **Quản lý tồn kho**: bật cho hàng làm sẵn (bánh), tắt cho món pha chế (hết nguyên liệu thì người bán chuyển sang Ngừng bán).
+* Đặt hàng cộng lượt bán và trừ tồn kho (chỉ với món có quản lý tồn kho); hủy đơn (khách hoặc người bán) hoàn lại đúng những gì đã cộng/trừ.
 * Đơn giá chốt tại thời điểm mua (lưu `TenSP`, `DonGia`, `TuyChon` trong chi tiết đơn).
 * Giá = giá bán (hoặc khuyến mãi) + phụ thu size (S 0 / M +6.000 / L +12.000) + topping. Freeship từ 150.000đ, ngược lại 15.000đ.
 

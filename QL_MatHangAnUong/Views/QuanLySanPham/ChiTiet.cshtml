@@ -52,7 +52,7 @@
                             }
                         </td>
                     </tr>
-                    <tr><th>@Resources.Strings.SellerProd_SoLuongTonLabel</th><td>@Model.SoLuongTon</td></tr>
+                    <tr><th>@Resources.Strings.SellerProd_SoLuongTonLabel</th><td>@(Model.QuanLyTonKho ? Model.SoLuongTon.ToString() : Resources.Strings.SellerProd_PhaChe)</td></tr>
                     <tr><th>@Resources.Strings.SellerProd_DaBanLabel</th><td>@Model.LuotBan</td></tr>
                     <tr>
                         <th>@Resources.Strings.Account_TrangThai</th>

@@ -105,14 +105,13 @@ namespace QL_MatHangAnUong.Controllers
                 return RedirectToAction("ChiTiet", new { id = id });
             }
 
-            // [NGHIEP VU] Neu doi sang Da huy -> hoan tra ton kho cho tung san pham
+            // [NGHIEP VU] Neu doi sang Da huy -> hoan tra ton kho va luot ban cho tung san pham
             if (trangThai == DonHang.DaHuy)
             {
                 foreach (var ct in dh.ChiTietDonHangs)
                 {
                     var sp = db.SanPhams.Find(ct.MaSP);
-                    if (sp != null)
-                        sp.SoLuongTon += ct.SoLuong;
+                    if (sp != null) sp.HoanKhiHuyDon(ct);
                 }
             }
 

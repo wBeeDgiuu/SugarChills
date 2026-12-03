@@ -4,7 +4,7 @@
 @{
     var sp = Model.SanPham;
     bool xemTruocNgungBan = ViewBag.XemTruocMonNgungBan == true;   // người bán xem trước món đang ẩn
-    bool coTheMua = sp.SoLuongTon > 0 && !xemTruocNgungBan;
+    bool coTheMua = sp.ConHang && !xemTruocNgungBan;
     int phanTramGiam = sp.Gia > 0 && sp.GiaBanThucTe < sp.Gia
         ? (int)Math.Round((sp.Gia - sp.GiaBanThucTe) / sp.Gia * 100m)
         : 0;
@@ -60,9 +60,13 @@
                     <div class="d-flex align-items-center gap-2 mb-2">
                         @Html.Action("Sao", "DanhGia", new { maSP = sp.MaSP })
                         <span class="sc-text-muted small">@(string.Format(Resources.Strings.Detail_DaBanFormat, sp.LuotBan))</span>
-                        @if (sp.SoLuongTon > 0)
+                        @if (sp.ConHang)
                         {
                             <span class="sc-badge badge-success">@Resources.Strings.Detail_ConHang</span>
+                            if (sp.QuanLyTonKho)
+                            {
+                                <span class="sc-text-muted small">@(string.Format(Resources.Strings.Detail_ConLaiFormat, sp.SoLuongTon))</span>
+                            }
                         }
                         else
                         {
@@ -214,7 +218,7 @@
                         <tr><th style="width:220px">@Resources.Strings.Detail_MaSanPham</th><td>SC@(sp.MaSP.ToString("D3"))</td></tr>
                         <tr><th>@Resources.Strings.Detail_Loai</th><td>@(sp.LoaiSanPham != null ? sp.LoaiSanPham.TenLoai : "-")</td></tr>
                         <tr><th>@Resources.Strings.Detail_GiaNiemYet</th><td>@DinhDang.Tien(sp.Gia)</td></tr>
-                        <tr><th>@Resources.Strings.Detail_TinhTrang</th><td>@(sp.SoLuongTon > 0 ? Resources.Strings.Detail_ConHang : Resources.Strings.Detail_TamHet)</td></tr>
+                        <tr><th>@Resources.Strings.Detail_TinhTrang</th><td>@(sp.ConHang ? Resources.Strings.Detail_ConHang : Resources.Strings.Detail_TamHet)</td></tr>
                         <tr><th>@Resources.Strings.Detail_DaBan</th><td>@(string.Format(Resources.Strings.Detail_LuotBanFormat, sp.LuotBan))</td></tr>
                     </tbody>
                 </table>

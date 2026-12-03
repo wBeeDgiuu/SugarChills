@@ -21,6 +21,7 @@ namespace QL_MatHangAnUong.Models
         public int SoLuong { get; set; }
         public decimal DonGia { get; set; }
         public string TuyChon { get; set; }
+        public bool DaTruKho { get; set; }
     
         public virtual DonHang DonHang { get; set; }
         public virtual SanPham SanPham { get; set; }

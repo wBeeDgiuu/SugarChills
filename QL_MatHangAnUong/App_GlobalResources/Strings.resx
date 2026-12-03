@@ -529,6 +529,18 @@
   <data name="Detail_TamHet" xml:space="preserve">
     <value>Tạm hết</value>
   </data>
+  <data name="Detail_ConLaiFormat" xml:space="preserve">
+    <value>Còn {0} phần</value>
+  </data>
+  <data name="SellerProd_QuanLyTonKho" xml:space="preserve">
+    <value>Quản lý tồn kho</value>
+  </data>
+  <data name="SellerProd_QuanLyTonKhoHint" xml:space="preserve">
+    <value>Tích cho hàng làm sẵn (bánh). Bỏ tích cho món pha chế: hết nguyên liệu thì chuyển sang Ngừng bán.</value>
+  </data>
+  <data name="SellerProd_PhaChe" xml:space="preserve">
+    <value>Pha chế</value>
+  </data>
   <data name="Detail_ChonSize" xml:space="preserve">
     <value>Chọn size</value>
   </data>

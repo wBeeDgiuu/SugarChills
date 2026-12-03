@@ -23,9 +23,17 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label" for="SoLuongTon">@Resources.Strings.SellerProd_SoLuongTonLabel</label>
-                    @Html.TextBoxFor(m => m.SoLuongTon, new { @class = "form-control", type = "number", min = 0 })
-                    @Html.ValidationMessageFor(m => m.SoLuongTon)
+                    <label class="sc-topping">
+                        @Html.CheckBoxFor(m => m.QuanLyTonKho)
+                        <span>@Resources.Strings.SellerProd_QuanLyTonKho</span>
+                    </label>
+                    <small class="sc-text-muted">@Resources.Strings.SellerProd_QuanLyTonKhoHint</small>
+
+                    <div id="khungTonKho" class="mt-2" style="@(Model.QuanLyTonKho ? "" : "display:none")">
+                        <label class="form-label" for="SoLuongTon">@Resources.Strings.SellerProd_SoLuongTonLabel</label>
+                        @Html.TextBoxFor(m => m.SoLuongTon, new { @class = "form-control", type = "number", min = 0 })
+                        @Html.ValidationMessageFor(m => m.SoLuongTon)
+                    </div>
                 </div>
 
                 <div class="col-md-6">

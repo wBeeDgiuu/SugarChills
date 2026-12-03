@@ -95,7 +95,16 @@
                                     <div class="sc-price-old" style="margin:0">@DinhDang.Tien(sp.Gia)</div>
                                 }
                             </td>
-                            <td class="text-center">@sp.SoLuongTon</td>
+                            <td class="text-center">
+                                @if (sp.QuanLyTonKho)
+                                {
+                                    @sp.SoLuongTon
+                                }
+                                else
+                                {
+                                    <span class="sc-text-muted small">@Resources.Strings.SellerProd_PhaChe</span>
+                                }
+                            </td>
                             <td class="text-center">
                                 @* Bấm vào nhãn trạng thái để đổi trạng thái kinh doanh (POST DoiTrangThaiKinhDoanh) *@
                                 @using (Html.BeginForm("DoiTrangThaiKinhDoanh", "QuanLySanPham", new { id = sp.MaSP }, FormMethod.Post, new { style = "display:inline" }))

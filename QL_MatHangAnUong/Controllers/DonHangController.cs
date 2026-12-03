@@ -81,9 +81,7 @@ namespace QL_MatHangAnUong.Controllers
             foreach (var ct in dh.ChiTietDonHangs)
             {
                 var sp = db.SanPhams.Find(ct.MaSP);
-                if (sp == null) continue;
-                sp.SoLuongTon += ct.SoLuong;
-                if (sp.LuotBan >= ct.SoLuong) sp.LuotBan -= ct.SoLuong;
+                if (sp != null) sp.HoanKhiHuyDon(ct);
             }
             db.SaveChanges();
 

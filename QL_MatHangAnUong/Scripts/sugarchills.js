@@ -226,6 +226,11 @@
             doc.readAsDataURL(file);
         });
 
+        /* ---------- Form sản phẩm: chỉ hiện ô số lượng tồn khi tích "Quản lý tồn kho" ---------- */
+        $(document).on("change", "#QuanLyTonKho", function () {
+            $("#khungTonKho").toggle(this.checked);
+        });
+
         /* ---------- 6c. Trang đặt hàng: chọn "Thanh toán bằng QR" -> hiện mã QR, đợi 10s rồi
            mô phỏng thanh toán thành công (số tiền về 0) và tự cập nhật/hoàn tất đơn hàng. ---------- */
         var demNguocQRTimer = null;

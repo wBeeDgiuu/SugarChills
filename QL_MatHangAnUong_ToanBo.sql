@@ -64,6 +64,7 @@ CREATE TABLE SanPham (
     NoiBat        BIT NOT NULL DEFAULT 0,
     NgayTao       DATETIME NOT NULL DEFAULT GETDATE(),
     LuotBan       INT NOT NULL DEFAULT 0 CHECK (LuotBan >= 0),
+    QuanLyTonKho  BIT NOT NULL DEFAULT 1,   -- 1: dem ton kho (banh lam san); 0: pha che, het nguyen lieu thi tat DangBan
     CONSTRAINT FK_SanPham_Loai FOREIGN KEY (MaLoai) REFERENCES LoaiSanPham(MaLoai),
     CONSTRAINT CK_SanPham_GiaKM CHECK (GiaKhuyenMai IS NULL OR GiaKhuyenMai = 0 OR GiaKhuyenMai < Gia)
 );
@@ -124,6 +125,7 @@ CREATE TABLE ChiTietDonHang (
     SoLuong  INT NOT NULL CHECK (SoLuong BETWEEN 1 AND 100),
     DonGia   DECIMAL(18,0) NOT NULL CHECK (DonGia >= 0),
     TuyChon  NVARCHAR(200) NULL,
+    DaTruKho BIT NOT NULL DEFAULT 1,        -- luc dat co tru SoLuongTon khong (huy don chi hoan kho khi = 1)
     CONSTRAINT FK_CT_DonHang FOREIGN KEY (MaDH) REFERENCES DonHang(MaDH) ON DELETE CASCADE,
     CONSTRAINT FK_CT_SanPham FOREIGN KEY (MaSP) REFERENCES SanPham(MaSP)
 );
@@ -232,6 +234,9 @@ INSERT INTO SanPham (MaSP, TenSP, MaLoai, Gia, GiaKhuyenMai, HinhAnh, MoTa, SoLu
 (25, N'Trân châu đường đen (phần)', 6, 10000, NULL, N'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=800&q=80', N'Một phần trân châu đường đen nấu mới.', 100, 1, 0, DATEADD(DAY, -26, GETDATE()), 420),
 (26, N'Khoai tây lắc phô mai', 6, 35000, NULL, N'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80', N'Khoai tây chiên giòn lắc bột phô mai.', 100, 1, 0, DATEADD(DAY, -27, GETDATE()), 150);
 SET IDENTITY_INSERT SanPham OFF;
+
+-- Chi banh ngot (MaLoai = 5) dem ton kho; cac mon con lai pha che khi khach dat
+UPDATE SanPham SET QuanLyTonKho = 0 WHERE MaLoai <> 5;
 
 -- NguoiDung (mat khau de dang van ban thuong nhu code hien tai)
 SET IDENTITY_INSERT NguoiDung ON;
@@ -395,6 +400,10 @@ INSERT INTO ChiTietDonHang (MaDH, MaSP, TenSP, SoLuong, DonGia, TuyChon) VALUES
 (1039, 10, N'Trà chanh giã tay', 3, 35000, N'Size M | Đường 30% | Đá 100%'),
 (1040, 18, N'Đá xay matcha đậu đỏ', 2, 59000, N'Size S | Đường 30% | Đá 50%'),
 (1040, 19, N'Kem tươi vani', 2, 35000, N'Size M | Đường 100% | Đá 50%');
+
+-- Don mau: mon pha che khong tru kho
+UPDATE ct SET DaTruKho = sp.QuanLyTonKho
+FROM ChiTietDonHang ct JOIN SanPham sp ON sp.MaSP = ct.MaSP;
 GO
 
 /* ===================== KIEM TRA ===================== */

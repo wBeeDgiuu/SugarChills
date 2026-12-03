@@ -33,6 +33,7 @@ namespace QL_MatHangAnUong.Models
         public bool NoiBat { get; set; }
         public System.DateTime NgayTao { get; set; }
         public int LuotBan { get; set; }
+        public bool QuanLyTonKho { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }

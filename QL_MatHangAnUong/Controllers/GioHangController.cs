@@ -482,7 +482,7 @@ namespace QL_MatHangAnUong.Controllers
                 .Where(i => i.MaSP == sp.MaSP && i.Khoa != khoaBoQua)
                 .Sum(i => (long)i.SoLuong);
             long soLuongYeuCau = soLuongTrongGio + soLuongThem;
-            if (soLuongYeuCau > sp.SoLuongTon)
+            if (!sp.DuHang(soLuongYeuCau))
                 return string.Format("Sản phẩm \"{0}\" chỉ còn {1} sản phẩm trong kho.", sp.TenSP, sp.SoLuongTon);
             return null;
         }
@@ -526,7 +526,7 @@ namespace QL_MatHangAnUong.Controllers
             foreach (var entry in soLuongTheoSanPham)
             {
                 SanPham sp;
-                if (sanPhams.TryGetValue(entry.Key, out sp) && sp.DangBan && entry.Value > sp.SoLuongTon)
+                if (sanPhams.TryGetValue(entry.Key, out sp) && sp.DangBan && !sp.DuHang(entry.Value))
                     canhBao.Add(string.Format("Sản phẩm \"{0}\" chỉ còn {1} sản phẩm trong kho.", sp.TenSP, sp.SoLuongTon));
             }
 
@@ -597,7 +597,7 @@ namespace QL_MatHangAnUong.Controllers
                         return false;
                     }
 
-                    if (entry.Value > sp.SoLuongTon)
+                    if (!sp.DuHang(entry.Value))
                     {
                         loi = string.Format("Sản phẩm \"{0}\" chỉ còn {1} sản phẩm trong kho.",
                             sp.TenSP, sp.SoLuongTon);
@@ -618,7 +618,8 @@ namespace QL_MatHangAnUong.Controllers
                         TenSP = sp.TenSP,
                         SoLuong = item.SoLuong,
                         DonGia = donGia,
-                        TuyChon = item.MoTaTuyChon
+                        TuyChon = item.MoTaTuyChon,
+                        DaTruKho = sp.QuanLyTonKho
                     });
                 }
 
@@ -661,9 +662,7 @@ namespace QL_MatHangAnUong.Controllers
 
                 foreach (var entry in soLuongTheoSanPham)
                 {
-                    var sp = sanPhams[entry.Key];
-                    sp.SoLuongTon -= (int)entry.Value;
-                    sp.LuotBan += (int)entry.Value;
+                    sanPhams[entry.Key].GhiNhanBan((int)entry.Value);
                 }
 
                 db.DonHangs.Add(dh);

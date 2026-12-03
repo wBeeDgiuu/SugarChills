@@ -16,6 +16,7 @@
           <Property Name="SoLuong" Type="int" Nullable="false" />
           <Property Name="DonGia" Type="decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="TuyChon" Type="nvarchar" MaxLength="200" />
+          <Property Name="DaTruKho" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="CuaHang">
           <Key>
@@ -129,6 +130,7 @@
           <Property Name="NoiBat" Type="bit" Nullable="false" />
           <Property Name="NgayTao" Type="datetime" Nullable="false" />
           <Property Name="LuotBan" Type="int" Nullable="false" />
+          <Property Name="QuanLyTonKho" Type="bit" Nullable="false" />
         </EntityType>
         <Association Name="FK_CT_DonHang">
           <End Role="DonHang" Type="Self.DonHang" Multiplicity="1">
@@ -259,6 +261,7 @@
           <Property Name="SoLuong" Type="Int32" Nullable="false" />
           <Property Name="DonGia" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="TuyChon" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DaTruKho" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="DonHang" Relationship="Self.FK_CT_DonHang" FromRole="ChiTietDonHang" ToRole="DonHang" />
           <NavigationProperty Name="SanPham" Relationship="Self.FK_CT_SanPham" FromRole="ChiTietDonHang" ToRole="SanPham" />
         </EntityType>
@@ -381,6 +384,7 @@
           <Property Name="NoiBat" Type="Boolean" Nullable="false" />
           <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="LuotBan" Type="Int32" Nullable="false" />
+          <Property Name="QuanLyTonKho" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK_CT_SanPham" FromRole="SanPham" ToRole="ChiTietDonHang" />
           <NavigationProperty Name="DanhGias" Relationship="Self.FK_DanhGia_SanPham" FromRole="SanPham" ToRole="DanhGia" />
           <NavigationProperty Name="LoaiSanPham" Relationship="Self.FK_SanPham_Loai" FromRole="SanPham" ToRole="LoaiSanPham" />
@@ -514,6 +518,7 @@
                 <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
                 <ScalarProperty Name="DonGia" ColumnName="DonGia" />
                 <ScalarProperty Name="TuyChon" ColumnName="TuyChon" />
+                <ScalarProperty Name="DaTruKho" ColumnName="DaTruKho" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -635,6 +640,7 @@
                 <ScalarProperty Name="NoiBat" ColumnName="NoiBat" />
                 <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
                 <ScalarProperty Name="LuotBan" ColumnName="LuotBan" />
+                <ScalarProperty Name="QuanLyTonKho" ColumnName="QuanLyTonKho" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
