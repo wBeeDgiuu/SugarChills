@@ -1630,4 +1630,115 @@
   <data name="ThongKe_ColKhach" xml:space="preserve">
     <value>Customer</value>
   </data>
+  <data name="Pay_ChuyenKhoanQR" xml:space="preserve">
+    <value>Bank transfer (QR code)</value>
+  </data>
+  <data name="Pay_ChuyenKhoanQRMoTaFormat" xml:space="preserve">
+    <value>After ordering you have {0} minutes to transfer. The order is confirmed automatically once the money arrives.</value>
+  </data>
+  <data name="Pay_ChuaCauHinh" xml:space="preserve">
+    <value>Bank transfer is not configured yet.</value>
+  </data>
+  <data name="Pay_TieuDe" xml:space="preserve">
+    <value>Transfer to complete your order</value>
+  </data>
+  <data name="Pay_NganHang" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Pay_SoTaiKhoan" xml:space="preserve">
+    <value>Account number</value>
+  </data>
+  <data name="Pay_ChuTaiKhoan" xml:space="preserve">
+    <value>Account holder</value>
+  </data>
+  <data name="Pay_SoTien" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Pay_NoiDung" xml:space="preserve">
+    <value>Transfer message</value>
+  </data>
+  <data name="Pay_LuuY" xml:space="preserve">
+    <value>Send the full amount with the exact message, otherwise the order cannot be confirmed.</value>
+  </data>
+  <data name="Pay_ConLai" xml:space="preserve">
+    <value>Time left:</value>
+  </data>
+  <data name="Pay_DangCho" xml:space="preserve">
+    <value>Waiting for the payment...</value>
+  </data>
+  <data name="Pay_KhongKiemTraDuoc" xml:space="preserve">
+    <value>Could not check the transaction, retrying...</value>
+  </data>
+  <data name="Pay_KiemTraNgay" xml:space="preserve">
+    <value>I have paid, check now</value>
+  </data>
+  <data name="Pay_ThanhToanNgay" xml:space="preserve">
+    <value>Pay now</value>
+  </data>
+  <data name="Pay_DonDaHuyFormat" xml:space="preserve">
+    <value>Order #{0} was cancelled. If you already sent money, please contact the shop for a refund.</value>
+  </data>
+  <data name="Pay_VuaNhanTienFormat" xml:space="preserve">
+    <value>Payment for order #{0} has just arrived, so it was not cancelled.</value>
+  </data>
+  <data name="Pay_ChiDuocHuy" xml:space="preserve">
+    <value>This order is waiting for payment and can only be cancelled.</value>
+  </data>
+  <data name="Pay_MaGiaoDich" xml:space="preserve">
+    <value>SePay transaction ID</value>
+  </data>
+  <data name="Pay_ConThieuFormat" xml:space="preserve">
+    <value>Received {0}, still short {1}. Please transfer the rest with the same message.</value>
+  </data>
+  <data name="Pay_DangCoDonChoFormat" xml:space="preserve">
+    <value>Order #{0} is still waiting for your transfer. Pay or cancel it first, or choose COD.</value>
+  </data>
+  <data name="Pay_DaTraKhongTuHuy" xml:space="preserve">
+    <value>This order is already paid, so you cannot cancel it yourself. Please contact the shop.</value>
+  </data>
+  <data name="Pay_DaHuyCanHoanFormat" xml:space="preserve">
+    <value>Order #{0} was cancelled. Amount to be refunded to the customer: {1}.</value>
+  </data>
+  <data name="Pay_QuanSeHoanFormat" xml:space="preserve">
+    <value>The shop will refund you {0}.</value>
+  </data>
+  <data name="Pay_DaHoanTien" xml:space="preserve">
+    <value>Refunded</value>
+  </data>
+  <data name="Pay_CanHoanFormat" xml:space="preserve">
+    <value>Refund {0} to the customer.</value>
+  </data>
+  <data name="Pay_XacNhanDaHoan" xml:space="preserve">
+    <value>Confirm you have sent the money back to the customer?</value>
+  </data>
+  <data name="Pay_DanhDauDaHoan" xml:space="preserve">
+    <value>Mark as refunded</value>
+  </data>
+  <data name="Pay_DaGhiNhanHoanFormat" xml:space="preserve">
+    <value>Refund recorded for order #{0}.</value>
+  </data>
+  <data name="Pay_KiemTraTienMuon" xml:space="preserve">
+    <value>Check for a late payment</value>
+  </data>
+  <data name="Pay_TimThayTienFormat" xml:space="preserve">
+    <value>Found {0} sent for this cancelled order. It needs to be refunded.</value>
+  </data>
+  <data name="Pay_ChuaThayTien" xml:space="preserve">
+    <value>No transfer found for this order.</value>
+  </data>
+  <data name="Pay_SoDonCanHoanFormat" xml:space="preserve">
+    <value>{0} order(s) waiting for a refund:</value>
+  </data>
+  <data name="Pay_NhanCanHoan" xml:space="preserve">
+    <value>Refund due</value>
+  </data>
+  <data name="SellerOrder_KhongDuocDiLui" xml:space="preserve">
+    <value>An order cannot go back to an earlier status.</value>
+  </data>
+  <data name="SellerOrder_DonVuaThayDoiFormat" xml:space="preserve">
+    <value>Order #{0} has just changed, please check its status.</value>
+  </data>
+  <data name="SellerProd_TonDaThayDoiFormat" xml:space="preserve">
+    <value>Stock changed while you were editing (now {0}). Enter the quantity again and save.</value>
+  </data>
 </root>

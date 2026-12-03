@@ -22,6 +22,10 @@ Copy `Secrets.config.example` → `Secrets.config` rồi điền Client ID/Secre
 Trong `Secrets.config` điền `SmtpUser` (địa chỉ Gmail) và `SmtpPass` (**App Password** 16 ký tự: bật xác minh 2 bước rồi tạo tại myaccount.google.com/apppasswords — không dùng mật khẩu Gmail thường). Chưa điền thì trang quên mật khẩu báo "chưa cấu hình gửi mã".
 `Secrets.config` đã bị git bỏ qua — **không commit, và xóa file này trước khi nén nộp bài.**
 
+### Thanh toán chuyển khoản (SePay)
+
+Trong `Secrets.config` điền `SePayApiToken`, `SePaySoTaiKhoan`, `SePayNganHang` (xem `Secrets.config.example`; chi tiết ở `KE_HOACH_SEPAY.md`). Web chạy trên máy nên tự hỏi API của SePay thay vì nhận webhook. Chưa điền thì chỉ đặt được COD.
+
 ### Tài khoản dùng thử
 
 | Vai trò | Email | Mật khẩu |
@@ -38,8 +42,8 @@ Trong `Secrets.config` điền `SmtpUser` (địa chỉ Gmail) và `SmtpPass` (*
 
 **Khách hàng (Customer):**
 * Đăng ký / đăng nhập (email hoặc Google/Facebook) / quên mật khẩu bằng **mã OTP gửi qua email**.
-* Chọn size, đường, đá, topping; mã giảm giá; phí giao hàng; đặt hàng (COD / QR).
-* Xem đơn của mình, tự hủy khi còn **Chờ xác nhận** (tồn kho được hoàn lại), **in hóa đơn**.
+* Chọn size, đường, đá, topping; mã giảm giá; phí giao hàng; đặt hàng (COD / chuyển khoản QR qua SePay).
+* Xem đơn của mình, tự hủy khi còn **Chờ thanh toán**, hoặc **Chờ xác nhận** mà chưa trả tiền (tồn kho được hoàn lại), **in hóa đơn**. Đơn đã trả tiền muốn hủy thì liên hệ quán.
 * **Đánh giá sản phẩm**: chỉ khi đã mua và có đơn **Hoàn thành** chứa món đó; mỗi món đánh giá **một lần**.
 
 **Người bán (Seller):** thống kê doanh thu, quản lý sản phẩm, loại, đơn hàng (đổi trạng thái, in hóa đơn), khuyến mãi, **đánh giá** (xem/xóa), tin nhắn liên hệ.
@@ -47,6 +51,9 @@ Trong `Secrets.config` điền `SmtpUser` (địa chỉ Gmail) và `SmtpPass` (*
 ### Quy tắc nghiệp vụ chính
 
 * Trạng thái đơn: Chờ xác nhận → Đã xác nhận → Đang giao → Hoàn thành; hoặc Đã hủy. Đơn Hoàn thành/Đã hủy không đổi nữa.
+* Đơn chuyển khoản bắt đầu ở **Chờ thanh toán**: SePay báo đủ tiền thì sang Chờ xác nhận (đã thanh toán); quá 15 phút chưa đủ tiền thì hủy và hoàn kho. Người bán chỉ có thể hủy đơn đang chờ. Mỗi khách có tối đa một đơn đang chờ.
+* Người bán chỉ chuyển trạng thái **đi tới** hoặc hủy, không đi lùi.
+* Hủy đơn đã trả tiền, chuyển thừa hoặc chuyển thiếu thì đơn ghi **số tiền cần hoàn**; người bán chuyển trả rồi bấm "Đánh dấu đã hoàn tiền".
 * Đơn chuyển **Hoàn thành** thì tự đánh dấu **đã thanh toán** (`SoTienConLai = 0`).
 * Doanh thu chỉ tính đơn **Hoàn thành**.
 * Mỗi sản phẩm có tùy chọn **Quản lý tồn kho**: bật cho hàng làm sẵn (bánh), tắt cho món pha chế (hết nguyên liệu thì người bán chuyển sang Ngừng bán).
@@ -63,7 +70,7 @@ QL_MatHangAnUong/
 ├─ Controllers/   BaseController, Home, SanPham, GioHang, DonHang, TaiKhoan, HoaDon, DanhGia, CuaHang, NgonNgu,
 │                 QuanLySanPham, QuanLyLoai, QuanLyDonHang, QuanLyKhuyenMai, QuanLyDanhGia, QuanLyLienLac, ThongKe
 ├─ Filters/       PhanQuyenAttribute  ([KiemTraDangNhap], [KiemTraNguoiBan])
-├─ Helpers/       DinhDang (tiền/ngày), Ngu (chuỗi đa ngôn ngữ), PhienLamViec, DangNhapMangXaHoi (OAuth)
+├─ Helpers/       DinhDang (tiền/ngày), Ngu (chuỗi đa ngôn ngữ), PhienLamViec, DangNhapMangXaHoi (OAuth), GuiMail, SePay, XuLyDonHang
 ├─ Models/        QL_MatHangAnUong.edmx (EF6 Database First), ViewModels/, GioHang.cs (giỏ trong Session)
 ├─ App_GlobalResources/  Strings.resx (vi), Strings.en.resx
 ├─ Views/ , Scripts/ , Content/
@@ -96,13 +103,15 @@ Bảng `LienLacs` và `DanhGia` được tạo bằng SQL và đã Update Model 
 | Đơn Hoàn thành cũ hiện "Chưa thanh toán" | Chạy: `UPDATE DonHang SET DaThanhToan = 1, SoTienConLai = 0 WHERE TrangThai = N'Hoàn thành'` |
 | Vào `/QuanLy...` bị đá sang "Không có quyền" | Đăng nhập bằng `seller@sugarchills.vn` |
 | Trang quên mật khẩu báo "chưa cấu hình" / không nhận được mail | Điền `SmtpUser`, `SmtpPass` (App Password) trong `Secrets.config`; kiểm tra hòm thư Spam |
+| `EntityCommandExecutionException`, `Invalid column name ...` | Database cũ: chạy đoạn nâng cấp ở `KE_HOACH_SEPAY.md` hoặc chạy lại `QL_MatHangAnUong_ToanBo.sql` |
+| Lựa chọn chuyển khoản bị khóa | Điền các key `SePay...` trong `Secrets.config` rồi chạy lại web |
 | Mở `.edmx` báo `TYPE_E_LIBNOTREGISTERED` | Repair/Update Visual Studio 2022 |
 
 ---
 
 ## 6. Hướng phát triển
 
-Băm mật khẩu · quên mật khẩu bằng liên kết token · email xác nhận đơn · upload ảnh sản phẩm từ máy · cổng thanh toán thật · unit test.
+Băm mật khẩu · quên mật khẩu bằng liên kết token · email xác nhận đơn · upload ảnh sản phẩm từ máy · webhook SePay khi deploy · unit test.
 
 ## 7. Nhóm thực hiện
 

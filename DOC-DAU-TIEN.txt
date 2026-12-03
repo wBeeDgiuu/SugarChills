@@ -29,4 +29,6 @@ LUU Y:
     Secrets.config roi dien ma. XOA Secrets.config truoc khi nen nop bai.
   - Quen mat khau dung ma OTP gui qua email: dien SmtpUser (Gmail) + SmtpPass
     (App Password 16 ky tu) trong Secrets.config, xem Secrets.config.example.
+  - Thanh toan chuyen khoan (SePay) la tuy chon: dien cac key SePay... trong
+    Secrets.config. Chua dien thi chi dat duoc COD.
   - Xem README.md de biet chuc nang, cau truc va quy tac nghiep vu.

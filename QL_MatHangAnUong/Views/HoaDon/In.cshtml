@@ -93,9 +93,17 @@
                 <div>Hình thức: <strong>@Model.HinhThucThanhToan</strong></div>
                 <div>Trạng thái đơn: <strong>@Model.TrangThai</strong></div>
                 <div>
-                    @if (Model.DaThanhToan)
+                    @if (daHuy && Model.SoTienCanHoan > 0)
+                    {
+                        <span class="tag warn">Chờ hoàn tiền</span>
+                    }
+                    else if (Model.DaThanhToan)
                     {
                         <span class="tag">Đã thanh toán</span>
+                    }
+                    else if (Model.DaHoanTienXong)
+                    {
+                        <span class="tag">Đã hoàn tiền</span>
                     }
                     else
                     {

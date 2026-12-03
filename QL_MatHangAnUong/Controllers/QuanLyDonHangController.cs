@@ -58,6 +58,10 @@ namespace QL_MatHangAnUong.Controllers
             ViewBag.SoHoanThanh  = db.DonHangs.Count(d => d.TrangThai == DonHang.HoanThanh);
             ViewBag.SoDaHuy      = db.DonHangs.Count(d => d.TrangThai == DonHang.DaHuy);
 
+            // Don quan dang no tien khach (huy don da tra, chuyen thua, chuyen thieu...)
+            ViewBag.DonCanHoan = db.DonHangs.Where(d => d.SoTienCanHoan > 0)
+                                            .OrderBy(d => d.MaDH).Select(d => d.MaDH).ToList();
+
             ViewBag.TrangThaiDangChon = trangThai ?? "Tat ca";
             ViewBag.TuKhoa  = tuKhoa;
             ViewBag.TuNgay  = tuNgay;
@@ -85,10 +89,7 @@ namespace QL_MatHangAnUong.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult CapNhatTrangThai(int id, string trangThai, string quayVe)
         {
-            // Include ChiTietDonHangs de co the hoan tra ton kho khi huy don
-            var dh = db.DonHangs
-                .Include(d => d.ChiTietDonHangs)
-                .FirstOrDefault(d => d.MaDH == id);
+            var dh = db.DonHangs.Find(id);
             if (dh == null) return HttpNotFound(Ngu.S("Order_KhongTimThayDonHang"));
 
             if (!DonHang.CacTrangThai.Contains(trangThai))
@@ -105,27 +106,67 @@ namespace QL_MatHangAnUong.Controllers
                 return RedirectToAction("ChiTiet", new { id = id });
             }
 
-            // [NGHIEP VU] Neu doi sang Da huy -> hoan tra ton kho va luot ban cho tung san pham
-            if (trangThai == DonHang.DaHuy)
+            // [NGHIEP VU] Chi di toi theo luong xu ly; don cho chuyen khoan chi huy duoc
+            if (!dh.TrangThaiCoTheChon.Contains(trangThai))
             {
-                foreach (var ct in dh.ChiTietDonHangs)
+                ThongBao(Ngu.S(dh.TrangThai == DonHang.ChoThanhToan
+                    ? "Pay_ChiDuocHuy" : "SellerOrder_KhongDuocDiLui"), "warning");
+                return RedirectToAction("ChiTiet", new { id = id });
+            }
+
+            if (trangThai == dh.TrangThai) return QuayVe(id, quayVe);
+
+            if (dh.TrangThai == DonHang.ChoThanhToan)
+            {
+                // Hoi SePay lan cuoi: tien da vao du thi xac nhan thay vi huy
+                if (XuLyDonHang.HuyDonCho(id) == KetQuaThanhToan.DaThanhToan)
                 {
-                    var sp = db.SanPhams.Find(ct.MaSP);
-                    if (sp != null) sp.HoanKhiHuyDon(ct);
+                    ThongBao(string.Format(Ngu.S("Pay_VuaNhanTienFormat"), id), "warning");
+                    return QuayVe(id, quayVe);
                 }
             }
-
-            // [NGHIEP VU] Hoan thanh = da giao + da thu du tien (COD thu luc giao) -> danh dau da thanh toan
-            if (trangThai == DonHang.HoanThanh)
+            else if (!XuLyDonHang.DoiTrangThai(id, dh.TrangThai, trangThai))
             {
-                dh.DaThanhToan = true;
-                dh.SoTienConLai = 0;
+                ThongBao(string.Format(Ngu.S("SellerOrder_DonVuaThayDoiFormat"), id), "warning");
+                return QuayVe(id, quayVe);
             }
 
-            dh.TrangThai = trangThai;
-            db.SaveChanges();
-            ThongBao(string.Format(Ngu.S("SellerOrder_DaChuyenSangFormat"), id, trangThai));
+            db.Entry(dh).Reload();
+            if (dh.TrangThai == DonHang.DaHuy && dh.SoTienCanHoan > 0)
+                ThongBao(string.Format(Ngu.S("Pay_DaHuyCanHoanFormat"), id, DinhDang.Tien(dh.SoTienCanHoan)), "warning");
+            else
+                ThongBao(string.Format(Ngu.S("SellerOrder_DaChuyenSangFormat"), id, trangThai));
 
+            return QuayVe(id, quayVe);
+        }
+
+        /// <summary>Nguoi ban da chuyen tien tra lai khach (lam tay ben ngoai web).</summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DaHoanTien(int id)
+        {
+            if (XuLyDonHang.GhiNhanDaHoanTien(id))
+                ThongBao(string.Format(Ngu.S("Pay_DaGhiNhanHoanFormat"), id));
+            return RedirectToAction("ChiTiet", new { id = id });
+        }
+
+        /// <summary>Don chuyen khoan da huy: hoi SePay xem tien co den muon khong.</summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult KiemTraTienMuon(int id)
+        {
+            var soTien = XuLyDonHang.TimTienDenMuon(id);
+            if (soTien == null)
+                ThongBao(Ngu.S("Pay_KhongKiemTraDuoc"), "danger");
+            else if (soTien.Value > 0)
+                ThongBao(string.Format(Ngu.S("Pay_TimThayTienFormat"), DinhDang.Tien(soTien.Value)), "warning");
+            else
+                ThongBao(Ngu.S("Pay_ChuaThayTien"), "info");
+            return RedirectToAction("ChiTiet", new { id = id });
+        }
+
+        private ActionResult QuayVe(int id, string quayVe)
+        {
             if (quayVe == "chitiet") return RedirectToAction("ChiTiet", new { id = id });
             return RedirectToAction("Index");
         }

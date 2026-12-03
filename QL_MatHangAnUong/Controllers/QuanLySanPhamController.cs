@@ -108,6 +108,7 @@ namespace QL_MatHangAnUong.Controllers
             if (sp == null) return HttpNotFound(Ngu.S("SellerProd_KhongTimThaySP"));
 
             NapDanhSachLoai(sp.MaLoai);
+            ViewBag.TonBanDau = sp.SoLuongTon;
             ViewBag.Title = Ngu.S("SellerProd_SuaTitle");
             return View(sp);
         }
@@ -115,8 +116,9 @@ namespace QL_MatHangAnUong.Controllers
         // POST: /QuanLySanPham/Sua/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Sua(SanPham sp, HttpPostedFileBase anhTaiLen, string chonAnh)
+        public ActionResult Sua(SanPham sp, HttpPostedFileBase anhTaiLen, string chonAnh, int? tonBanDau)
         {
+            ViewBag.TonBanDau = tonBanDau;
             XuLyHinhAnh(sp, anhTaiLen, chonAnh);
             KiemTraNghiepVu(sp);
 
@@ -140,8 +142,21 @@ namespace QL_MatHangAnUong.Controllers
             sanPham.HinhAnh = sp.HinhAnh;
             sanPham.MoTa = sp.MoTa;
             sanPham.QuanLyTonKho = sp.QuanLyTonKho;
-            // Món pha chế: ô số lượng bị ẩn trên form nên giữ nguyên số đang lưu
-            if (sp.QuanLyTonKho) sanPham.SoLuongTon = sp.SoLuongTon;
+            // Món pha chế: ô số lượng bị ẩn trên form nên giữ nguyên số đang lưu.
+            // Người bán không sửa ô này thì cũng giữ nguyên, để không ghi đè số vừa bị đơn mới trừ.
+            if (sp.QuanLyTonKho && sp.SoLuongTon != tonBanDau)
+            {
+                if (tonBanDau.HasValue && sanPham.SoLuongTon != tonBanDau.Value)
+                {
+                    ModelState.AddModelError("SoLuongTon",
+                        string.Format(Ngu.S("SellerProd_TonDaThayDoiFormat"), sanPham.SoLuongTon));
+                    ViewBag.TonBanDau = sanPham.SoLuongTon;
+                    NapDanhSachLoai(sp.MaLoai);
+                    ViewBag.Title = Ngu.S("SellerProd_SuaTitle");
+                    return View(sp);
+                }
+                sanPham.SoLuongTon = sp.SoLuongTon;
+            }
             sanPham.DangBan = sp.DangBan;
             sanPham.NoiBat = sp.NoiBat;
 

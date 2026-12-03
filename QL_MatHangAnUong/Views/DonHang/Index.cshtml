@@ -79,7 +79,13 @@
                         <a href="@Url.Action("ChiTiet", new { id = dh.MaDH })" class="btn btn-sc-soft btn-sm">
                             <i class="bi bi-eye"></i> @Resources.Strings.Order_XemChiTiet
                         </a>
-                        @if (dh.TrangThai == DonHang.ChoXacNhan)
+                        @if (dh.TrangThai == DonHang.ChoThanhToan)
+                        {
+                            <a href="@Url.Action("ThanhToan", new { id = dh.MaDH })" class="btn btn-sc btn-sm">
+                                <i class="bi bi-qr-code"></i> @Resources.Strings.Pay_ThanhToanNgay
+                            </a>
+                        }
+                        @if (dh.KhachDuocHuy)
                         {
                             using (Html.BeginForm("HuyDon", "DonHang", FormMethod.Post,
                                 new { @class = "can-xac-nhan d-inline", data_hoi = Resources.Strings.Order_XacNhanHuyDon }))

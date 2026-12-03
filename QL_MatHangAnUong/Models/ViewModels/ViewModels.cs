@@ -155,10 +155,6 @@ namespace QL_MatHangAnUong.Models.ViewModels
         [Display(Name = "Hình thức thanh toán")]
         public string HinhThucThanhToan { get; set; }
 
-        /// <summary>true khi khách chọn QR và JS xác nhận đã "quét mã" xong (mô phỏng cổng thanh toán).</summary>
-        [Display(Name = "Đã thanh toán qua QR")]
-        public bool DaThanhToanQR { get; set; }
-
         // Thông tin hiển thị lại ở cột tóm tắt đơn hàng
         public GioHang GioHang { get; set; }
         public decimal TienGiam { get; set; }

@@ -42,6 +42,9 @@ namespace QL_MatHangAnUong.Controllers
 
             ViewBag.NguoiDungHienTai = NguoiDungHienTai;
 
+            // Đơn chuyển khoản quá hạn phải trả hàng về kho, dù khách đang xem trang nào
+            if (!filterContext.IsChildAction) XuLyDonHang.XuLyDonQuaHan();
+
             // Menu loại sản phẩm: lấy từ DB thay vì KhoDuLieu
             ViewBag.MenuLoai = db.LoaiSanPhams
                 .Where(l => l.HienThi)

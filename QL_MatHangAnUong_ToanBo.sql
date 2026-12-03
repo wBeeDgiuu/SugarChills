@@ -111,9 +111,12 @@ CREATE TABLE DonHang (
     TongTien           DECIMAL(18,0) NOT NULL DEFAULT 0,
     MaGiamGiaApDung    NVARCHAR(50) NULL,
     TrangThai          NVARCHAR(50) NOT NULL DEFAULT N'Chờ xác nhận'
-                       CHECK (TrangThai IN (N'Chờ xác nhận', N'Đã xác nhận', N'Đang giao', N'Hoàn thành', N'Đã hủy')),
+                       CONSTRAINT CK_DonHang_TrangThai
+                       CHECK (TrangThai IN (N'Chờ thanh toán', N'Chờ xác nhận', N'Đã xác nhận', N'Đang giao', N'Hoàn thành', N'Đã hủy')),
     DaThanhToan        BIT NOT NULL DEFAULT 0,
     SoTienConLai       DECIMAL(18,0) NOT NULL DEFAULT 0,
+    MaGiaoDichSePay    NVARCHAR(64) NULL,   -- id giao dich SePay da ghi nhan cho don
+    SoTienCanHoan      DECIMAL(18,0) NOT NULL DEFAULT 0 CHECK (SoTienCanHoan >= 0),   -- tien quan con no khach
     CONSTRAINT FK_DonHang_NguoiDung FOREIGN KEY (MaND) REFERENCES NguoiDung(MaND)
 );
 

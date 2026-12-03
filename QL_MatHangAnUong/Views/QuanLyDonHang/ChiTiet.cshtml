@@ -95,12 +95,23 @@
                                 {
                                     <span class="sc-badge badge-success">Đã thanh toán</span>
                                 }
-                                else
+                                else if (Model.TrangThai != DonHang.DaHuy)
                                 {
                                     <span>Còn thu @DinhDang.Tien(Model.SoTienConLai)</span>
                                 }
+                                else
+                                {
+                                    <span class="sc-text-muted">@(Model.DaHoanTienXong ? Resources.Strings.Pay_DaHoanTien : "-")</span>
+                                }
                             </td>
                         </tr>
+                        @if (!string.IsNullOrEmpty(Model.MaGiaoDichSePay))
+                        {
+                            <tr>
+                                <td colspan="3" class="text-end sc-text-muted">@Resources.Strings.Pay_MaGiaoDich</td>
+                                <td class="text-end small">@Model.MaGiaoDichSePay</td>
+                            </tr>
+                        }
                     </tfoot>
                 </table>
             </div>
@@ -126,6 +137,31 @@
             }
         </div>
 
+        @if (Model.SoTienCanHoan > 0)
+        {
+            <div class="sc-panel mb-3">
+                <div class="sc-alert sc-alert-warning">@(string.Format(Resources.Strings.Pay_CanHoanFormat, DinhDang.Tien(Model.SoTienCanHoan)))</div>
+                @using (Html.BeginForm("DaHoanTien", "QuanLyDonHang", FormMethod.Post,
+                    new { @class = "can-xac-nhan", data_hoi = Resources.Strings.Pay_XacNhanDaHoan }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.MaDH" />
+                    <button type="submit" class="btn btn-sc w-100 mt-2">@Resources.Strings.Pay_DanhDauDaHoan</button>
+                }
+            </div>
+        }
+        else if (Model.CoTheKiemTraTienMuon)
+        {
+            <div class="sc-panel mb-3">
+                @using (Html.BeginForm("KiemTraTienMuon", "QuanLyDonHang", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.MaDH" />
+                    <button type="submit" class="btn btn-sc-outline w-100">@Resources.Strings.Pay_KiemTraTienMuon</button>
+                }
+            </div>
+        }
+
         <div class="sc-panel">
             <h5 class="mb-3">@Resources.Strings.SellerOrder_CapNhatTrangThai</h5>
 
@@ -145,7 +181,7 @@
                     <input type="hidden" name="quayVe" value="chitiet" />
 
                     <select name="trangThai" class="form-select mb-2">
-                        @foreach (var tt in DonHang.CacTrangThai)
+                        @foreach (var tt in Model.TrangThaiCoTheChon)
                         {
                             <option value="@tt" selected="@(Model.TrangThai == tt)">@tt</option>
                         }

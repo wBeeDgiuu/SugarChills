@@ -1,5 +1,8 @@
 ﻿@using QL_MatHangAnUong.Helpers
 @model QL_MatHangAnUong.Models.ViewModels.DatHangViewModel
+@{
+    bool coChuyenKhoan = ViewBag.SePaySanSang == true;
+}
 
 <div class="container pb-5">
     <div class="sc-breadcrumb">
@@ -15,7 +18,6 @@
     @using (Html.BeginForm("ThanhToan", "GioHang", FormMethod.Post))
     {
         @Html.AntiForgeryToken()
-        @Html.HiddenFor(m => m.DaThanhToanQR, new { id = "DaThanhToanQR" })
 
         <div class="row g-4">
             <!-- ============ THÔNG TIN GIAO HÀNG ============ -->
@@ -86,26 +88,18 @@
                             <small class="sc-text-muted">@Resources.Strings.Checkout_CODMoTa</small></span>
                     </label>
                     <label class="sc-topping">
-                        @Html.RadioButtonFor(m => m.HinhThucThanhToan, "QR", new { id = "ttQR" })
+                        @Html.RadioButtonFor(m => m.HinhThucThanhToan, "QR",
+                            coChuyenKhoan ? (object)new { id = "ttQR" } : new { id = "ttQR", disabled = "disabled" })
                         <span>
-                            <strong>Thanh toán bằng mã QR</strong><br />
-                            <small class="sc-text-muted">Quét mã VietQR để chuyển khoản đúng số tiền</small>
+                            <strong>@Resources.Strings.Pay_ChuyenKhoanQR</strong><br />
+                            <small class="sc-text-muted">
+                                @(coChuyenKhoan
+                                    ? string.Format(Resources.Strings.Pay_ChuyenKhoanQRMoTaFormat, QL_MatHangAnUong.Models.DonHang.SoPhutChoThanhToan)
+                                    : Resources.Strings.Pay_ChuaCauHinh)
+                            </small>
                         </span>
                     </label>
                     @Html.ValidationMessageFor(m => m.HinhThucThanhToan)
-
-                    <div id="khungThanhToanQR" class="sc-panel mt-3 text-center" style="display:none;background:var(--sc-bg-soft,#fff7f9)">
-                        <h6 class="mb-2"><i class="bi bi-qr-code"></i> Quét mã để thanh toán</h6>
-                        <img id="anhMaQR" src="https://img.vietqr.io/image/970436-0123456789-compact2.png?amount=@((long)Model.TongTien)&addInfo=@Uri.EscapeDataString("SugarChills - " + Model.TenNguoiNhan)&accountName=SUGARCHILLS"
-                             alt="Mã QR thanh toán SugarChills" style="width:220px;height:220px;border-radius:12px;border:1px solid var(--sc-line)" />
-                        <div class="small sc-text-muted mt-2">
-                            SugarChills - 0123456789 - Vietcombank<br />
-                            Số tiền cần thanh toán: <strong id="soTienCanTT" data-goc="@DinhDang.Tien(Model.TongTien)">@DinhDang.Tien(Model.TongTien)</strong>
-                        </div>
-                        <div id="trangThaiQR" class="mt-2 fw-bold" style="color:var(--sc-primary,#E8517F)">
-                            <i class="bi bi-hourglass-split"></i> Đang chờ xác nhận thanh toán... <span id="demNguocQR">10</span>s
-                        </div>
-                    </div>
                 </div>
             </div>
 

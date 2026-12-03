@@ -108,7 +108,7 @@
                         }
                     </span>
                 </div>
-                @if (!Model.DaThanhToan)
+                @if (!Model.DaThanhToan && !daHuy)
                 {
                     <div class="sc-summary-row">
                         <span class="sc-text-muted">Còn phải thu</span>
@@ -121,7 +121,31 @@
                     <span>@DinhDang.Tien(Model.TongTien)</span>
                 </div>
 
-                @if (Model.TrangThai == DonHang.ChoXacNhan)
+                @if (Model.TrangThai == DonHang.ChoThanhToan)
+                {
+                    <a href="@Url.Action("ThanhToan", "DonHang", new { id = Model.MaDH })" class="btn btn-sc w-100 mt-3">
+                        <i class="bi bi-qr-code"></i> @Resources.Strings.Pay_ThanhToanNgay
+                    </a>
+                }
+
+                @if (Model.SoTienCanHoan > 0)
+                {
+                    <div class="sc-alert sc-alert-warning mt-3">@(string.Format(Resources.Strings.Pay_QuanSeHoanFormat, DinhDang.Tien(Model.SoTienCanHoan)))</div>
+                }
+                else if (Model.DaHoanTienXong)
+                {
+                    <div class="sc-alert sc-alert-info mt-3">@Resources.Strings.Pay_DaHoanTien</div>
+                }
+
+                @if (Model.TrangThai == DonHang.ChoXacNhan && Model.DaThanhToan)
+                {
+                    <div class="small sc-text-muted mt-3">
+                        @Resources.Strings.Pay_DaTraKhongTuHuy
+                        <a href="@Url.Action("LienHe", "Home")">@Resources.Strings.Common_LienHe</a>
+                    </div>
+                }
+
+                @if (Model.KhachDuocHuy)
                 {
                     using (Html.BeginForm("HuyDon", "DonHang", FormMethod.Post,
                         new { @class = "can-xac-nhan", data_hoi = Resources.Strings.Order_XacNhanHuyDon }))

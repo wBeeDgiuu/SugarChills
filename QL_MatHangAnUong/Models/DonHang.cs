@@ -36,7 +36,9 @@ namespace QL_MatHangAnUong.Models
         public string TrangThai { get; set; }
         public bool DaThanhToan { get; set; }
         public decimal SoTienConLai { get; set; }
-    
+        public string MaGiaoDichSePay { get; set; }
+        public decimal SoTienCanHoan { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }
         public virtual NguoiDung NguoiDung { get; set; }

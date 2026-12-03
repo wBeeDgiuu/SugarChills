@@ -1,0 +1,68 @@
+@using QL_MatHangAnUong.Helpers
+@model QL_MatHangAnUong.Models.DonHang
+
+<div class="container pb-5">
+    <div class="sc-panel text-center mt-4" style="max-width:560px;margin:0 auto">
+        <h3>@Resources.Strings.Pay_TieuDe</h3>
+        <p class="sc-text-muted">@(string.Format(Resources.Strings.Order_DonFormat, Model.MaDH))</p>
+
+        @if (ViewBag.SePaySanSang == true)
+        {
+            <img src="@SePay.AnhQR(Model.TongTien, Model.NoiDungChuyenKhoan)" alt="@Resources.Strings.Pay_ChuyenKhoanQR"
+                 style="width:260px;max-width:100%;border-radius:12px;border:1px solid var(--sc-line)" />
+
+            <div class="text-start mt-3">
+                <div class="sc-summary-row">
+                    <span class="sc-text-muted">@Resources.Strings.Pay_NganHang</span>
+                    <strong>@SePay.NganHang</strong>
+                </div>
+                <div class="sc-summary-row">
+                    <span class="sc-text-muted">@Resources.Strings.Pay_SoTaiKhoan</span>
+                    <strong>@SePay.SoTaiKhoan</strong>
+                </div>
+                @if (SePay.ChuTaiKhoan != "")
+                {
+                    <div class="sc-summary-row">
+                        <span class="sc-text-muted">@Resources.Strings.Pay_ChuTaiKhoan</span>
+                        <strong>@SePay.ChuTaiKhoan</strong>
+                    </div>
+                }
+                <div class="sc-summary-row">
+                    <span class="sc-text-muted">@Resources.Strings.Pay_SoTien</span>
+                    <strong class="sc-text-primary">@DinhDang.Tien(Model.TongTien)</strong>
+                </div>
+                <div class="sc-summary-row">
+                    <span class="sc-text-muted">@Resources.Strings.Pay_NoiDung</span>
+                    <strong class="sc-text-primary">@Model.NoiDungChuyenKhoan</strong>
+                </div>
+            </div>
+
+            <p class="small sc-text-muted mt-2">@Resources.Strings.Pay_LuuY</p>
+            <div>@Resources.Strings.Pay_ConLai <strong id="dongHo" data-giay="@ViewBag.GiayConLai"></strong></div>
+            <div id="trangThaiThanhToan" class="mt-2 fw-bold sc-text-primary" data-loi="@Resources.Strings.Pay_KhongKiemTraDuoc">@Resources.Strings.Pay_DangCho</div>
+
+            using (Html.BeginForm("KiemTraThanhToan", "DonHang", FormMethod.Post, new { id = "formKiemTra" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.MaDH" />
+                <button type="submit" class="btn btn-sc w-100 mt-3">
+                    <i class="bi bi-arrow-repeat"></i> @Resources.Strings.Pay_KiemTraNgay
+                </button>
+            }
+        }
+        else
+        {
+            <div class="sc-alert sc-alert-warning">@Resources.Strings.Pay_ChuaCauHinh</div>
+        }
+
+        @using (Html.BeginForm("HuyDon", "DonHang", FormMethod.Post,
+            new { @class = "can-xac-nhan", data_hoi = Resources.Strings.Order_XacNhanHuyDon }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.MaDH" />
+            <button type="submit" class="btn btn-sc-outline w-100 mt-2">@Resources.Strings.Order_HuyDonHangBtn</button>
+        }
+
+        <a href="@Url.Action("ChiTiet", new { id = Model.MaDH })" class="btn btn-sc-soft w-100 mt-2">@Resources.Strings.Success_TheoDoiDonHang</a>
+    </div>
+</div>

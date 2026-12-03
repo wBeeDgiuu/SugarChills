@@ -231,71 +231,40 @@
             $("#khungTonKho").toggle(this.checked);
         });
 
-        /* ---------- 6c. Trang đặt hàng: chọn "Thanh toán bằng QR" -> hiện mã QR, đợi 10s rồi
-           mô phỏng thanh toán thành công (số tiền về 0) và tự cập nhật/hoàn tất đơn hàng. ---------- */
-        var demNguocQRTimer = null;
+        /* ---------- 6c. Trang chờ chuyển khoản: đếm ngược hạn 15 phút, hỏi server 5 giây một lần ---------- */
+        var $formKiemTra = $("#formKiemTra");
+        if ($formKiemTra.length) {
+            var $trangThai = $("#trangThaiThanhToan");
+            var $dongHo = $("#dongHo");
+            var conLai = parseInt($dongHo.data("giay"), 10) || 0;
+            var dangHoi = false;
 
-        function dungDemNguocQR() {
-            if (demNguocQRTimer) {
-                clearInterval(demNguocQRTimer);
-                demNguocQRTimer = null;
-            }
-        }
+            var veDongHo = function () {
+                var giay = conLai % 60;
+                $dongHo.text(Math.floor(conLai / 60) + ":" + (giay < 10 ? "0" : "") + giay);
+            };
 
-        function resetKhungQR() {
-            dungDemNguocQR();
-            $("#DaThanhToanQR").val("false");
-            $("#demNguocQR").text("10");
-            $("#trangThaiQR")
-                .css("color", "var(--sc-primary, #E8517F)")
-                .html('<i class="bi bi-hourglass-split"></i> Đang chờ xác nhận thanh toán... <span id="demNguocQR">10</span>s');
-            var $soTien = $("#soTienCanTT");
-            if ($soTien.length) { $soTien.text($soTien.data("goc")); }
-            $("#btnXacNhanDatHang").prop("disabled", false);
-        }
+            var hoiThanhToan = function () {
+                if (dangHoi) return;
+                dangHoi = true;
+                $.post($formKiemTra.attr("action"), $formKiemTra.serialize())
+                    .done(function (kq) {
+                        if (kq.canDangNhap) { window.location.reload(); return; }
+                        if (kq.chuyenToi) { window.location.href = kq.chuyenToi; return; }
+                        $trangThai.text(kq.thongBao);
+                    })
+                    .fail(function () { $trangThai.text($trangThai.data("loi")); })
+                    .always(function () { dangHoi = false; });
+            };
 
-        function batDauDemNguocQR() {
-            resetKhungQR();
-            var giay = 10;
-
-            demNguocQRTimer = setInterval(function () {
-                giay--;
-                $("#demNguocQR").text(giay);
-
-                if (giay <= 0) {
-                    dungDemNguocQR();
-
-                    // Mô phỏng cổng thanh toán báo thành công: số tiền cần thanh toán về 0.
-                    $("#soTienCanTT").text("0đ");
-                    $("#trangThaiQR")
-                        .css("color", "#2FA98A")
-                        .html('<i class="bi bi-check-circle-fill"></i> Đã nhận được thanh toán! Đang cập nhật đơn hàng...');
-                    $("#DaThanhToanQR").val("true");
-
-                    // Tự động hoàn tất đặt hàng ngay khi đã "thanh toán" xong.
-                    var $form = $("#btnXacNhanDatHang").closest("form");
-                    if ($form.length) {
-                        setTimeout(function () { $form.trigger("submit"); }, 600);
-                    }
-                }
+            // Hết giờ vẫn để server quyết định (nó hỏi SePay lần cuối rồi mới hủy)
+            setInterval(function () {
+                if (conLai > 0) { conLai--; veDongHo(); }
             }, 1000);
+            setInterval(hoiThanhToan, 5000);
+            $formKiemTra.on("submit", function (e) { e.preventDefault(); hoiThanhToan(); });
+            veDongHo();
         }
-
-        function capNhatKhungQR() {
-            var $khung = $("#khungThanhToanQR");
-            if ($khung.length === 0) return;
-
-            var laQR = $("#ttQR").is(":checked");
-            $khung.toggle(laQR);
-
-            if (laQR) {
-                batDauDemNguocQR();
-            } else {
-                resetKhungQR();
-            }
-        }
-        $(document).on("change", "input[name='HinhThucThanhToan']", capNhatKhungQR);
-        if ($("#khungThanhToanQR").length) { capNhatKhungQR(); }
 
         /* ---------- 7. Mở/đóng sidebar quản trị trên màn hình nhỏ ---------- */
         $("#nutMoSidebar").on("click", function () {

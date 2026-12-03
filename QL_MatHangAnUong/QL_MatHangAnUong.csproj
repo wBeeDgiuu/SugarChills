@@ -185,6 +185,8 @@
     <Compile Include="Helpers\DinhDang.cs" />
     <Compile Include="Helpers\GuiMail.cs" />
     <Compile Include="Helpers\Ngu.cs" />
+    <Compile Include="Helpers\SePay.cs" />
+    <Compile Include="Helpers\XuLyDonHang.cs" />
     <Compile Include="Helpers\PhienLamViec.cs" />
     <Compile Include="Models\CuaHangPartial.cs" />
     <Compile Include="Models\ChiTietDonHangPartial.cs" />
@@ -262,6 +264,7 @@
     <Content Include="Views\CuaHang\Index.cshtml" />
     <Content Include="Views\DonHang\ChiTiet.cshtml" />
     <Content Include="Views\DonHang\Index.cshtml" />
+    <Content Include="Views\DonHang\ThanhToan.cshtml" />
     <Content Include="Views\DanhGia\_Khung.cshtml" />
     <Content Include="Views\DanhGia\_Sao.cshtml" />
     <Content Include="Views\QuanLyDanhGia\Index.cshtml" />

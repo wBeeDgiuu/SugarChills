@@ -361,6 +361,8 @@ namespace QL_MatHangAnUong.Controllers
 
             if (model.HinhThucThanhToan != "COD" && model.HinhThucThanhToan != "QR")
                 ModelState.AddModelError("HinhThucThanhToan", "Hình thức thanh toán không hợp lệ.");
+            else if (model.HinhThucThanhToan == "QR" && !SePay.DaCauHinh())
+                ModelState.AddModelError("HinhThucThanhToan", Ngu.S("Pay_ChuaCauHinh"));
 
             if (!ModelState.IsValid)
             {
@@ -375,10 +377,8 @@ namespace QL_MatHangAnUong.Controllers
             }
 
             var nd = NguoiDungHienTai;
-            // QR: JS đã mô phỏng chờ 10s và báo thanh toán thành công -> đơn được đánh dấu đã thu đủ tiền ngay.
+            // QR: đơn giữ hàng ở "Chờ thanh toán" đến khi SePay báo tiền vào (xem XuLyDonHang).
             // COD: chưa thu tiền, số tiền còn lại = tổng tiền, chỉ hết khi giao hàng xong.
-            bool daThanhToanQR = model.HinhThucThanhToan == "QR" && model.DaThanhToanQR;
-
             var dh = new DonHang
             {
                 MaND = nd.MaND,
@@ -389,8 +389,8 @@ namespace QL_MatHangAnUong.Controllers
                 HinhThucThanhToan = model.HinhThucThanhToan,
                 NgayDat = DateTime.Now,
                 MaGiamGiaApDung = gio.MaGiamGia,
-                TrangThai = DonHang.ChoXacNhan,
-                DaThanhToan = daThanhToanQR
+                TrangThai = model.HinhThucThanhToan == "QR" ? DonHang.ChoThanhToan : DonHang.ChoXacNhan,
+                DaThanhToan = false
             };
 
             string loiTaoDon;
@@ -403,13 +403,15 @@ namespace QL_MatHangAnUong.Controllers
                 vmLoi.DiaChi = model.DiaChi;
                 vmLoi.GhiChu = model.GhiChu;
                 vmLoi.HinhThucThanhToan = model.HinhThucThanhToan;
-                vmLoi.DaThanhToanQR = model.DaThanhToanQR;
                 ViewBag.Title = Ngu.S("Checkout_DatHang");
                 return View(vmLoi);
             }
 
             gio.XoaTatCa();
             PhienLamViec.LuuGioHang(Session, gio);
+
+            if (dh.TrangThai == DonHang.ChoThanhToan)
+                return RedirectToAction("ThanhToan", "DonHang", new { id = dh.MaDH });
 
             return RedirectToAction("DatHangThanhCong", new { id = dh.MaDH });
         }
@@ -435,6 +437,7 @@ namespace QL_MatHangAnUong.Controllers
         {
             decimal phiGiao = gio.TamTinh >= MucMienPhiGiaoHang ? 0 : PhiGiaoHangMacDinh;
             decimal tienGiam = TinhTienGiam(gio, phiGiao);
+            ViewBag.SePaySanSang = SePay.DaCauHinh();
 
             return new DatHangViewModel
             {
@@ -561,6 +564,7 @@ namespace QL_MatHangAnUong.Controllers
 
         private bool TaoDonHangVaTruKho(DonHang dh, IList<GioHangItem> items, out string loi)
         {
+            lock (XuLyDonHang.KhoaKho)
             using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
             {
                 if (dh == null || items == null || items.Count == 0)
@@ -587,6 +591,24 @@ namespace QL_MatHangAnUong.Controllers
                 var maSanPhams = soLuongTheoSanPham.Keys.ToList();
                 var sanPhams = db.SanPhams.Where(s => maSanPhams.Contains(s.MaSP))
                     .ToDictionary(s => s.MaSP);
+                // Sản phẩm có thể đã được nạp từ trước (lúc làm mới giỏ): đọc lại trong transaction
+                // để không bán theo số tồn cũ khi người khác vừa mua
+                foreach (var daNap in sanPhams.Values) db.Entry(daNap).Reload();
+
+                // Mỗi khách chỉ giữ hàng cho một đơn chờ chuyển khoản
+                if (dh.TrangThai == DonHang.ChoThanhToan)
+                {
+                    int maND = dh.MaND.Value;
+                    var donCho = db.DonHangs
+                        .Where(d => d.MaND == maND && d.TrangThai == DonHang.ChoThanhToan)
+                        .Select(d => d.MaDH)
+                        .FirstOrDefault();
+                    if (donCho != 0)
+                    {
+                        loi = string.Format(Ngu.S("Pay_DangCoDonChoFormat"), donCho);
+                        return false;
+                    }
+                }
 
                 foreach (var entry in soLuongTheoSanPham)
                 {
@@ -658,6 +680,12 @@ namespace QL_MatHangAnUong.Controllers
                 dh.TienGiam = tienGiam;
                 dh.TongTien = Math.Max(0, tamTinh + phiGiaoHang - tienGiam);
                 dh.MaGiamGiaApDung = maGiamGia;
+                // Đơn 0đ (mã giảm hết) thì không có gì để chuyển khoản
+                if (dh.TrangThai == DonHang.ChoThanhToan && dh.TongTien == 0)
+                {
+                    dh.TrangThai = DonHang.ChoXacNhan;
+                    dh.DaThanhToan = true;
+                }
                 dh.SoTienConLai = dh.DaThanhToan ? 0 : dh.TongTien;
 
                 foreach (var entry in soLuongTheoSanPham)

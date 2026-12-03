@@ -2,6 +2,8 @@
 @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
 @Html.HiddenFor(m => m.MaSP)
 @Html.HiddenFor(m => m.LuotBan)
+@* Số tồn lúc mở form: server dùng để biết người bán có sửa ô này không và kho có đổi trong lúc đó không *@
+<input type="hidden" name="tonBanDau" value="@ViewBag.TonBanDau" />
 
 <div class="row g-4">
     <div class="col-lg-8">

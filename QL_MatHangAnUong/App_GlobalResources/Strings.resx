@@ -1630,4 +1630,115 @@
   <data name="ThongKe_ColKhach" xml:space="preserve">
     <value>Khách</value>
   </data>
+  <data name="Pay_ChuyenKhoanQR" xml:space="preserve">
+    <value>Chuyển khoản bằng mã QR</value>
+  </data>
+  <data name="Pay_ChuyenKhoanQRMoTaFormat" xml:space="preserve">
+    <value>Sau khi đặt, bạn có {0} phút để chuyển khoản. Đơn được xác nhận tự động khi tiền vào.</value>
+  </data>
+  <data name="Pay_ChuaCauHinh" xml:space="preserve">
+    <value>Chuyển khoản chưa được cấu hình.</value>
+  </data>
+  <data name="Pay_TieuDe" xml:space="preserve">
+    <value>Chuyển khoản để hoàn tất đơn hàng</value>
+  </data>
+  <data name="Pay_NganHang" xml:space="preserve">
+    <value>Ngân hàng</value>
+  </data>
+  <data name="Pay_SoTaiKhoan" xml:space="preserve">
+    <value>Số tài khoản</value>
+  </data>
+  <data name="Pay_ChuTaiKhoan" xml:space="preserve">
+    <value>Chủ tài khoản</value>
+  </data>
+  <data name="Pay_SoTien" xml:space="preserve">
+    <value>Số tiền</value>
+  </data>
+  <data name="Pay_NoiDung" xml:space="preserve">
+    <value>Nội dung chuyển khoản</value>
+  </data>
+  <data name="Pay_LuuY" xml:space="preserve">
+    <value>Chuyển đủ số tiền và ghi đúng nội dung, nếu không đơn sẽ không được xác nhận.</value>
+  </data>
+  <data name="Pay_ConLai" xml:space="preserve">
+    <value>Thời gian còn lại:</value>
+  </data>
+  <data name="Pay_DangCho" xml:space="preserve">
+    <value>Đang chờ tiền vào...</value>
+  </data>
+  <data name="Pay_KhongKiemTraDuoc" xml:space="preserve">
+    <value>Chưa kiểm tra được giao dịch, đang thử lại...</value>
+  </data>
+  <data name="Pay_KiemTraNgay" xml:space="preserve">
+    <value>Tôi đã chuyển, kiểm tra ngay</value>
+  </data>
+  <data name="Pay_ThanhToanNgay" xml:space="preserve">
+    <value>Thanh toán</value>
+  </data>
+  <data name="Pay_DonDaHuyFormat" xml:space="preserve">
+    <value>Đơn #{0} đã bị hủy. Nếu bạn đã chuyển tiền, hãy liên hệ quán để được hoàn lại.</value>
+  </data>
+  <data name="Pay_VuaNhanTienFormat" xml:space="preserve">
+    <value>Đơn #{0} vừa nhận được tiền nên không bị hủy.</value>
+  </data>
+  <data name="Pay_ChiDuocHuy" xml:space="preserve">
+    <value>Đơn đang chờ chuyển khoản, chỉ có thể hủy.</value>
+  </data>
+  <data name="Pay_MaGiaoDich" xml:space="preserve">
+    <value>Mã giao dịch SePay</value>
+  </data>
+  <data name="Pay_ConThieuFormat" xml:space="preserve">
+    <value>Đã nhận {0}, còn thiếu {1}. Hãy chuyển thêm với đúng nội dung.</value>
+  </data>
+  <data name="Pay_DangCoDonChoFormat" xml:space="preserve">
+    <value>Bạn đang có đơn #{0} chờ chuyển khoản. Hãy thanh toán hoặc hủy đơn đó trước, hoặc chọn COD.</value>
+  </data>
+  <data name="Pay_DaTraKhongTuHuy" xml:space="preserve">
+    <value>Đơn đã thanh toán nên không tự hủy được. Muốn hủy hãy liên hệ quán.</value>
+  </data>
+  <data name="Pay_DaHuyCanHoanFormat" xml:space="preserve">
+    <value>Đơn #{0} đã hủy. Số tiền cần hoàn lại cho khách: {1}.</value>
+  </data>
+  <data name="Pay_QuanSeHoanFormat" xml:space="preserve">
+    <value>Quán sẽ hoàn lại cho bạn {0}.</value>
+  </data>
+  <data name="Pay_DaHoanTien" xml:space="preserve">
+    <value>Đã hoàn tiền</value>
+  </data>
+  <data name="Pay_CanHoanFormat" xml:space="preserve">
+    <value>Cần hoàn cho khách {0}.</value>
+  </data>
+  <data name="Pay_XacNhanDaHoan" xml:space="preserve">
+    <value>Xác nhận bạn đã chuyển trả tiền cho khách?</value>
+  </data>
+  <data name="Pay_DanhDauDaHoan" xml:space="preserve">
+    <value>Đánh dấu đã hoàn tiền</value>
+  </data>
+  <data name="Pay_DaGhiNhanHoanFormat" xml:space="preserve">
+    <value>Đã ghi nhận hoàn tiền cho đơn #{0}.</value>
+  </data>
+  <data name="Pay_KiemTraTienMuon" xml:space="preserve">
+    <value>Kiểm tra tiền chuyển đến muộn</value>
+  </data>
+  <data name="Pay_TimThayTienFormat" xml:space="preserve">
+    <value>Tìm thấy {0} khách đã chuyển cho đơn đã hủy. Cần hoàn lại.</value>
+  </data>
+  <data name="Pay_ChuaThayTien" xml:space="preserve">
+    <value>Chưa thấy khoản chuyển nào cho đơn này.</value>
+  </data>
+  <data name="Pay_SoDonCanHoanFormat" xml:space="preserve">
+    <value>{0} đơn đang cần hoàn tiền cho khách:</value>
+  </data>
+  <data name="Pay_NhanCanHoan" xml:space="preserve">
+    <value>Cần hoàn tiền</value>
+  </data>
+  <data name="SellerOrder_KhongDuocDiLui" xml:space="preserve">
+    <value>Không thể chuyển đơn về trạng thái trước đó.</value>
+  </data>
+  <data name="SellerOrder_DonVuaThayDoiFormat" xml:space="preserve">
+    <value>Đơn #{0} vừa được thay đổi, hãy xem lại trạng thái.</value>
+  </data>
+  <data name="SellerProd_TonDaThayDoiFormat" xml:space="preserve">
+    <value>Tồn kho vừa thay đổi do có đơn đặt hoặc hủy (hiện còn {0}). Hãy nhập lại số lượng rồi lưu.</value>
+  </data>
 </root>

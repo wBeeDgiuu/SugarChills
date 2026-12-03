@@ -61,6 +61,8 @@
           <Property Name="TrangThai" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="DaThanhToan" Type="bit" Nullable="false" />
           <Property Name="SoTienConLai" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="MaGiaoDichSePay" Type="nvarchar" MaxLength="64" />
+          <Property Name="SoTienCanHoan" Type="decimal" Precision="18" Scale="0" Nullable="false" />
         </EntityType>
         <EntityType Name="KhuyenMai">
           <Key>
@@ -310,6 +312,8 @@
           <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="DaThanhToan" Type="Boolean" Nullable="false" />
           <Property Name="SoTienConLai" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="MaGiaoDichSePay" Type="String" MaxLength="64" FixedLength="false" Unicode="true" />
+          <Property Name="SoTienCanHoan" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
           <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK_CT_DonHang" FromRole="DonHang" ToRole="ChiTietDonHang" />
           <NavigationProperty Name="NguoiDung" Relationship="Self.FK_DonHang_NguoiDung" FromRole="DonHang" ToRole="NguoiDung" />
         </EntityType>
@@ -566,6 +570,8 @@
                 <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
                 <ScalarProperty Name="DaThanhToan" ColumnName="DaThanhToan" />
                 <ScalarProperty Name="SoTienConLai" ColumnName="SoTienConLai" />
+                <ScalarProperty Name="MaGiaoDichSePay" ColumnName="MaGiaoDichSePay" />
+                <ScalarProperty Name="SoTienCanHoan" ColumnName="SoTienCanHoan" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -50,6 +50,21 @@
     </div>
 </div>
 
+@{ var donCanHoan = (List<int>)ViewBag.DonCanHoan; }
+@if (donCanHoan.Count > 0)
+{
+    <div class="sc-alert sc-alert-warning mb-3">
+        <i class="bi bi-cash-coin"></i>
+        <span>
+            @(string.Format(Resources.Strings.Pay_SoDonCanHoanFormat, donCanHoan.Count))
+            @foreach (var ma in donCanHoan)
+            {
+                <a class="ms-2 fw-bold" href="@Url.Action("ChiTiet", new { id = ma })">#@ma</a>
+            }
+        </span>
+    </div>
+}
+
 <div class="sc-table-card">
     <div class="sc-table-head">
         <div>
@@ -125,7 +140,13 @@
                             <td>@DinhDang.NgayGio(dh.NgayDat)</td>
                             <td class="text-center">@dh.ChiTietDonHangs.Sum(c => c.SoLuong)</td>
                             <td class="text-end fw-bold sc-text-primary">@DinhDang.Tien(dh.TongTien)</td>
-                            <td>@dh.HinhThucThanhToan</td>
+                            <td>
+                                @dh.HinhThucThanhToan
+                                @if (dh.SoTienCanHoan > 0)
+                                {
+                                    <span class="sc-badge badge-warning ms-1">@Resources.Strings.Pay_NhanCanHoan</span>
+                                }
+                            </td>
                             <td class="text-center">
                                 @if (dh.TrangThai == DonHang.HoanThanh || dh.TrangThai == DonHang.DaHuy)
                                 {
@@ -139,7 +160,7 @@
                                         <input type="hidden" name="id" value="@dh.MaDH" />
                                         <select name="trangThai" class="form-select form-select-sm"
                                                 onchange="this.form.submit()">
-                                            @foreach (var tt in DonHang.CacTrangThai)
+                                            @foreach (var tt in dh.TrangThaiCoTheChon)
                                             {
                                                 <option value="@tt" selected="@(dh.TrangThai == tt)">@tt</option>
                                             }
