@@ -715,6 +715,15 @@
   <data name="Checkout_DiaChiPlaceholder" xml:space="preserve">
     <value>House number, street, ward, district</value>
   </data>
+  <data name="Checkout_DungDiaChiDaLuu" xml:space="preserve">
+    <value>Use my saved address</value>
+  </data>
+  <data name="Checkout_DiaChiKhac" xml:space="preserve">
+    <value>Deliver to a different address</value>
+  </data>
+  <data name="Checkout_ChuaChonDiaChi" xml:space="preserve">
+    <value>Please choose a delivery address.</value>
+  </data>
   <data name="Checkout_GhiChuChoQuan" xml:space="preserve">
     <value>Note for the Store</value>
   </data>
@@ -1668,9 +1677,6 @@
   </data>
   <data name="Pay_KhongKiemTraDuoc" xml:space="preserve">
     <value>Could not check the transaction, retrying...</value>
-  </data>
-  <data name="Pay_KiemTraNgay" xml:space="preserve">
-    <value>I have paid, check now</value>
   </data>
   <data name="Pay_ThanhToanNgay" xml:space="preserve">
     <value>Pay now</value>

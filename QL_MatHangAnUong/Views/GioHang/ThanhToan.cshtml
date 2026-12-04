@@ -2,6 +2,8 @@
 @model QL_MatHangAnUong.Models.ViewModels.DatHangViewModel
 @{
     bool coChuyenKhoan = ViewBag.SePaySanSang == true;
+    bool coDiaChiLuu = !string.IsNullOrWhiteSpace(Model.DiaChiDaLuu);
+    bool anKhungDiaChiKhac = coDiaChiLuu && Model.LuaChonDiaChi != QL_MatHangAnUong.Models.ViewModels.DatHangViewModel.DungDiaChiKhac;
 }
 
 <div class="container pb-5">
@@ -46,28 +48,43 @@
                             @* DiaChi thật sự gửi lên server — được JS ghép từ Số nhà + Phường/Xã + Tỉnh/TP *@
                             @Html.HiddenFor(m => m.DiaChi, new { id = "DiaChi" })
 
-                            <div id="khungChonDiaChi" class="row g-2">
-                                <div class="col-md-6">
-                                    <select id="selTinh" class="form-select" disabled>
-                                        <option value="">Tỉnh / Thành phố</option>
-                                    </select>
+                            @if (coDiaChiLuu)
+                            {
+                                <label class="sc-topping">
+                                    @Html.RadioButtonFor(m => m.LuaChonDiaChi, "DaLuu", new { id = "dcDaLuu" })
+                                    <span><strong>@Resources.Strings.Checkout_DungDiaChiDaLuu</strong><br />
+                                        <small class="sc-text-muted">@Model.DiaChiDaLuu</small></span>
+                                </label>
+                                <label class="sc-topping">
+                                    @Html.RadioButtonFor(m => m.LuaChonDiaChi, "Khac", new { id = "dcKhac" })
+                                    <span><strong>@Resources.Strings.Checkout_DiaChiKhac</strong></span>
+                                </label>
+                            }
+
+                            <div id="vungDiaChiKhac" style="@(anKhungDiaChiKhac ? "display:none" : "")">
+                                <div id="khungChonDiaChi" class="row g-2">
+                                    <div class="col-md-6">
+                                        <select id="selTinh" class="form-select" disabled>
+                                            <option value="">Tỉnh / Thành phố</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select id="selPhuong" class="form-select" disabled>
+                                            <option value="">Phường / Xã</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="text" id="txtSoNha" class="form-control" maxlength="120"
+                                               placeholder="Số nhà, tên đường (ví dụ: 12 Nguyễn Văn Bảo)" />
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <select id="selPhuong" class="form-select" disabled>
-                                        <option value="">Phường / Xã</option>
-                                    </select>
-                                </div>
-                                <div class="col-12">
-                                    <input type="text" id="txtSoNha" class="form-control" maxlength="120"
-                                           placeholder="Số nhà, tên đường (ví dụ: 12 Nguyễn Văn Bảo)" />
-                                </div>
+
+                                @* Dự phòng khi không tải được API (mất mạng...): cho gõ tay như cũ *@
+                                <input type="text" id="txtDiaChiTuDo" class="form-control" maxlength="250" style="display:none"
+                                       placeholder="@Resources.Strings.Checkout_DiaChiPlaceholder" />
+
+                                <div class="small mt-2" id="xemTruocDiaChi" style="color:var(--sc-brown,#5a3a2e)"></div>
                             </div>
-
-                            @* Dự phòng khi không tải được API (mất mạng...): cho gõ tay như cũ *@
-                            <input type="text" id="txtDiaChiTuDo" class="form-control" maxlength="250" style="display:none"
-                                   placeholder="@Resources.Strings.Checkout_DiaChiPlaceholder" />
-
-                            <div class="small mt-2" id="xemTruocDiaChi" style="color:var(--sc-brown,#5a3a2e)"></div>
                             <div class="small text-danger mt-1" id="loiDiaChi" style="display:none"></div>
                             @Html.ValidationMessageFor(m => m.DiaChi)
                         </div>
@@ -171,15 +188,17 @@
             selT = document.getElementById("selTinh"), selP = document.getElementById("selPhuong"),
             soNha = document.getElementById("txtSoNha"), tuDo = document.getElementById("txtDiaChiTuDo"),
             khung = document.getElementById("khungChonDiaChi"),
-            xem = document.getElementById("xemTruocDiaChi"), loi = document.getElementById("loiDiaChi");
-        var daChon = false;   // true khi khách bắt đầu tự chọn -> ghi đè địa chỉ đã lưu
+            xem = document.getElementById("xemTruocDiaChi"), loi = document.getElementById("loiDiaChi"),
+            radLuu = document.getElementById("dcDaLuu"), radKhac = document.getElementById("dcKhac"),
+            vungKhac = document.getElementById("vungDiaChiKhac");   // radLuu/radKhac chỉ có khi đã lưu địa chỉ
+        var daChon = false;   // true khi khách bắt đầu tự chọn trên các ô địa chỉ
 
         function hienXemTruoc() { xem.innerHTML = $dc.value ? '<i class="bi bi-geo-alt-fill"></i> Giao tới: <b></b>' : ""; if ($dc.value) xem.querySelector("b").textContent = $dc.value; }
         function ghep() {
             var t = selT.selectedIndex > 0 ? selT.options[selT.selectedIndex].text : "";
             var p = selP.selectedIndex > 0 ? selP.options[selP.selectedIndex].text : "";
             var parts = [soNha.value.trim(), p, t].filter(function (x) { return x; });
-            if (parts.length) { $dc.value = parts.join(", "); daChon = true; }
+            $dc.value = parts.join(", "); daChon = true;
             hienXemTruoc();
         }
         function layJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
@@ -190,7 +209,8 @@
             sel.disabled = ds.length === 0;
         }
         function dungTuDo() {   // API lỗi -> quay về ô gõ tay
-            khung.style.display = "none"; tuDo.style.display = ""; tuDo.value = $dc.value;
+            khung.style.display = "none"; tuDo.style.display = "";
+            tuDo.value = radLuu && radLuu.checked ? "" : $dc.value;
             tuDo.addEventListener("input", function () { $dc.value = tuDo.value; hienXemTruoc(); });
         }
 
@@ -214,15 +234,35 @@
         selP.addEventListener("change", ghep);
         soNha.addEventListener("input", ghep);
 
-        // Chặn gửi form nếu khách đang chọn dở (thiếu tỉnh / phường / số nhà)
+        function doiLuaChon() {
+            loi.style.display = "none";
+            vungKhac.style.display = radKhac.checked ? "" : "none";
+            if (!radKhac.checked) return;
+            // Bỏ địa chỉ đã lưu ra khỏi ô gửi đi, chỉ lấy những gì khách tự chọn / gõ
+            if (khung.style.display === "none") { $dc.value = tuDo.value; hienXemTruoc(); }
+            else ghep();
+        }
+        if (radLuu) {
+            radLuu.addEventListener("change", doiLuaChon);
+            radKhac.addEventListener("change", doiLuaChon);
+        }
+
+        // Chặn gửi form khi khách chưa chọn địa chỉ hoặc đang chọn dở (thiếu tỉnh / phường / số nhà)
         document.querySelector("form[action*='ThanhToan']").addEventListener("submit", function (e) {
             loi.style.display = "none";
-            if (daChon && khung.style.display !== "none") {
-                var thieu = !selT.value ? "Vui lòng chọn Tỉnh / Thành phố."
+            var thieu = "";
+            if (radLuu && !radLuu.checked && !radKhac.checked) {
+                thieu = @Html.Raw(Json.Encode(Resources.Strings.Checkout_ChuaChonDiaChi));
+            } else if (!(radLuu && radLuu.checked)) {
+                if (khung.style.display === "none") {
+                    if (!$dc.value.trim()) thieu = "Vui lòng nhập địa chỉ giao hàng.";
+                } else if (daChon || !$dc.value) {
+                    thieu = !selT.value ? "Vui lòng chọn Tỉnh / Thành phố."
                           : !selP.value ? "Vui lòng chọn Phường / Xã."
                           : !soNha.value.trim() ? "Vui lòng nhập số nhà, tên đường." : "";
-                if (thieu) { e.preventDefault(); loi.textContent = thieu; loi.style.display = ""; }
+                }
             }
+            if (thieu) { e.preventDefault(); loi.textContent = thieu; loi.style.display = ""; }
         });
     })();
     </script>

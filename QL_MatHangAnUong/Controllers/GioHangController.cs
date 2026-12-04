@@ -330,7 +330,6 @@ namespace QL_MatHangAnUong.Controllers
             var model = TaoViewModelThanhToan(gio);
             model.TenNguoiNhan = nd.HoTen;
             model.DienThoai = nd.DienThoai;
-            model.DiaChi = nd.DiaChi;
 
             ViewBag.Title = Ngu.S("Checkout_DatHang");
             return View(model);
@@ -364,19 +363,35 @@ namespace QL_MatHangAnUong.Controllers
             else if (model.HinhThucThanhToan == "QR" && !SePay.DaCauHinh())
                 ModelState.AddModelError("HinhThucThanhToan", Ngu.S("Pay_ChuaCauHinh"));
 
+            var nd = NguoiDungHienTai;
+            if (!string.IsNullOrWhiteSpace(nd.DiaChi))
+            {
+                if (model.LuaChonDiaChi == DatHangViewModel.DungDiaChiDaLuu)
+                {
+                    // Lấy địa chỉ từ tài khoản, không dùng giá trị trình duyệt gửi lên
+                    model.DiaChi = nd.DiaChi;
+                    ModelState.Remove("DiaChi");
+                }
+                else if (model.LuaChonDiaChi != DatHangViewModel.DungDiaChiKhac)
+                {
+                    ModelState.Remove("DiaChi");
+                    ModelState.AddModelError("DiaChi", Ngu.S("Checkout_ChuaChonDiaChi"));
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 var vmLoi = TaoViewModelThanhToan(gio);
                 vmLoi.TenNguoiNhan = model.TenNguoiNhan;
                 vmLoi.DienThoai = model.DienThoai;
                 vmLoi.DiaChi = model.DiaChi;
+                vmLoi.LuaChonDiaChi = model.LuaChonDiaChi;
                 vmLoi.GhiChu = model.GhiChu;
                 vmLoi.HinhThucThanhToan = model.HinhThucThanhToan;
                 ViewBag.Title = Ngu.S("Checkout_DatHang");
                 return View(vmLoi);
             }
 
-            var nd = NguoiDungHienTai;
             // QR: đơn giữ hàng ở "Chờ thanh toán" đến khi SePay báo tiền vào (xem XuLyDonHang).
             // COD: chưa thu tiền, số tiền còn lại = tổng tiền, chỉ hết khi giao hàng xong.
             var dh = new DonHang
@@ -401,6 +416,7 @@ namespace QL_MatHangAnUong.Controllers
                 vmLoi.TenNguoiNhan = model.TenNguoiNhan;
                 vmLoi.DienThoai = model.DienThoai;
                 vmLoi.DiaChi = model.DiaChi;
+                vmLoi.LuaChonDiaChi = model.LuaChonDiaChi;
                 vmLoi.GhiChu = model.GhiChu;
                 vmLoi.HinhThucThanhToan = model.HinhThucThanhToan;
                 ViewBag.Title = Ngu.S("Checkout_DatHang");
@@ -442,6 +458,7 @@ namespace QL_MatHangAnUong.Controllers
             return new DatHangViewModel
             {
                 GioHang = gio,
+                DiaChiDaLuu = NguoiDungHienTai.DiaChi,
                 TienGiam = tienGiam,
                 PhiGiaoHang = phiGiao,
                 TongTien = Math.Max(0, gio.TamTinh + phiGiao - tienGiam),

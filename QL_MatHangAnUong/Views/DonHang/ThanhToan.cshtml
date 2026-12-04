@@ -41,13 +41,11 @@
             <div>@Resources.Strings.Pay_ConLai <strong id="dongHo" data-giay="@ViewBag.GiayConLai"></strong></div>
             <div id="trangThaiThanhToan" class="mt-2 fw-bold sc-text-primary" data-loi="@Resources.Strings.Pay_KhongKiemTraDuoc">@Resources.Strings.Pay_DangCho</div>
 
+            @* Không có nút bấm: sugarchills.js dùng form này để tự hỏi server 5 giây một lần *@
             using (Html.BeginForm("KiemTraThanhToan", "DonHang", FormMethod.Post, new { id = "formKiemTra" }))
             {
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.MaDH" />
-                <button type="submit" class="btn btn-sc w-100 mt-3">
-                    <i class="bi bi-arrow-repeat"></i> @Resources.Strings.Pay_KiemTraNgay
-                </button>
             }
         }
         else

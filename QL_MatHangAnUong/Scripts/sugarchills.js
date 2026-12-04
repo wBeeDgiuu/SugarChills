@@ -262,7 +262,6 @@
                 if (conLai > 0) { conLai--; veDongHo(); }
             }, 1000);
             setInterval(hoiThanhToan, 5000);
-            $formKiemTra.on("submit", function (e) { e.preventDefault(); hoiThanhToan(); });
             veDongHo();
         }
 

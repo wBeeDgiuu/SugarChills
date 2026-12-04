@@ -147,6 +147,12 @@ namespace QL_MatHangAnUong.Models.ViewModels
         [Display(Name = "Địa chỉ giao hàng")]
         public string DiaChi { get; set; }
 
+        // Khách có địa chỉ đã lưu phải tự chọn một trong hai, không chọn sẵn
+        public const string DungDiaChiDaLuu = "DaLuu";
+        public const string DungDiaChiKhac = "Khac";
+        public string LuaChonDiaChi { get; set; }
+        public string DiaChiDaLuu { get; set; }
+
         [StringLength(500)]
         [Display(Name = "Ghi chú cho quán")]
         public string GhiChu { get; set; }

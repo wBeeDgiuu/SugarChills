@@ -1,28 +1,21 @@
 # Thanh toán chuyển khoản qua SePay
 
-Lên kế hoạch và làm ngày 03/12/2026. Trạng thái: **đã code và rà nghiệp vụ, đã test với SePay giả, SePay thật chưa chạy được (xem mục 0), đã commit trên máy, chưa push**.
+Lên kế hoạch và làm ngày 03/12/2026. Trạng thái: **đã code và rà nghiệp vụ, đã test với SePay giả, chuyển khoản thật đã chạy được ngày 04/12/2026, đã commit trên máy, chưa push**.
 Nhánh: `feature/hong-thanh-toan-sepay` (tách từ `feature/hong-ton-kho`).
 
-## 0. Làm tiếp từ đây (dừng tối 03/12/2026)
+## 0. Tình trạng (cập nhật 04/12/2026)
 
 ### Đã xong
 - Tồn kho: đã chạy thử, thấy ổn.
 - SePay và phần rà nghiệp vụ: code xong, 67/67 bài test với SePay giả đạt.
+- Chuyển khoản thật (MBBank, token tạo khi **tắt** Test mode, `SePayApiUrl` để trống): đơn #1050 đã tự xác nhận, thử thêm một lần chuyển khoản cũng thành công.
+- Đặt hàng: khách có địa chỉ đã lưu phải tự chọn **Dùng địa chỉ đã lưu** hoặc **Giao đến địa chỉ khác** (không chọn sẵn); chưa chọn thì không đặt được.
+- Trang QR bỏ nút "Tôi đã chuyển, kiểm tra ngay", chỉ còn tự kiểm tra.
 - Database trên máy đã nâng cấp. Backup trước nâng cấp: `QL_MatHangAnUong_truoc_nangcap_20261203.bak` trong thư mục Backup mặc định của SQLEXPRESS.
-- `Secrets.config` đã có các dòng `SePay...`.
 
-### Đang vướng: chuyển khoản thật không tự xác nhận
-Token trong `Secrets.config` là token **Test mode**, còn `SePayApiUrl` để trống (chế độ thật) nên SePay trả `401 Unauthorized`. Trong Test mode chưa có tài khoản ngân hàng hay giao dịch nào. Chọn một:
-- **Tiền thật:** tắt Test mode, liên kết MBBank đến khi **Active**, tạo token mới, giữ `SePayApiUrl` trống.
-- **Demo:** điền `SePayApiUrl` = `https://userapi-sandbox.sepay.vn/v2`, tạo tài khoản giả lập, dùng **Mô phỏng giao dịch**.
-
-Sửa xong thì Shift + F5 rồi F5.
+Nếu SePay trả `401 Unauthorized`: token và địa chỉ không cùng chế độ. Token thật thì để trống `SePayApiUrl`; token Test mode thì điền `https://userapi-sandbox.sepay.vn/v2`.
 
 ### Việc còn lại
-- [ ] Kiểm tra tiền đã chuyển cho đơn #1050 có vào đúng tài khoản của mình không.
-- [ ] Đơn #1050: tiền đã vào tài khoản nhưng web còn **Chờ thanh toán**. **Đừng hủy trước khi thay token thật**: nếu SePay (chế độ thật) có giao dịch này thì web tự xác nhận, kể cả khi đã quá 15 phút.
-- [ ] Sửa token SePay theo một trong hai cách trên, thử lại một đơn.
-- [ ] Địa chỉ lúc đặt hàng đang tự dùng địa chỉ đã lưu. Chọn: (1) thêm lựa chọn "địa chỉ đã lưu / địa chỉ khác" (đề xuất), (2) bắt chọn mỗi lần, (3) giữ nguyên.
 - [ ] Push các nhánh lên GitHub khi muốn (đã commit trên máy, chưa push).
 - [ ] Xóa `Secrets.config` trước khi nén bài nộp.
 
@@ -159,8 +152,8 @@ Không có chương trình chạy nền: đơn quá hạn được xử lý khi 
 
 ### Chưa kiểm tra
 
-- [ ] **API SePay thật.** Code viết theo tài liệu v2. Thử trước bằng Test mode: tạo token test, đặt `SePayApiUrl` sandbox, đặt đơn, vào my.sepay.vn **Mô phỏng giao dịch** với đúng số tiền và nội dung `SC...`. Tài liệu không nói rõ giao dịch mô phỏng có hiện trong API hay không.
-- [ ] **Một giao dịch thật** số tiền nhỏ bằng MBBank/ACB (ngân hàng có thể thêm chữ vào nội dung; web chỉ cần còn nguyên `SC<mã đơn>`).
+- [x] **API SePay thật và giao dịch thật** bằng MBBank (04/12/2026). Ngân hàng có thể thêm chữ vào nội dung; web chỉ cần còn nguyên `SC<mã đơn>`.
+- [ ] **ACB** và chế độ sandbox (**Mô phỏng giao dịch**): chưa thử. Tài liệu không nói rõ giao dịch mô phỏng có hiện trong API hay không.
 
 Nếu trang QR cứ báo "Chưa kiểm tra được giao dịch": xem cửa sổ **Output** của Visual Studio, dòng `Khong hoi duoc SePay` ghi lỗi cụ thể (401 là token sai hoặc sai địa chỉ test/thật).
 
