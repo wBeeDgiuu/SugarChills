@@ -30,14 +30,14 @@
                     <div>
                         @if (Model.DaThanhToan)
                         {
-                            <span class="sc-badge badge-success">Đã thanh toán</span>
+                            <span class="sc-badge badge-success">@Resources.Strings.Inv_DaThanhToan</span>
                         }
                         else
                         {
-                            <span>Còn phải thu: <strong>@DinhDang.Tien(Model.SoTienConLai)</strong></span>
+                            <span>@Resources.Strings.Ord_ConPhaiThuNhan <strong>@DinhDang.Tien(Model.SoTienConLai)</strong></span>
                         }
                     </div>
-                    <div>@Resources.Strings.Success_TrangThai <span class="sc-badge @Model.CssTrangThai">@Model.TrangThai</span></div>
+                    <div>@Resources.Strings.Success_TrangThai <span class="sc-badge @Model.CssTrangThai">@Model.TenTrangThai</span></div>
                 </div>
             </div>
         </div>
@@ -57,7 +57,7 @@
                         <tr>
                             <td>
                                 <div class="fw-bold">@ct.TenSP</div>
-                                <div class="small sc-text-muted">@ct.TuyChon</div>
+                                <div class="small sc-text-muted">@QL_MatHangAnUong.Helpers.Ngu.TuyChon(ct.TuyChon)</div>
                             </td>
                             <td class="text-center">@ct.SoLuong</td>
                             <td class="text-end">@DinhDang.Tien(ct.ThanhTien)</td>

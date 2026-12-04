@@ -28,7 +28,7 @@
     {
         <div class="sc-alert sc-alert-warning mb-3">
             <i class="bi bi-eye-slash-fill"></i>
-            <span>Ch&#7871; &#273;&#7897; xem tr&#432;&#7899;c: m&#243;n n&#224;y &#273;ang <strong>ng&#7915;ng b&#225;n</strong> n&#234;n kh&#225;ch h&#224;ng kh&#244;ng nh&#236;n th&#7845;y. B&#7853;t &#8220;&#272;ang b&#225;n&#8221; trong trang qu&#7843;n tr&#7883; &#273;&#7875; hi&#7875;n th&#7883; tr&#234;n th&#7921;c &#273;&#417;n.</span>
+            <span>@Resources.Strings.Detail_XemTruocNgungBan</span>
         </div>
     }
 
@@ -147,7 +147,7 @@
                                 <div class="col-md-6">
                                     <label class="sc-topping">
                                         <input type="checkbox" name="toppings" value="@tp.Key" data-phu-thu="@tp.Value" />
-                                        <span>@tp.Key</span>
+                                        <span>@QL_MatHangAnUong.Helpers.Ngu.Topping(tp.Key)</span>
                                         <span class="sc-topping-price">+@DinhDang.Tien(tp.Value)</span>
                                     </label>
                                 </div>

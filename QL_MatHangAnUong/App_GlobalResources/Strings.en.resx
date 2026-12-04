@@ -1747,4 +1747,958 @@
   <data name="SellerProd_TonDaThayDoiFormat" xml:space="preserve">
     <value>Stock changed while you were editing (now {0}). Enter the quantity again and save.</value>
   </data>
+  <data name="Seller_TinNhanKhachHang" xml:space="preserve">
+    <value>Customer Messages</value>
+  </data>
+  <data name="Seller_DanhGiaSanPham" xml:space="preserve">
+    <value>Product Reviews</value>
+  </data>
+  <data name="Seller_TieuDeTab" xml:space="preserve">
+    <value>SugarChills Admin</value>
+  </data>
+  <data name="Rv_LuotDanhGiaFormat" xml:space="preserve">
+    <value>{0} reviews</value>
+  </data>
+  <data name="Rv_ChonSoSao" xml:space="preserve">
+    <value>Choose a rating</value>
+  </data>
+  <data name="Rv_SoSaoFormat" xml:space="preserve">
+    <value>{0} stars</value>
+  </data>
+  <data name="Rv_NhanXetKhongBatBuoc" xml:space="preserve">
+    <value>Comment (optional)</value>
+  </data>
+  <data name="Rv_NhanXetPlaceholder" xml:space="preserve">
+    <value>How was it? Share your thoughts to help others choose...</value>
+  </data>
+  <data name="Rv_GuiDanhGia" xml:space="preserve">
+    <value>Submit review</value>
+  </data>
+  <data name="Rv_DangNhapNgay" xml:space="preserve">
+    <value>Log in now</value>
+  </data>
+  <data name="Rv_CuaBan" xml:space="preserve">
+    <value>Yours</value>
+  </data>
+  <data name="Rv_ChuaCoLaDauTien" xml:space="preserve">
+    <value>No reviews yet. Be the first!</value>
+  </data>
+  <data name="Rv_SoDanhGiaFormat" xml:space="preserve">
+    <value>({0} reviews)</value>
+  </data>
+  <data name="Rv_ChuaCoDanhGia" xml:space="preserve">
+    <value>No reviews yet</value>
+  </data>
+  <data name="RvAd_TieuDe" xml:space="preserve">
+    <value>Customer reviews</value>
+  </data>
+  <data name="RvAd_TongFormat" xml:space="preserve">
+    <value>{0} reviews in total</value>
+  </data>
+  <data name="RvAd_DiemTrungBinh" xml:space="preserve">
+    <value>average score</value>
+  </data>
+  <data name="RvAd_TimPlaceholder" xml:space="preserve">
+    <value>Search item or customer...</value>
+  </data>
+  <data name="RvAd_SoSao" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="RvAd_NhanXet" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="RvAd_Ngay" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="RvAd_ChuaCo" xml:space="preserve">
+    <value>No reviews yet.</value>
+  </data>
+  <data name="RvAd_KhongCoNhanXet" xml:space="preserve">
+    <value>(no comment)</value>
+  </data>
+  <data name="RvAd_XemTrenWeb" xml:space="preserve">
+    <value>View on website</value>
+  </data>
+  <data name="RvAd_XacNhanXoa" xml:space="preserve">
+    <value>Delete this review? The customer will be able to review this item again. This cannot be undone.</value>
+  </data>
+  <data name="Btn_Xoa" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Msg_TinNhanLienHe" xml:space="preserve">
+    <value>Contact messages</value>
+  </data>
+  <data name="Msg_TongFormat" xml:space="preserve">
+    <value>{0} messages</value>
+  </data>
+  <data name="Msg_ChuaDocFormat" xml:space="preserve">
+    <value>{0} unread</value>
+  </data>
+  <data name="Msg_LocChuaDocFormat" xml:space="preserve">
+    <value>Unread ({0})</value>
+  </data>
+  <data name="Msg_DaDoc" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Msg_NoiDung" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Msg_NgayGui" xml:space="preserve">
+    <value>Sent on</value>
+  </data>
+  <data name="Msg_KhongCo" xml:space="preserve">
+    <value>No messages.</value>
+  </data>
+  <data name="Msg_Moi" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Msg_Xem" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Msg_DanhDauChuaDoc" xml:space="preserve">
+    <value>Mark as unread</value>
+  </data>
+  <data name="Msg_DanhDauDaDoc" xml:space="preserve">
+    <value>Mark as read</value>
+  </data>
+  <data name="Msg_XacNhanXoa" xml:space="preserve">
+    <value>Delete this message? This cannot be undone.</value>
+  </data>
+  <data name="Msg_GuiLucFormat" xml:space="preserve">
+    <value>Sent at {0}</value>
+  </data>
+  <data name="Btn_QuayLai" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Msg_TraLoiEmail" xml:space="preserve">
+    <value>Reply by email</value>
+  </data>
+  <data name="Msg_TieuDeEmail" xml:space="preserve">
+    <value>Reply from SugarChills</value>
+  </data>
+  <data name="Inv_TieuDeTab" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
+  <data name="Inv_InHoaDon" xml:space="preserve">
+    <value>Print invoice</value>
+  </data>
+  <data name="Inv_Dong" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Inv_DaHuy" xml:space="preserve">
+    <value>CANCELLED</value>
+  </data>
+  <data name="Inv_KhauHieu" xml:space="preserve">
+    <value>Milk tea • Coffee • Ice cream • Pastries</value>
+  </data>
+  <data name="Inv_HoaDonBanHang" xml:space="preserve">
+    <value>SALES INVOICE</value>
+  </data>
+  <data name="Inv_So" xml:space="preserve">
+    <value>No.:</value>
+  </data>
+  <data name="Inv_NgayDat" xml:space="preserve">
+    <value>Order date:</value>
+  </data>
+  <data name="Inv_ThongTinGiaoHang" xml:space="preserve">
+    <value>Delivery details</value>
+  </data>
+  <data name="Inv_GhiChu" xml:space="preserve">
+    <value>Note:</value>
+  </data>
+  <data name="Inv_HinhThuc" xml:space="preserve">
+    <value>Method:</value>
+  </data>
+  <data name="Inv_TrangThaiDon" xml:space="preserve">
+    <value>Order status:</value>
+  </data>
+  <data name="Inv_ChoHoanTien" xml:space="preserve">
+    <value>Refund pending</value>
+  </data>
+  <data name="Inv_DaThanhToan" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Inv_DaHoanTien" xml:space="preserve">
+    <value>Refunded</value>
+  </data>
+  <data name="Inv_ChuaThanhToan" xml:space="preserve">
+    <value>Unpaid</value>
+  </data>
+  <data name="Inv_SL" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="Inv_TongCong" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="Inv_ConPhaiThu" xml:space="preserve">
+    <value>Amount due</value>
+  </data>
+  <data name="Inv_NguoiBan" xml:space="preserve">
+    <value>Seller</value>
+  </data>
+  <data name="Inv_KyTen" xml:space="preserve">
+    <value>(Signature and full name)</value>
+  </data>
+  <data name="Inv_CamOn" xml:space="preserve">
+    <value>Thank you for choosing SugarChills!</value>
+  </data>
+  <data name="Ord_ThanhToanFormat" xml:space="preserve">
+    <value>Payment ({0})</value>
+  </data>
+  <data name="Ord_ConThuFormat" xml:space="preserve">
+    <value>To collect: {0}</value>
+  </data>
+  <data name="Ord_ConPhaiThuNhan" xml:space="preserve">
+    <value>Amount due:</value>
+  </data>
+  <data name="Cart_DaFreeshipTuDong" xml:space="preserve">
+    <value>Free shipping applied automatically</value>
+  </data>
+  <data name="Cart_BamMaGoiY" xml:space="preserve">
+    <value>Tap a suggested code to apply it, or type a code in the box above.</value>
+  </data>
+  <data name="Cart_MaFreeshipThua" xml:space="preserve">
+    <value>Your order already gets free shipping automatically. This code adds no extra discount!</value>
+  </data>
+  <data name="Addr_TinhThanh" xml:space="preserve">
+    <value>Province / City</value>
+  </data>
+  <data name="Addr_PhuongXa" xml:space="preserve">
+    <value>Ward / Commune</value>
+  </data>
+  <data name="Addr_SoNhaPlaceholder" xml:space="preserve">
+    <value>House number and street (e.g. 12 Nguyen Van Bao)</value>
+  </data>
+  <data name="Addr_GiaoToi" xml:space="preserve">
+    <value>Deliver to:</value>
+  </data>
+  <data name="Addr_DangTai" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Addr_KhongTaiDuoc" xml:space="preserve">
+    <value>Could not load — try again</value>
+  </data>
+  <data name="Addr_ThieuDiaChi" xml:space="preserve">
+    <value>Please enter a delivery address.</value>
+  </data>
+  <data name="Addr_ThieuTinh" xml:space="preserve">
+    <value>Please choose a province / city.</value>
+  </data>
+  <data name="Addr_ThieuPhuong" xml:space="preserve">
+    <value>Please choose a ward / commune.</value>
+  </data>
+  <data name="Addr_ThieuSoNha" xml:space="preserve">
+    <value>Please enter the house number and street.</value>
+  </data>
+  <data name="Home_AnhFormat" xml:space="preserve">
+    <value>Image {0}</value>
+  </data>
+  <data name="Home_AltKhongGian" xml:space="preserve">
+    <value>Inside a SugarChills shop</value>
+  </data>
+  <data name="Home_AltTraChanh" xml:space="preserve">
+    <value>A cold ginger lemon tea</value>
+  </data>
+  <data name="Home_AltBanGhe" xml:space="preserve">
+    <value>Seats by the window</value>
+  </data>
+  <data name="Home_AltLyCaPhe" xml:space="preserve">
+    <value>A cup of coffee</value>
+  </data>
+  <data name="Home_XemTatCa" xml:space="preserve">
+    <value>View all</value>
+  </data>
+  <data name="Pop_PhiShip" xml:space="preserve">
+    <value>Shipping</value>
+  </data>
+  <data name="Pop_Giam" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Pop_DonTuFormat" xml:space="preserve">
+    <value>Orders from {0}</value>
+  </data>
+  <data name="Pop_MoiDon" xml:space="preserve">
+    <value>Any order</value>
+  </data>
+  <data name="Pop_GiamToiDa" xml:space="preserve">
+    <value>Up to</value>
+  </data>
+  <data name="Pop_MoiDonHang" xml:space="preserve">
+    <value>Per order</value>
+  </data>
+  <data name="Pop_SaoChepMa" xml:space="preserve">
+    <value>Click to copy the code</value>
+  </data>
+  <data name="Pop_NhapMa" xml:space="preserve">
+    <value>Use code</value>
+  </data>
+  <data name="Pop_XemUuDai" xml:space="preserve">
+    <value>SEE THE DEALS</value>
+  </data>
+  <data name="Promo_DangChay" xml:space="preserve">
+    <value>Current promotions</value>
+  </data>
+  <data name="Promo_KhuyenMai" xml:space="preserve">
+    <value>Promotions</value>
+  </data>
+  <data name="Promo_TatCa" xml:space="preserve">
+    <value>All promotions</value>
+  </data>
+  <data name="Promo_NhapMa" xml:space="preserve">
+    <value>Enter a code in your cart to get the discount</value>
+  </data>
+  <data name="Promo_ChuaCo" xml:space="preserve">
+    <value>There are no promotions right now.</value>
+  </data>
+  <data name="Contact_CanSdtEmail" xml:space="preserve">
+    <value>We need at least a phone number or an email to get back to you.</value>
+  </data>
+  <data name="Detail_XemTruocNgungBan" xml:space="preserve">
+    <value>Preview mode: this item is not on sale, so customers cannot see it. Turn on “On sale” in the admin page to show it on the menu.</value>
+  </data>
+  <data name="Acc_CuaToi" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="Acc_ChinhSuaThongTin" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="Acc_ChinhSuaCaNhan" xml:space="preserve">
+    <value>Edit personal information</value>
+  </data>
+  <data name="Acc_DoiMatKhauO" xml:space="preserve">
+    <value>Change your password on</value>
+  </data>
+  <data name="Acc_TrangRieng" xml:space="preserve">
+    <value>a separate page</value>
+  </data>
+  <data name="Acc_DiaChiPlaceholder" xml:space="preserve">
+    <value>House number, street, ward, district</value>
+  </data>
+  <data name="Acc_LuuThayDoi" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Btn_Huy" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Acc_DoiMatKhau" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Acc_NhapMatKhauHienTai" xml:space="preserve">
+    <value>Enter your current password to confirm the change.</value>
+  </data>
+  <data name="Acc_ToiThieu6" xml:space="preserve">
+    <value>At least 6 characters</value>
+  </data>
+  <data name="Acc_NhapLaiMatKhauMoi" xml:space="preserve">
+    <value>Re-enter the new password</value>
+  </data>
+  <data name="Acc_ChinhSua" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Acc_NhapMatKhau" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="Acc_HoacTiepTuc" xml:space="preserve">
+    <value>Or continue with</value>
+  </data>
+  <data name="Otp_QuenMatKhau" xml:space="preserve">
+    <value>Forgot password</value>
+  </data>
+  <data name="Otp_DatLai" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Otp_GioiThieu" xml:space="preserve">
+    <value>We send a 6-digit OTP to your registered email to verify it is you.</value>
+  </data>
+  <data name="Otp_Buoc1" xml:space="preserve">
+    <value>Step 1: enter your email</value>
+  </data>
+  <data name="Otp_Buoc2" xml:space="preserve">
+    <value>Step 2: enter the OTP</value>
+  </data>
+  <data name="Otp_Buoc3" xml:space="preserve">
+    <value>Step 3: set a new password</value>
+  </data>
+  <data name="Otp_HieuLuc" xml:space="preserve">
+    <value>The code is valid for 5 minutes</value>
+  </data>
+  <data name="Otp_QuenMatKhauHoi" xml:space="preserve">
+    <value>Forgot your password?</value>
+  </data>
+  <data name="Otp_DaNhoLai" xml:space="preserve">
+    <value>Remembered it?</value>
+  </data>
+  <data name="Otp_EmailDangKy" xml:space="preserve">
+    <value>Registered email</value>
+  </data>
+  <data name="Otp_GuiMa" xml:space="preserve">
+    <value>Send OTP</value>
+  </data>
+  <data name="Otp_DaGuiToi" xml:space="preserve">
+    <value>The OTP was sent to</value>
+  </data>
+  <data name="Otp_DoiEmail" xml:space="preserve">
+    <value>Change email / resend code</value>
+  </data>
+  <data name="Otp_Ma6So" xml:space="preserve">
+    <value>OTP code (6 digits)</value>
+  </data>
+  <data name="Otp_XacNhanMa" xml:space="preserve">
+    <value>Verify code</value>
+  </data>
+  <data name="Otp_DaXacMinh" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="Otp_HayDatMatKhau" xml:space="preserve">
+    <value>Please set a new password.</value>
+  </data>
+  <data name="Otp_MatKhauMoi" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Otp_It6" xml:space="preserve">
+    <value>At least 6 characters</value>
+  </data>
+  <data name="Otp_XacNhanMatKhauMoi" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="Otp_QuayLaiDangNhap" xml:space="preserve">
+    <value>Back to log in</value>
+  </data>
+  <data name="KM_Loai" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="KM_TongTien" xml:space="preserve">
+    <value>Order total</value>
+  </data>
+  <data name="KM_LoaiGiam" xml:space="preserve">
+    <value>Discount type</value>
+  </data>
+  <data name="KM_GiamTongTien" xml:space="preserve">
+    <value>Discount on order total</value>
+  </data>
+  <data name="KM_GiamPhiGiao" xml:space="preserve">
+    <value>Discount on delivery fee (COD)</value>
+  </data>
+  <data name="KM_GoiYFreeship" xml:space="preserve">
+    <value>"Discount on delivery fee" is for free-shipping codes.</value>
+  </data>
+  <data name="KM_Buoc1" xml:space="preserve">
+    <value>Customers enter the code on the cart page.</value>
+  </data>
+  <data name="KM_Buoc2" xml:space="preserve">
+    <value>The system checks that the code is valid and the order meets the minimum value.</value>
+  </data>
+  <data name="KM_Buoc3" xml:space="preserve">
+    <value>Discount = (subtotal or delivery fee, by type) × percentage, capped at "Maximum discount".</value>
+  </data>
+  <data name="KM_Buoc4" xml:space="preserve">
+    <value>The discount is saved on the order for reporting.</value>
+  </data>
+  <data name="Prod_BamDoiTrangThai" xml:space="preserve">
+    <value>Click to change the sale status</value>
+  </data>
+  <data name="Prod_DaCoTrongDonTruoc" xml:space="preserve">
+    <value>This product appears in</value>
+  </data>
+  <data name="Prod_DaCoTrongDonSau" xml:space="preserve">
+    <value>order lines, so it cannot be deleted. Set it to not on sale instead.</value>
+  </data>
+  <data name="Prod_NguonAnh" xml:space="preserve">
+    <value>Image source</value>
+  </data>
+  <data name="Prod_DanLink" xml:space="preserve">
+    <value>Paste an image link</value>
+  </data>
+  <data name="Prod_TaiTuMay" xml:space="preserve">
+    <value>Upload from your computer</value>
+  </data>
+  <data name="Prod_ChonAnh" xml:space="preserve">
+    <value>Choose an image</value>
+  </data>
+  <data name="Prod_GioiHanAnh" xml:space="preserve">
+    <value>JPG/PNG/GIF/WEBP images, up to 5MB.</value>
+  </data>
+  <data name="Err_TieuDeTab" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Err_TieuDe" xml:space="preserve">
+    <value>Oops, something went wrong</value>
+  </data>
+  <data name="Err_MoTa" xml:space="preserve">
+    <value>We hit an error while handling your request. Try reloading the page; if it still fails, go back to the home page.</value>
+  </data>
+  <data name="Err_VeTrangChu" xml:space="preserve">
+    <value>Back to home</value>
+  </data>
+  <data name="Page_HienThi" xml:space="preserve">
+    <value>Showing</value>
+  </data>
+  <data name="Page_PhanTrang" xml:space="preserve">
+    <value>Pagination</value>
+  </data>
+  <data name="Page_Truoc" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Page_Sau" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Rv_DangNhapDeDanhGia" xml:space="preserve">
+    <value>Log in to review this item.</value>
+  </data>
+  <data name="Rv_DaDanhGiaCamOn" xml:space="preserve">
+    <value>You have already reviewed this item. Thank you!</value>
+  </data>
+  <data name="Rv_ChiKhachDaMuaTrangThai" xml:space="preserve">
+    <value>Only customers with a "Completed" order containing this item can review it.</value>
+  </data>
+  <data name="Rv_ChonTu1Den5" xml:space="preserve">
+    <value>Please choose a rating from 1 to 5.</value>
+  </data>
+  <data name="Rv_NoiDungToiDaFormat" xml:space="preserve">
+    <value>Reviews are limited to {0} characters.</value>
+  </data>
+  <data name="Rv_MonKhongTonTai" xml:space="preserve">
+    <value>The item you want to review does not exist.</value>
+  </data>
+  <data name="Rv_DaDanhGia" xml:space="preserve">
+    <value>You have already reviewed this item.</value>
+  </data>
+  <data name="Rv_ChiKhachDaMua" xml:space="preserve">
+    <value>Only customers with a "Completed" order containing this item can review it.</value>
+  </data>
+  <data name="Rv_CamOn" xml:space="preserve">
+    <value>Thank you for your review!</value>
+  </data>
+  <data name="RvAd_KhongTimThay" xml:space="preserve">
+    <value>The review to delete was not found.</value>
+  </data>
+  <data name="RvAd_DaXoaFormat" xml:space="preserve">
+    <value>Review #{0} deleted.</value>
+  </data>
+  <data name="Msg_ChuaCoBang" xml:space="preserve">
+    <value>The LienLacs table is missing. Run QL_MatHangAnUong_ToanBo.sql in SSMS.</value>
+  </data>
+  <data name="Msg_KhongTimThay" xml:space="preserve">
+    <value>Message not found.</value>
+  </data>
+  <data name="Msg_ChiTietFormat" xml:space="preserve">
+    <value>Message #{0}</value>
+  </data>
+  <data name="Msg_DaDanhDauDoc" xml:space="preserve">
+    <value>Marked as read.</value>
+  </data>
+  <data name="Msg_DaDanhDauChuaDoc" xml:space="preserve">
+    <value>Marked as unread.</value>
+  </data>
+  <data name="Msg_DaXoaFormat" xml:space="preserve">
+    <value>Message #{0} deleted.</value>
+  </data>
+  <data name="Msg_KhongTimThayCanXoa" xml:space="preserve">
+    <value>The message to delete was not found.</value>
+  </data>
+  <data name="Inv_KhongCoQuyen" xml:space="preserve">
+    <value>You are not allowed to view this invoice.</value>
+  </data>
+  <data name="Cart_SoLuong1Den100" xml:space="preserve">
+    <value>Quantity must be between 1 and 100.</value>
+  </data>
+  <data name="Cart_TuyChonKhongHopLe" xml:space="preserve">
+    <value>Invalid product options.</value>
+  </data>
+  <data name="Cart_ToiDa100" xml:space="preserve">
+    <value>You cannot order more than 100 of one product.</value>
+  </data>
+  <data name="Cart_MaThuaFreeship" xml:space="preserve">
+    <value>Code {0} was applied, but your order already gets free delivery automatically (orders from {1}). This code adds no extra discount!</value>
+  </data>
+  <data name="Checkout_ThongTinKhongHopLe" xml:space="preserve">
+    <value>Invalid order information.</value>
+  </data>
+  <data name="Checkout_HinhThucKhongHopLe" xml:space="preserve">
+    <value>Invalid payment method.</value>
+  </data>
+  <data name="Cart_ChiConFormat" xml:space="preserve">
+    <value>Only {1} of "{0}" left in stock.</value>
+  </data>
+  <data name="Checkout_GioHangKhongHopLe" xml:space="preserve">
+    <value>Your cart is empty or the order data is invalid.</value>
+  </data>
+  <data name="Checkout_KhongTimThayTaiKhoan" xml:space="preserve">
+    <value>The ordering account was not found.</value>
+  </data>
+  <data name="Checkout_SoLuongTuyChonSai" xml:space="preserve">
+    <value>Invalid quantity or product options.</value>
+  </data>
+  <data name="Checkout_SanPhamNgungBan" xml:space="preserve">
+    <value>The product does not exist or is no longer sold.</value>
+  </data>
+  <data name="Checkout_MaKhongTonTai" xml:space="preserve">
+    <value>The discount code does not exist.</value>
+  </data>
+  <data name="Checkout_MaHetHan" xml:space="preserve">
+    <value>The discount code has expired or is not active.</value>
+  </data>
+  <data name="Checkout_MaChiApDungFormat" xml:space="preserve">
+    <value>Code {0} only applies to orders from {1}.</value>
+  </data>
+  <data name="Contact_ThieuHoTen" xml:space="preserve">
+    <value>Please enter your full name.</value>
+  </data>
+  <data name="Contact_HoTenDai" xml:space="preserve">
+    <value>Full name is limited to 100 characters.</value>
+  </data>
+  <data name="Contact_ThieuLienHe" xml:space="preserve">
+    <value>Please leave a phone number or an email so we can reply.</value>
+  </data>
+  <data name="Contact_SdtSai" xml:space="preserve">
+    <value>Invalid phone number (10–11 digits, starting with 0).</value>
+  </data>
+  <data name="Contact_EmailSai" xml:space="preserve">
+    <value>Invalid email format.</value>
+  </data>
+  <data name="Contact_EmailDai" xml:space="preserve">
+    <value>Email is limited to 150 characters.</value>
+  </data>
+  <data name="Contact_NoiDungNgan" xml:space="preserve">
+    <value>The message needs at least 10 characters.</value>
+  </data>
+  <data name="Contact_NoiDungDai" xml:space="preserve">
+    <value>The message is limited to 2000 characters.</value>
+  </data>
+  <data name="Contact_CamOnFormat" xml:space="preserve">
+    <value>Thank you {0}! Your message has been sent, SugarChills will reply as soon as possible.</value>
+  </data>
+  <data name="Contact_LoiGui" xml:space="preserve">
+    <value>Could not send your message. Please try again later or call the 1900 6789 hotline.</value>
+  </data>
+  <data name="SP_MonNoiBat" xml:space="preserve">
+    <value>Featured items</value>
+  </data>
+  <data name="SP_DangGiamGia" xml:space="preserve">
+    <value>On sale</value>
+  </data>
+  <data name="SP_MonMoi" xml:space="preserve">
+    <value>New arrivals</value>
+  </data>
+  <data name="SP_KhongTonTai" xml:space="preserve">
+    <value>The item you are looking for does not exist or is no longer sold.</value>
+  </data>
+  <data name="Acc_CapNhatThanhCong" xml:space="preserve">
+    <value>Your information has been updated.</value>
+  </data>
+  <data name="Acc_MatKhauHienTaiSai" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="Acc_DoiMatKhauThanhCong" xml:space="preserve">
+    <value>Password changed.</value>
+  </data>
+  <data name="Otp_EmailKhongHopLe" xml:space="preserve">
+    <value>Please enter a valid email.</value>
+  </data>
+  <data name="Otp_ChuaCauHinh" xml:space="preserve">
+    <value>Sending codes is not configured (SmtpUser/SmtpPass missing in Secrets.config).</value>
+  </data>
+  <data name="Otp_YeuCauQuaNhieu" xml:space="preserve">
+    <value>You requested too many codes. Please try again later.</value>
+  </data>
+  <data name="Otp_ChoGiayFormat" xml:space="preserve">
+    <value>Please wait {0} seconds before requesting another code.</value>
+  </data>
+  <data name="Otp_MailTieuDe" xml:space="preserve">
+    <value>SugarChills - Password reset code</value>
+  </data>
+  <data name="Otp_MailXinChao" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="Otp_MailMaCuaBan" xml:space="preserve">
+    <value>Your password reset code is:</value>
+  </data>
+  <data name="Otp_MailHieuLucFormat" xml:space="preserve">
+    <value>The code is valid for {0} minutes. If you did not request it, ignore this email.</value>
+  </data>
+  <data name="Otp_KhongGuiDuoc" xml:space="preserve">
+    <value>Could not send the email. Check the SMTP settings or try again later.</value>
+  </data>
+  <data name="Otp_DaGuiNeuCoFormat" xml:space="preserve">
+    <value>If this email is registered, an OTP has been sent (valid {0} minutes). Check your Spam folder too.</value>
+  </data>
+  <data name="Otp_HetHan" xml:space="preserve">
+    <value>The OTP expired or was entered wrong too many times. Click "Change email / resend code".</value>
+  </data>
+  <data name="Otp_Sai" xml:space="preserve">
+    <value>Incorrect OTP code.</value>
+  </data>
+  <data name="Otp_PhienHetHan" xml:space="preserve">
+    <value>Your verification session expired. Please request a new code.</value>
+  </data>
+  <data name="Otp_KhongTheDatLai" xml:space="preserve">
+    <value>The password of this account cannot be reset.</value>
+  </data>
+  <data name="Otp_DatLaiThanhCong" xml:space="preserve">
+    <value>Password reset! Please log in with your new password.</value>
+  </data>
+  <data name="OAuth_ChuaCauHinhFormat" xml:space="preserve">
+    <value>{0} login is not configured. Add the Client ID / Secret to Secrets.config (see Secrets.config.example).</value>
+  </data>
+  <data name="OAuth_DaHuyFormat" xml:space="preserve">
+    <value>You cancelled the {0} login.</value>
+  </data>
+  <data name="OAuth_PhienSaiFormat" xml:space="preserve">
+    <value>The {0} login session is invalid or expired. Please try again.</value>
+  </data>
+  <data name="OAuth_KhongKetNoiFormat" xml:space="preserve">
+    <value>Could not connect to {0}. Please try again later.</value>
+  </data>
+  <data name="OAuth_KhongTaoDuocFormat" xml:space="preserve">
+    <value>Could not create an account from {0}. Please register with email.</value>
+  </data>
+  <data name="OAuth_ChaoFormat" xml:space="preserve">
+    <value>Hi {0}! You are logged in with {1}. Please add your phone number so you can order and receive deliveries.</value>
+  </data>
+  <data name="Prod_KhongTimThay" xml:space="preserve">
+    <value>Product not found.</value>
+  </data>
+  <data name="Prod_KhongXoaDuocFormat" xml:space="preserve">
+    <value>"{0}" cannot be deleted because it is in orders. Turn off its sale status instead.</value>
+  </data>
+  <data name="Prod_KhongLuuDuoc" xml:space="preserve">
+    <value>Could not save. The data breaks a database rule or is in use elsewhere.</value>
+  </data>
+  <data name="Prod_ChonTepAnh" xml:space="preserve">
+    <value>Please choose an image file to upload.</value>
+  </data>
+  <data name="Prod_DinhDangAnh" xml:space="preserve">
+    <value>Only JPG, PNG, GIF or WEBP images are accepted.</value>
+  </data>
+  <data name="Prod_AnhQuaLon" xml:space="preserve">
+    <value>Images are limited to 5MB.</value>
+  </data>
+  <data name="Prod_ThieuTen" xml:space="preserve">
+    <value>Please enter the product name.</value>
+  </data>
+  <data name="Prod_TenDai" xml:space="preserve">
+    <value>Product name is limited to 150 characters.</value>
+  </data>
+  <data name="Prod_GiaSai" xml:space="preserve">
+    <value>Price must be between 1,000đ and 10,000,000đ.</value>
+  </data>
+  <data name="Prod_TonAm" xml:space="preserve">
+    <value>Stock cannot be negative.</value>
+  </data>
+  <data name="KM_KhongLuuDuoc" xml:space="preserve">
+    <value>Could not save. The code may already exist or the data breaks a database rule.</value>
+  </data>
+  <data name="KM_ThieuTen" xml:space="preserve">
+    <value>Please enter the promotion name.</value>
+  </data>
+  <data name="KM_ThieuMa" xml:space="preserve">
+    <value>Please enter the discount code.</value>
+  </data>
+  <data name="KM_PhanTramToiDa" xml:space="preserve">
+    <value>The discount percentage cannot exceed 100.</value>
+  </data>
+  <data name="KM_GiamAm" xml:space="preserve">
+    <value>Maximum discount cannot be negative.</value>
+  </data>
+  <data name="KM_DonAm" xml:space="preserve">
+    <value>Minimum order cannot be negative.</value>
+  </data>
+  <data name="KM_LoaiSai" xml:space="preserve">
+    <value>Invalid discount type.</value>
+  </data>
+  <data name="Loai_DuLieuSai" xml:space="preserve">
+    <value>Invalid category data.</value>
+  </data>
+  <data name="Loai_KhongTimThay" xml:space="preserve">
+    <value>Category not found.</value>
+  </data>
+  <data name="Loai_ConSanPhamFormat" xml:space="preserve">
+    <value>Category "{0}" cannot be deleted because it still has products.</value>
+  </data>
+  <data name="Loai_ThieuTen" xml:space="preserve">
+    <value>Please enter the category name.</value>
+  </data>
+  <data name="Loai_TenDai" xml:space="preserve">
+    <value>Category name cannot exceed 100 characters.</value>
+  </data>
+  <data name="Loai_MoTaDai" xml:space="preserve">
+    <value>Category description cannot exceed 500 characters.</value>
+  </data>
+  <data name="Loai_LinkAnhDai" xml:space="preserve">
+    <value>Image link cannot exceed 500 characters.</value>
+  </data>
+  <data name="Loai_ThuTuAm" xml:space="preserve">
+    <value>Order must be zero or greater.</value>
+  </data>
+  <data name="Js_CanDangNhap" xml:space="preserve">
+    <value>Please log in to continue.</value>
+  </data>
+  <data name="Js_KhongThemDuoc" xml:space="preserve">
+    <value>Could not add the product.</value>
+  </data>
+  <data name="Js_LoiThemGio" xml:space="preserve">
+    <value>Could not add to cart, please try again.</value>
+  </data>
+  <data name="Js_ChacChanXoa" xml:space="preserve">
+    <value>Are you sure you want to delete this?</value>
+  </data>
+  <data name="Status_ChoThanhToan" xml:space="preserve">
+    <value>Awaiting payment</value>
+  </data>
+  <data name="Status_ChoXacNhan" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Status_DaXacNhan" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Status_DangGiao" xml:space="preserve">
+    <value>Delivering</value>
+  </data>
+  <data name="Status_HoanThanh" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Status_DaHuy" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Opt_Duong" xml:space="preserve">
+    <value>Sugar</value>
+  </data>
+  <data name="Opt_Da" xml:space="preserve">
+    <value>Ice</value>
+  </data>
+  <data name="Top_TranChauDen" xml:space="preserve">
+    <value>Black pearls</value>
+  </data>
+  <data name="Top_TranChauTrang" xml:space="preserve">
+    <value>White pearls</value>
+  </data>
+  <data name="Top_ThachPhoMai" xml:space="preserve">
+    <value>Cheese jelly</value>
+  </data>
+  <data name="Top_KemCheese" xml:space="preserve">
+    <value>Cheese cream</value>
+  </data>
+  <data name="Top_PuddingTrung" xml:space="preserve">
+    <value>Egg pudding</value>
+  </data>
+  <data name="Top_ThachDua" xml:space="preserve">
+    <value>Coconut jelly</value>
+  </data>
+  <data name="Val_NhapHoTen" xml:space="preserve">
+    <value>Please enter your full name</value>
+  </data>
+  <data name="Val_NhapSdt" xml:space="preserve">
+    <value>Please enter your phone number</value>
+  </data>
+  <data name="Val_SdtSai" xml:space="preserve">
+    <value>Invalid phone number (10 digits starting with 03, 05, 07, 08, 09 or 02)</value>
+  </data>
+  <data name="Val_NhapDiaChiGiao" xml:space="preserve">
+    <value>Please enter a delivery address</value>
+  </data>
+  <data name="Val_DiaChiDoDai" xml:space="preserve">
+    <value>The address must be 10 to 250 characters (house number, street, ward, district)</value>
+  </data>
+  <data name="Val_NhapEmail" xml:space="preserve">
+    <value>Please enter your email</value>
+  </data>
+  <data name="Val_EmailKhongHopLe" xml:space="preserve">
+    <value>Invalid email</value>
+  </data>
+  <data name="Val_EmailSaiDinhDang" xml:space="preserve">
+    <value>Invalid email format</value>
+  </data>
+  <data name="Val_NhapMatKhauMoi" xml:space="preserve">
+    <value>Please enter a new password</value>
+  </data>
+  <data name="Val_MatKhauTu6TroLen" xml:space="preserve">
+    <value>The password needs at least 6 characters</value>
+  </data>
+  <data name="Val_XacNhanMatKhau" xml:space="preserve">
+    <value>Please confirm your password</value>
+  </data>
+  <data name="Val_XacNhanKhongKhop" xml:space="preserve">
+    <value>The confirmation password does not match</value>
+  </data>
+  <data name="Val_NhapMatKhauHienTai" xml:space="preserve">
+    <value>Please enter your current password</value>
+  </data>
+  <data name="Val_MatKhauTu6" xml:space="preserve">
+    <value>The password needs at least 6 characters</value>
+  </data>
+  <data name="Val_NhapLaiMatKhauMoi" xml:space="preserve">
+    <value>Please re-enter the new password</value>
+  </data>
+  <data name="Val_NhapLaiKhongKhop" xml:space="preserve">
+    <value>The passwords do not match</value>
+  </data>
+  <data name="Val_NhapMatKhau" xml:space="preserve">
+    <value>Please enter your password</value>
+  </data>
+  <data name="Val_NhapLaiMatKhau" xml:space="preserve">
+    <value>Please re-enter your password</value>
+  </data>
+  <data name="Val_NhapNguoiNhan" xml:space="preserve">
+    <value>Please enter the recipient name</value>
+  </data>
+  <data name="Val_ChonHinhThuc" xml:space="preserve">
+    <value>Please choose a payment method</value>
+  </data>
+  <data name="Val_ToiDaKyTu" xml:space="preserve">
+    <value>{0} is limited to {1} characters</value>
+  </data>
+  <data name="Fld_HoTen" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Fld_Sdt" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="Fld_DiaChi" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Fld_EmailDangKy" xml:space="preserve">
+    <value>Registered email</value>
+  </data>
+  <data name="Fld_MatKhauMoi" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Fld_XacNhanMatKhauMoi" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="Fld_MatKhauHienTai" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Fld_NhapLaiMatKhauMoi" xml:space="preserve">
+    <value>Re-enter new password</value>
+  </data>
+  <data name="Fld_MatKhau" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Fld_GhiNho" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Fld_NhapLaiMatKhau" xml:space="preserve">
+    <value>Re-enter password</value>
+  </data>
+  <data name="Fld_NguoiNhan" xml:space="preserve">
+    <value>Recipient</value>
+  </data>
+  <data name="Fld_DiaChiGiao" xml:space="preserve">
+    <value>Delivery address</value>
+  </data>
+  <data name="Fld_GhiChu" xml:space="preserve">
+    <value>Note to the shop</value>
+  </data>
+  <data name="Fld_HinhThuc" xml:space="preserve">
+    <value>Payment method</value>
+  </data>
+  <data name="Cart_DaMienPhiShip" xml:space="preserve">
+    <value>This order already gets free shipping automatically</value>
+  </data>
+  <data name="Cart_PhiShipThuong" xml:space="preserve">
+    <value>shipping</value>
+  </data>
+  <data name="Home_DaSaoChep" xml:space="preserve">
+    <value>Copied</value>
+  </data>
 </root>

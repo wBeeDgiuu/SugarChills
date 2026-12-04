@@ -21,15 +21,15 @@
                 </div>
 
                 <div class="col-md-4">
-                    <label class="form-label">Loại giảm</label>
+                    <label class="form-label">@Resources.Strings.KM_LoaiGiam</label>
                     @Html.DropDownListFor(m => m.LoaiGiam,
                         new List<SelectListItem>
                         {
-                            new SelectListItem { Value = "TongTien", Text = "Giảm tổng tiền" },
-                            new SelectListItem { Value = "PhiGiaoHang", Text = "Giảm phí giao hàng (COD)" }
+                            new SelectListItem { Value = "TongTien", Text = Resources.Strings.KM_GiamTongTien },
+                            new SelectListItem { Value = "PhiGiaoHang", Text = Resources.Strings.KM_GiamPhiGiao }
                         }, new { @class = "form-select" })
                     @Html.ValidationMessageFor(m => m.LoaiGiam)
-                    <small class="sc-text-muted">"Giảm phí giao hàng" dùng cho mã kiểu Freeship.</small>
+                    <small class="sc-text-muted">@Resources.Strings.KM_GoiYFreeship</small>
                 </div>
 
                 <div class="col-md-4">
@@ -90,10 +90,10 @@
         <div class="sc-panel">
             <h5 class="mb-3">@Resources.Strings.SellerKM_CachHoatDongHeading</h5>
             <ol class="sc-text-muted" style="font-size:14px;padding-left:18px">
-                <li class="mb-2">Khách nhập mã ở trang giỏ hàng.</li>
-                <li class="mb-2">Hệ thống kiểm tra mã còn hiệu lực và đơn hàng có đạt giá trị tối thiểu không.</li>
-                <li class="mb-2">Tiền giảm = (tạm tính hoặc phí giao hàng, tùy loại) × phần trăm giảm, nhưng không vượt quá "Giảm tối đa".</li>
-                <li>Số tiền giảm được lưu vào đơn hàng để phục vụ thống kê.</li>
+                <li class="mb-2">@Resources.Strings.KM_Buoc1</li>
+                <li class="mb-2">@Resources.Strings.KM_Buoc2</li>
+                <li class="mb-2">@Resources.Strings.KM_Buoc3</li>
+                <li>@Resources.Strings.KM_Buoc4</li>
             </ol>
 
             <div class="sc-alert sc-alert-warning" style="font-size:13px">

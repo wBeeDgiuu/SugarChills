@@ -4,6 +4,11 @@
 (function ($) {
     "use strict";
 
+    /* Chuỗi theo ngôn ngữ đang xem (Views/Shared/_ChuoiJs.cshtml); thiếu thì dùng tiếng Việt */
+    function chuoi(ten, macDinh) {
+        return (window.scChuoi && window.scChuoi[ten]) || macDinh;
+    }
+
     /* ---------- Toast thông báo nhỏ ---------- */
     function hienToast(noiDung, laLoi) {
         var $t = $("#scToast");
@@ -37,7 +42,7 @@
                 headers: { "X-Requested-With": "XMLHttpRequest" }
             }).done(function (kq) {
                 if (kq && kq.canDangNhap) {
-                    hienToast(kq.thongBao || "Bạn cần đăng nhập để tiếp tục.", true);
+                    hienToast(kq.thongBao || chuoi("canDangNhap", "Bạn cần đăng nhập để tiếp tục."), true);
                     setTimeout(function () {
                         window.location.href = "/TaiKhoan/DangNhap?returnUrl=" +
                             encodeURIComponent(location.pathname + location.search);
@@ -50,12 +55,12 @@
                     $badge.addClass("sc-nay");
                     hienToast(kq.thongBao);
                 } else {
-                    hienToast((kq && kq.thongBao) || "Không thêm được sản phẩm.", true);
+                    hienToast((kq && kq.thongBao) || chuoi("khongThemDuoc", "Không thêm được sản phẩm."), true);
                 }
             }).fail(function (xhr) {
                 // Không submit form kiểu thường nữa (sẽ bị chuyển sang trang giỏ hàng)
                 if (window.console) console.error("[ThemNhanh] HTTP " + xhr.status, xhr.responseText);
-                hienToast("Có lỗi khi thêm vào giỏ, vui lòng thử lại.", true);
+                hienToast(chuoi("loiThemGio", "Có lỗi khi thêm vào giỏ, vui lòng thử lại."), true);
             }).always(function () {
                 $nut.prop("disabled", false).removeClass("dang-xu-ly");
             });
@@ -107,7 +112,7 @@
 
             // Form xóa món / xóa hết: hỏi xác nhận TRƯỚC khi gửi
             if ($form.hasClass("can-xac-nhan") &&
-                !window.confirm($form.data("hoi") || "Bạn chắc chắn muốn xóa?")) return;
+                !window.confirm($form.data("hoi") || chuoi("chacChanXoa", "Bạn chắc chắn muốn xóa?"))) return;
 
             var phien = ++phienCapNhatGio;
             $("#khuVucGioHang").addClass("sc-dang-cap-nhat");
@@ -138,7 +143,7 @@
                 }
             }).catch(function (err) {
                 if (window.console) console.error("[ThemVaoGio]", err);
-                hienToast("Có lỗi khi thêm vào giỏ, vui lòng thử lại.", true);
+                hienToast(chuoi("loiThemGio", "Có lỗi khi thêm vào giỏ, vui lòng thử lại."), true);
             }).then(function () {
                 $nut.removeClass("dang-xu-ly");
             });
@@ -198,7 +203,7 @@
 
         /* ---------- 5. Xác nhận trước khi xóa ---------- */
         $(document).on("submit", "form.can-xac-nhan", function () {
-            var noiDung = $(this).data("hoi") || "Bạn chắc chắn muốn xóa?";
+            var noiDung = $(this).data("hoi") || chuoi("chacChanXoa", "Bạn chắc chắn muốn xóa?");
             return window.confirm(noiDung);
         });
 

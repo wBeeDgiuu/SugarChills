@@ -193,7 +193,7 @@ namespace QL_MatHangAnUong.Controllers
             var sp = db.SanPhams.Find(id);
             if (sp == null)
             {
-                ThongBao("Không tìm thấy sản phẩm.", "danger");
+                ThongBao(Ngu.S("Prod_KhongTimThay"), "danger");
                 return RedirectToAction("Index");
             }
 
@@ -201,7 +201,7 @@ namespace QL_MatHangAnUong.Controllers
             if (db.ChiTietDonHangs.Any(ct => ct.MaSP == id))
             {
                 ThongBao(string.Format(
-                    "Không thể xóa \"{0}\" vì đã có trong đơn hàng. Hãy tắt trạng thái bán thay vì xóa.",
+                    Ngu.S("Prod_KhongXoaDuocFormat"),
                     sp.TenSP), "danger");
                 return RedirectToAction("Index");
             }
@@ -274,7 +274,7 @@ namespace QL_MatHangAnUong.Controllers
             }
             catch (DbUpdateException)
             {
-                loi = "Không thể lưu vào cơ sở dữ liệu. Dữ liệu vi phạm ràng buộc hoặc đang được sử dụng ở nơi khác.";
+                loi = Ngu.S("Prod_KhongLuuDuoc");
                 return false;
             }
         }
@@ -285,20 +285,20 @@ namespace QL_MatHangAnUong.Controllers
 
             if (anhTaiLen == null || anhTaiLen.ContentLength <= 0)
             {
-                ModelState.AddModelError("HinhAnh", "Vui lòng chọn một tệp ảnh để tải lên.");
+                ModelState.AddModelError("HinhAnh", Ngu.S("Prod_ChonTepAnh"));
                 return;
             }
 
             string duoiFile = Path.GetExtension(anhTaiLen.FileName).ToLowerInvariant();
             if (!DuoiAnhChoPhep.Contains(duoiFile))
             {
-                ModelState.AddModelError("HinhAnh", "Chỉ chấp nhận ảnh định dạng JPG, PNG, GIF hoặc WEBP.");
+                ModelState.AddModelError("HinhAnh", Ngu.S("Prod_DinhDangAnh"));
                 return;
             }
 
             if (anhTaiLen.ContentLength > DungLuongAnhToiDa)
             {
-                ModelState.AddModelError("HinhAnh", "Dung lượng ảnh tối đa 5MB.");
+                ModelState.AddModelError("HinhAnh", Ngu.S("Prod_AnhQuaLon"));
                 return;
             }
 
@@ -326,12 +326,12 @@ namespace QL_MatHangAnUong.Controllers
                 ModelState.AddModelError("MaLoai", Ngu.S("SellerProd_ChonLoaiHopLe"));
 
             if (string.IsNullOrWhiteSpace(sp.TenSP))
-                ModelState.AddModelError("TenSP", "Vui lòng nhập tên sản phẩm.");
+                ModelState.AddModelError("TenSP", Ngu.S("Prod_ThieuTen"));
             else
             {
                 string ten = sp.TenSP.Trim();
                 if (ten.Length > 150)
-                    ModelState.AddModelError("TenSP", "Tên sản phẩm tối đa 150 ký tự.");
+                    ModelState.AddModelError("TenSP", Ngu.S("Prod_TenDai"));
 
                 // Cột TenSP có UNIQUE
                 if (db.SanPhams.Any(s => s.MaSP != sp.MaSP && s.TenSP == ten))
@@ -340,7 +340,7 @@ namespace QL_MatHangAnUong.Controllers
 
             // CHECK (Gia BETWEEN 1000 AND 10000000)
             if (sp.Gia < 1000 || sp.Gia > 10000000)
-                ModelState.AddModelError("Gia", "Giá bán phải từ 1.000đ đến 10.000.000đ.");
+                ModelState.AddModelError("Gia", Ngu.S("Prod_GiaSai"));
 
             // CHECK (GiaKhuyenMai IS NULL OR = 0 OR < Gia)
             if (sp.GiaKhuyenMai.HasValue && sp.GiaKhuyenMai.Value > 0 && sp.GiaKhuyenMai.Value >= sp.Gia)
@@ -353,7 +353,7 @@ namespace QL_MatHangAnUong.Controllers
                 sp.SoLuongTon = Math.Max(0, sp.SoLuongTon);
             }
             else if (sp.SoLuongTon < 0)
-                ModelState.AddModelError("SoLuongTon", "Số lượng tồn không được âm.");
+                ModelState.AddModelError("SoLuongTon", Ngu.S("Prod_TonAm"));
         }
 
         #endregion

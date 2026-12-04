@@ -258,6 +258,7 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_PhanTrang.cshtml" />
+    <Content Include="Views\Shared\_ChuoiJs.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Content\sugarchills.css" />
     <Content Include="Scripts\sugarchills.js" />

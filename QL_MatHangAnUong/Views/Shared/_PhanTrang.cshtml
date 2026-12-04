@@ -25,15 +25,15 @@
 {
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-3">
         <small class="sc-text-muted">
-            Hiển thị @((trang - 1) * soDong + 1)–@(Math.Min(trang * soDong, tongSoDong)) / @tongSoDong
+            @Resources.Strings.Page_HienThi @((trang - 1) * soDong + 1)–@(Math.Min(trang * soDong, tongSoDong)) / @tongSoDong
         </small>
 
         @if (tongSoTrang > 1)
         {
-            <nav aria-label="Phân trang">
+            <nav aria-label="@Resources.Strings.Page_PhanTrang">
                 <ul class="pagination pagination-sm mb-0">
                     <li class="page-item @(trang == 1 ? "disabled" : "")">
-                        <a class="page-link" href="@linkTrang(trang - 1)" aria-label="Trang trước"><i class="bi bi-chevron-left"></i></a>
+                        <a class="page-link" href="@linkTrang(trang - 1)" aria-label="@Resources.Strings.Page_Truoc"><i class="bi bi-chevron-left"></i></a>
                     </li>
 
                     @if (tu > 1)
@@ -62,7 +62,7 @@
                     }
 
                     <li class="page-item @(trang == tongSoTrang ? "disabled" : "")">
-                        <a class="page-link" href="@linkTrang(trang + 1)" aria-label="Trang sau"><i class="bi bi-chevron-right"></i></a>
+                        <a class="page-link" href="@linkTrang(trang + 1)" aria-label="@Resources.Strings.Page_Sau"><i class="bi bi-chevron-right"></i></a>
                     </li>
                 </ul>
             </nav>

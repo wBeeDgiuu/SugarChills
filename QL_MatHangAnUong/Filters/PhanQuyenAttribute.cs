@@ -25,7 +25,7 @@ namespace QL_MatHangAnUong.Filters
                 {
                     filterContext.Result = new JsonResult
                     {
-                        Data = new { thanhCong = false, canDangNhap = true, thongBao = "Bạn cần đăng nhập để tiếp tục." },
+                        Data = new { thanhCong = false, canDangNhap = true, thongBao = Ngu.S("Js_CanDangNhap") },
                         JsonRequestBehavior = JsonRequestBehavior.AllowGet
                     };
                     return;

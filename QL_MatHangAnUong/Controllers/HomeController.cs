@@ -74,7 +74,7 @@ namespace QL_MatHangAnUong.Controllers
         // GET: /Home/KhuyenMai
         public ActionResult KhuyenMai()
         {
-            ViewBag.Title = "Khuyến mãi đang chạy";
+            ViewBag.Title = Ngu.S("Promo_DangChay");
             return View(db.KhuyenMais
                 .Where(k => k.KichHoat
                          && k.NgayBatDau <= DateTime.Now
@@ -108,14 +108,14 @@ namespace QL_MatHangAnUong.Controllers
 
             // ----- Validation -----
             string loi = null;
-            if (hoTen.Length == 0) loi = "Vui lòng nhập họ và tên.";
-            else if (hoTen.Length > 100) loi = "Họ tên tối đa 100 ký tự.";
-            else if (soDienThoai.Length == 0 && email.Length == 0) loi = "Vui lòng để lại số điện thoại hoặc email để chúng tôi liên hệ lại.";
-            else if (soDienThoai.Length > 0 && !Regex.IsMatch(soDienThoai, @"^0\d{9,10}$")) loi = "Số điện thoại không hợp lệ (10–11 số, bắt đầu bằng 0).";
-            else if (email.Length > 0 && !Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) loi = "Email không đúng định dạng.";
-            else if (email.Length > 150) loi = "Email tối đa 150 ký tự.";
-            else if (noiDung.Length < 10) loi = "Nội dung cần ít nhất 10 ký tự.";
-            else if (noiDung.Length > 2000) loi = "Nội dung tối đa 2000 ký tự.";
+            if (hoTen.Length == 0) loi = Ngu.S("Contact_ThieuHoTen");
+            else if (hoTen.Length > 100) loi = Ngu.S("Contact_HoTenDai");
+            else if (soDienThoai.Length == 0 && email.Length == 0) loi = Ngu.S("Contact_ThieuLienHe");
+            else if (soDienThoai.Length > 0 && !Regex.IsMatch(soDienThoai, @"^0\d{9,10}$")) loi = Ngu.S("Contact_SdtSai");
+            else if (email.Length > 0 && !Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) loi = Ngu.S("Contact_EmailSai");
+            else if (email.Length > 150) loi = Ngu.S("Contact_EmailDai");
+            else if (noiDung.Length < 10) loi = Ngu.S("Contact_NoiDungNgan");
+            else if (noiDung.Length > 2000) loi = Ngu.S("Contact_NoiDungDai");
 
             if (loi != null)
             {
@@ -138,12 +138,12 @@ namespace QL_MatHangAnUong.Controllers
                     new SqlParameter("@Email", email.Length > 0 ? (object)email : DBNull.Value),
                     new SqlParameter("@NoiDung", noiDung));
 
-                ThongBao("Cảm ơn " + hoTen + "! Tin nhắn đã được gửi, SugarChills sẽ phản hồi sớm nhất có thể.");
+                ThongBao(string.Format(Ngu.S("Contact_CamOnFormat"), hoTen));
             }
             catch (SqlException ex)
             {
                 System.Diagnostics.Debug.WriteLine("[LienHe] " + ex.Message);
-                ThongBao("Có lỗi khi gửi tin nhắn. Vui lòng thử lại sau hoặc gọi hotline 1900 6789.", "danger");
+                ThongBao(Ngu.S("Contact_LoiGui"), "danger");
             }
 
             // Post/Redirect/Get: F5 không bị gửi trùng tin nhắn

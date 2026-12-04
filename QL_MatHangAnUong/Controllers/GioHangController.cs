@@ -65,14 +65,14 @@ namespace QL_MatHangAnUong.Controllers
 
             if (soLuong < 1 || soLuong > 100)
             {
-                ThongBao("Số lượng phải từ 1 đến 100.", "warning");
+                ThongBao(Ngu.S("Cart_SoLuong1Den100"), "warning");
                 return RedirectToAction("Index", "SanPham");
             }
 
             var dsTopping = (toppings ?? new string[0]).Distinct().ToList();
             if (!TuyChonHopLe(size, duong, da, dsTopping))
             {
-                ThongBao("Tùy chọn sản phẩm không hợp lệ.", "warning");
+                ThongBao(Ngu.S("Cart_TuyChonKhongHopLe"), "warning");
                 return RedirectToAction("Index", "SanPham");
             }
 
@@ -89,7 +89,7 @@ namespace QL_MatHangAnUong.Controllers
             var dongCungTuyChon = gio.Items.FirstOrDefault(i => i.Khoa == item.Khoa);
             if (dongCungTuyChon != null && dongCungTuyChon.SoLuong + soLuong > 100)
             {
-                ThongBao("Số lượng phải từ 1 đến 100.", "warning");
+                ThongBao(Ngu.S("Cart_SoLuong1Den100"), "warning");
                 return RedirectToAction("Index", "SanPham");
             }
 
@@ -140,7 +140,7 @@ namespace QL_MatHangAnUong.Controllers
             var dongCungTuyChon = gio.Items.FirstOrDefault(i => i.Khoa == item.Khoa);
             if (dongCungTuyChon != null && dongCungTuyChon.SoLuong >= 100)
             {
-                const string loiSoLuong = "Số lượng mỗi sản phẩm không được vượt quá 100.";
+                string loiSoLuong = Ngu.S("Cart_ToiDa100");
                 if (Request.IsAjaxRequest())
                     return Json(new { thanhCong = false, thongBao = loiSoLuong });
 
@@ -187,7 +187,7 @@ namespace QL_MatHangAnUong.Controllers
                 return TraVeLoiCapNhat(Ngu.S("Cart_SanPhamKhongTonTai"));
 
             if (soLuong > 100)
-                return TraVeLoiCapNhat("Số lượng phải từ 1 đến 100.");
+                return TraVeLoiCapNhat(Ngu.S("Cart_SoLuong1Den100"));
 
             if (soLuong > 0)
             {
@@ -200,7 +200,7 @@ namespace QL_MatHangAnUong.Controllers
                     return TraVeLoiCapNhat(loiTonKho);
 
                 if (!TuyChonHopLe(item.Size, item.Duong, item.Da, item.Toppings))
-                    return TraVeLoiCapNhat("Tùy chọn sản phẩm không hợp lệ.");
+                    return TraVeLoiCapNhat(Ngu.S("Cart_TuyChonKhongHopLe"));
 
                 item.TenSP = sp.TenSP;
                 item.HinhAnh = sp.HinhAnh;
@@ -285,7 +285,7 @@ namespace QL_MatHangAnUong.Controllers
                 if (km.LoaiGiam == KhuyenMai.GiamPhiGiaoHang && phiGiaoXemTruoc == 0)
                 {
                     ThongBao(string.Format(
-                        "Mã {0} đã được áp dụng, nhưng đơn hàng của bạn đã được miễn phí giao hàng tự động (đơn từ {1}). Mã này không mang lại thêm ưu đãi!",
+                        Ngu.S("Cart_MaThuaFreeship"),
                         km.MaGiamGia.ToUpper(), DinhDang.Tien(MucMienPhiGiaoHang)), "warning");
                 }
                 else
@@ -352,14 +352,14 @@ namespace QL_MatHangAnUong.Controllers
             if (model == null)
             {
                 model = new DatHangViewModel();
-                ModelState.AddModelError("", "Thông tin đặt hàng không hợp lệ.");
+                ModelState.AddModelError("", Ngu.S("Checkout_ThongTinKhongHopLe"));
             }
 
             if (canhBao.Count > 0)
                 ModelState.AddModelError("", string.Join(" ", canhBao.Distinct()));
 
             if (model.HinhThucThanhToan != "COD" && model.HinhThucThanhToan != "QR")
-                ModelState.AddModelError("HinhThucThanhToan", "Hình thức thanh toán không hợp lệ.");
+                ModelState.AddModelError("HinhThucThanhToan", Ngu.S("Checkout_HinhThucKhongHopLe"));
             else if (model.HinhThucThanhToan == "QR" && !SePay.DaCauHinh())
                 ModelState.AddModelError("HinhThucThanhToan", Ngu.S("Pay_ChuaCauHinh"));
 
@@ -503,7 +503,7 @@ namespace QL_MatHangAnUong.Controllers
                 .Sum(i => (long)i.SoLuong);
             long soLuongYeuCau = soLuongTrongGio + soLuongThem;
             if (!sp.DuHang(soLuongYeuCau))
-                return string.Format("Sản phẩm \"{0}\" chỉ còn {1} sản phẩm trong kho.", sp.TenSP, sp.SoLuongTon);
+                return string.Format(Ngu.S("Cart_ChiConFormat"), sp.TenSP, sp.SoLuongTon);
             return null;
         }
 
@@ -533,7 +533,7 @@ namespace QL_MatHangAnUong.Controllers
                 {
                     item.GiaGoc = 0;
                     item.DonGia = 0;
-                    canhBao.Add("Tùy chọn sản phẩm không hợp lệ.");
+                    canhBao.Add(Ngu.S("Cart_TuyChonKhongHopLe"));
                     continue;
                 }
 
@@ -547,7 +547,7 @@ namespace QL_MatHangAnUong.Controllers
             {
                 SanPham sp;
                 if (sanPhams.TryGetValue(entry.Key, out sp) && sp.DangBan && !sp.DuHang(entry.Value))
-                    canhBao.Add(string.Format("Sản phẩm \"{0}\" chỉ còn {1} sản phẩm trong kho.", sp.TenSP, sp.SoLuongTon));
+                    canhBao.Add(string.Format(Ngu.S("Cart_ChiConFormat"), sp.TenSP, sp.SoLuongTon));
             }
 
             PhienLamViec.LuuGioHang(Session, gio);
@@ -586,20 +586,20 @@ namespace QL_MatHangAnUong.Controllers
             {
                 if (dh == null || items == null || items.Count == 0)
                 {
-                    loi = "Giỏ hàng đang trống hoặc dữ liệu đơn hàng không hợp lệ.";
+                    loi = Ngu.S("Checkout_GioHangKhongHopLe");
                     return false;
                 }
 
                 if (!dh.MaND.HasValue || !db.NguoiDungs.Any(n => n.MaND == dh.MaND.Value))
                 {
-                    loi = "Không tìm thấy tài khoản đặt hàng.";
+                    loi = Ngu.S("Checkout_KhongTimThayTaiKhoan");
                     return false;
                 }
 
                 if (items.Any(i => i == null || i.MaSP <= 0 || i.SoLuong < 1 || i.SoLuong > 100
                                    || !TuyChonHopLe(i.Size, i.Duong, i.Da, i.Toppings)))
                 {
-                    loi = "Số lượng hoặc tùy chọn sản phẩm không hợp lệ.";
+                    loi = Ngu.S("Checkout_SoLuongTuyChonSai");
                     return false;
                 }
 
@@ -632,13 +632,13 @@ namespace QL_MatHangAnUong.Controllers
                     SanPham sp;
                     if (!sanPhams.TryGetValue(entry.Key, out sp) || !sp.DangBan)
                     {
-                        loi = "Sản phẩm không tồn tại hoặc đã ngừng bán.";
+                        loi = Ngu.S("Checkout_SanPhamNgungBan");
                         return false;
                     }
 
                     if (!sp.DuHang(entry.Value))
                     {
-                        loi = string.Format("Sản phẩm \"{0}\" chỉ còn {1} sản phẩm trong kho.",
+                        loi = string.Format(Ngu.S("Cart_ChiConFormat"),
                             sp.TenSP, sp.SoLuongTon);
                         return false;
                     }
@@ -673,17 +673,17 @@ namespace QL_MatHangAnUong.Controllers
                     var km = db.KhuyenMais.FirstOrDefault(k => k.MaGiamGia == maGiamGia);
                     if (km == null)
                     {
-                        loi = "Mã giảm giá không tồn tại.";
+                        loi = Ngu.S("Checkout_MaKhongTonTai");
                         return false;
                     }
                     if (!km.ConHieuLuc)
                     {
-                        loi = "Mã giảm giá đã hết hạn hoặc chưa được kích hoạt.";
+                        loi = Ngu.S("Checkout_MaHetHan");
                         return false;
                     }
                     if (tamTinh < km.DonToiThieu)
                     {
-                        loi = string.Format("Mã {0} chỉ áp dụng cho đơn từ {1}.",
+                        loi = string.Format(Ngu.S("Checkout_MaChiApDungFormat"),
                             km.MaGiamGia.ToUpper(), DinhDang.Tien(km.DonToiThieu));
                         return false;
                     }

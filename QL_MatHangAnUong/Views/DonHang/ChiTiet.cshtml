@@ -22,7 +22,7 @@
             <div class="sc-panel">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <h4 class="mb-0">@(string.Format(Resources.Strings.Order_DonFormat, Model.MaDH))</h4>
-                    <span class="sc-badge @Model.CssTrangThai">@Model.TrangThai</span>
+                    <span class="sc-badge @Model.CssTrangThai">@Model.TenTrangThai</span>
                 </div>
                 <div class="sc-text-muted small mt-1">@(string.Format(Resources.Strings.Order_DatLucFormat, DinhDang.NgayGio(Model.NgayDat)))</div>
 
@@ -37,7 +37,7 @@
                     <div class="sc-timeline mt-4">
                         @for (int i = 0; i < cacBuoc.Length; i++)
                         {
-                            <div class="sc-timeline-step @(i <= buocHienTai ? "done" : "")">@cacBuoc[i]</div>
+                            <div class="sc-timeline-step @(i <= buocHienTai ? "done" : "")">@QL_MatHangAnUong.Helpers.Ngu.TrangThai(cacBuoc[i])</div>
                         }
                     </div>
                 }
@@ -60,7 +60,7 @@
                                 <tr>
                                     <td>
                                         <a href="@Url.Action("ChiTiet", "SanPham", new { id = ct.MaSP })" class="fw-bold">@ct.TenSP</a>
-                                        <div class="small sc-text-muted">@ct.TuyChon</div>
+                                        <div class="small sc-text-muted">@QL_MatHangAnUong.Helpers.Ngu.TuyChon(ct.TuyChon)</div>
                                     </td>
                                     <td class="text-center">@DinhDang.Tien(ct.DonGia)</td>
                                     <td class="text-center">@ct.SoLuong</td>
@@ -104,14 +104,14 @@
                         @Model.HinhThucThanhToan
                         @if (Model.DaThanhToan)
                         {
-                            <span class="sc-badge badge-success ms-1">Đã thanh toán</span>
+                            <span class="sc-badge badge-success ms-1">@Resources.Strings.Inv_DaThanhToan</span>
                         }
                     </span>
                 </div>
                 @if (!Model.DaThanhToan && !daHuy)
                 {
                     <div class="sc-summary-row">
-                        <span class="sc-text-muted">Còn phải thu</span>
+                        <span class="sc-text-muted">@Resources.Strings.Inv_ConPhaiThu</span>
                         <span>@DinhDang.Tien(Model.SoTienConLai)</span>
                     </div>
                 }
@@ -157,7 +157,7 @@
                 }
 
                 <a href="@Url.Action("In", "HoaDon", new { id = Model.MaDH, tuDongIn = true })" target="_blank" class="btn btn-sc-outline w-100 mt-2">
-                    <i class="bi bi-printer"></i> In hóa đơn
+                    <i class="bi bi-printer"></i> @Resources.Strings.Inv_InHoaDon
                 </a>
 
                 <a href="@Url.Action("Index", "DonHang")" class="btn btn-sc-soft w-100 mt-2">@Resources.Strings.Order_VeDanhSachDon</a>

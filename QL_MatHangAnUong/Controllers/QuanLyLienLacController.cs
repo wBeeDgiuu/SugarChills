@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QL_MatHangAnUong.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
@@ -17,13 +18,15 @@ namespace QL_MatHangAnUong.Controllers
     {
         // SqlException.Number = 208: "Invalid object name" → chưa chạy script tạo bảng
         private const int LoiChuaCoBang = 208;
-        private const string ThongBaoChuaCoBang =
-            "Chưa có bảng LienLacs trong database. Hãy chạy file TaoBang_LienLacs.sql trong SSMS.";
+        private static string ThongBaoChuaCoBang
+        {
+            get { return Ngu.S("Msg_ChuaCoBang"); }
+        }
 
         // GET: /QuanLyLienLac?loc=chuadoc
         public ActionResult Index(string loc = "tatca", int trang = 1)
         {
-            ViewBag.Title = "Tin nhắn khách hàng";
+            ViewBag.Title = Ngu.S("Seller_TinNhanKhachHang");
             ViewBag.Loc = loc;
 
             List<LienLac> ds;
@@ -53,7 +56,7 @@ namespace QL_MatHangAnUong.Controllers
         public ActionResult ChiTiet(int id)
         {
             var tin = TimTheoMa(id);
-            if (tin == null) return HttpNotFound("Không tìm thấy tin nhắn.");
+            if (tin == null) return HttpNotFound(Ngu.S("Msg_KhongTimThay"));
 
             if (!tin.DaDoc)
             {
@@ -61,7 +64,7 @@ namespace QL_MatHangAnUong.Controllers
                 tin.DaDoc = true;
             }
 
-            ViewBag.Title = "Chi tiết tin nhắn #" + id;
+            ViewBag.Title = string.Format(Ngu.S("Msg_ChiTietFormat"), id);
             return View(tin);
         }
 
@@ -71,9 +74,9 @@ namespace QL_MatHangAnUong.Controllers
         public ActionResult DanhDau(int id, bool daDoc, string loc = "tatca")
         {
             if (CapNhatDaDoc(id, daDoc) == 0)
-                ThongBao("Không tìm thấy tin nhắn.", "danger");
+                ThongBao(Ngu.S("Msg_KhongTimThay"), "danger");
             else
-                ThongBao(daDoc ? "Đã đánh dấu là đã đọc." : "Đã đánh dấu là chưa đọc.");
+                ThongBao(daDoc ? Ngu.S("Msg_DaDanhDauDoc") : Ngu.S("Msg_DaDanhDauChuaDoc"));
 
             return RedirectToAction("Index", new { loc });
         }
@@ -87,8 +90,8 @@ namespace QL_MatHangAnUong.Controllers
                 "DELETE FROM LienLacs WHERE MaLienLac = @id",
                 new SqlParameter("@id", id));
 
-            if (soDong == 0) ThongBao("Không tìm thấy tin nhắn cần xóa.", "danger");
-            else ThongBao("Đã xóa tin nhắn #" + id + ".");
+            if (soDong == 0) ThongBao(Ngu.S("Msg_KhongTimThayCanXoa"), "danger");
+            else ThongBao(string.Format(Ngu.S("Msg_DaXoaFormat"), id));
 
             return RedirectToAction("Index", new { loc });
         }

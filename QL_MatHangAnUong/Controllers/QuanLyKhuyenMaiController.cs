@@ -192,7 +192,7 @@ namespace QL_MatHangAnUong.Controllers
             }
             catch (DbUpdateException)
             {
-                loi = "Không thể lưu vào cơ sở dữ liệu. Mã giảm giá có thể bị trùng hoặc dữ liệu vi phạm ràng buộc.";
+                loi = Ngu.S("KM_KhongLuuDuoc");
                 return false;
             }
         }
@@ -201,11 +201,11 @@ namespace QL_MatHangAnUong.Controllers
         private void KiemTraNghiepVu(KhuyenMai km, int? boQuaMaKM)
         {
             if (string.IsNullOrWhiteSpace(km.TenKM))
-                ModelState.AddModelError("TenKM", "Vui lòng nhập tên chương trình.");
+                ModelState.AddModelError("TenKM", Ngu.S("KM_ThieuTen"));
 
             // Mã giảm giá: bắt buộc + không trùng (cột MaGiamGia có UNIQUE)
             if (string.IsNullOrWhiteSpace(km.MaGiamGia))
-                ModelState.AddModelError("MaGiamGia", "Vui lòng nhập mã giảm giá.");
+                ModelState.AddModelError("MaGiamGia", Ngu.S("KM_ThieuMa"));
             else
             {
                 string ma = km.MaGiamGia;
@@ -224,17 +224,17 @@ namespace QL_MatHangAnUong.Controllers
             if (km.PhanTramGiam <= 0)
                 ModelState.AddModelError("PhanTramGiam", Ngu.S("SellerKM_PhanTramPhaiLonHon0"));
             else if (km.PhanTramGiam > 100)
-                ModelState.AddModelError("PhanTramGiam", "Phần trăm giảm tối đa là 100.");
+                ModelState.AddModelError("PhanTramGiam", Ngu.S("KM_PhanTramToiDa"));
 
             if (km.GiamToiDa < 0)
-                ModelState.AddModelError("GiamToiDa", "Mức giảm tối đa không được âm.");
+                ModelState.AddModelError("GiamToiDa", Ngu.S("KM_GiamAm"));
 
             if (km.DonToiThieu < 0)
-                ModelState.AddModelError("DonToiThieu", "Đơn tối thiểu không được âm.");
+                ModelState.AddModelError("DonToiThieu", Ngu.S("KM_DonAm"));
 
             // CHECK (LoaiGiam IN ('TongTien','PhiGiaoHang'))
             if (km.LoaiGiam != LoaiTongTien && km.LoaiGiam != LoaiPhiGiaoHang)
-                ModelState.AddModelError("LoaiGiam", "Loại giảm không hợp lệ.");
+                ModelState.AddModelError("LoaiGiam", Ngu.S("KM_LoaiSai"));
         }
 
         #endregion

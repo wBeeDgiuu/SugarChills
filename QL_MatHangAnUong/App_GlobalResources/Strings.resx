@@ -1747,4 +1747,958 @@
   <data name="SellerProd_TonDaThayDoiFormat" xml:space="preserve">
     <value>Tồn kho vừa thay đổi do có đơn đặt hoặc hủy (hiện còn {0}). Hãy nhập lại số lượng rồi lưu.</value>
   </data>
+  <data name="Seller_TinNhanKhachHang" xml:space="preserve">
+    <value>Tin nhắn khách hàng</value>
+  </data>
+  <data name="Seller_DanhGiaSanPham" xml:space="preserve">
+    <value>Đánh giá sản phẩm</value>
+  </data>
+  <data name="Seller_TieuDeTab" xml:space="preserve">
+    <value>Quản trị SugarChills</value>
+  </data>
+  <data name="Rv_LuotDanhGiaFormat" xml:space="preserve">
+    <value>{0} lượt đánh giá</value>
+  </data>
+  <data name="Rv_ChonSoSao" xml:space="preserve">
+    <value>Chọn số sao</value>
+  </data>
+  <data name="Rv_SoSaoFormat" xml:space="preserve">
+    <value>{0} sao</value>
+  </data>
+  <data name="Rv_NhanXetKhongBatBuoc" xml:space="preserve">
+    <value>Nhận xét (không bắt buộc)</value>
+  </data>
+  <data name="Rv_NhanXetPlaceholder" xml:space="preserve">
+    <value>Món này thế nào? Chia sẻ để mọi người chọn món dễ hơn nhé...</value>
+  </data>
+  <data name="Rv_GuiDanhGia" xml:space="preserve">
+    <value>Gửi đánh giá</value>
+  </data>
+  <data name="Rv_DangNhapNgay" xml:space="preserve">
+    <value>Đăng nhập ngay</value>
+  </data>
+  <data name="Rv_CuaBan" xml:space="preserve">
+    <value>Của bạn</value>
+  </data>
+  <data name="Rv_ChuaCoLaDauTien" xml:space="preserve">
+    <value>Chưa có đánh giá nào. Hãy là người đầu tiên!</value>
+  </data>
+  <data name="Rv_SoDanhGiaFormat" xml:space="preserve">
+    <value>({0} đánh giá)</value>
+  </data>
+  <data name="Rv_ChuaCoDanhGia" xml:space="preserve">
+    <value>Chưa có đánh giá</value>
+  </data>
+  <data name="RvAd_TieuDe" xml:space="preserve">
+    <value>Đánh giá của khách hàng</value>
+  </data>
+  <data name="RvAd_TongFormat" xml:space="preserve">
+    <value>Tổng {0} đánh giá</value>
+  </data>
+  <data name="RvAd_DiemTrungBinh" xml:space="preserve">
+    <value>điểm trung bình</value>
+  </data>
+  <data name="RvAd_TimPlaceholder" xml:space="preserve">
+    <value>Tìm tên món hoặc khách...</value>
+  </data>
+  <data name="RvAd_SoSao" xml:space="preserve">
+    <value>Số sao</value>
+  </data>
+  <data name="RvAd_NhanXet" xml:space="preserve">
+    <value>Nhận xét</value>
+  </data>
+  <data name="RvAd_Ngay" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="RvAd_ChuaCo" xml:space="preserve">
+    <value>Chưa có đánh giá nào.</value>
+  </data>
+  <data name="RvAd_KhongCoNhanXet" xml:space="preserve">
+    <value>(không có nhận xét)</value>
+  </data>
+  <data name="RvAd_XemTrenWeb" xml:space="preserve">
+    <value>Xem trên website</value>
+  </data>
+  <data name="RvAd_XacNhanXoa" xml:space="preserve">
+    <value>Xóa đánh giá này? Khách sẽ được đánh giá lại món này. Không thể khôi phục.</value>
+  </data>
+  <data name="Btn_Xoa" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Msg_TinNhanLienHe" xml:space="preserve">
+    <value>Tin nhắn liên hệ</value>
+  </data>
+  <data name="Msg_TongFormat" xml:space="preserve">
+    <value>Tổng {0} tin</value>
+  </data>
+  <data name="Msg_ChuaDocFormat" xml:space="preserve">
+    <value>{0} chưa đọc</value>
+  </data>
+  <data name="Msg_LocChuaDocFormat" xml:space="preserve">
+    <value>Chưa đọc ({0})</value>
+  </data>
+  <data name="Msg_DaDoc" xml:space="preserve">
+    <value>Đã đọc</value>
+  </data>
+  <data name="Msg_NoiDung" xml:space="preserve">
+    <value>Nội dung</value>
+  </data>
+  <data name="Msg_NgayGui" xml:space="preserve">
+    <value>Ngày gửi</value>
+  </data>
+  <data name="Msg_KhongCo" xml:space="preserve">
+    <value>Không có tin nhắn nào.</value>
+  </data>
+  <data name="Msg_Moi" xml:space="preserve">
+    <value>Mới</value>
+  </data>
+  <data name="Msg_Xem" xml:space="preserve">
+    <value>Xem</value>
+  </data>
+  <data name="Msg_DanhDauChuaDoc" xml:space="preserve">
+    <value>Đánh dấu chưa đọc</value>
+  </data>
+  <data name="Msg_DanhDauDaDoc" xml:space="preserve">
+    <value>Đánh dấu đã đọc</value>
+  </data>
+  <data name="Msg_XacNhanXoa" xml:space="preserve">
+    <value>Xóa tin nhắn này? Không thể khôi phục.</value>
+  </data>
+  <data name="Msg_GuiLucFormat" xml:space="preserve">
+    <value>Gửi lúc {0}</value>
+  </data>
+  <data name="Btn_QuayLai" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Msg_TraLoiEmail" xml:space="preserve">
+    <value>Trả lời qua email</value>
+  </data>
+  <data name="Msg_TieuDeEmail" xml:space="preserve">
+    <value>SugarChills phản hồi</value>
+  </data>
+  <data name="Inv_TieuDeTab" xml:space="preserve">
+    <value>Hóa đơn</value>
+  </data>
+  <data name="Inv_InHoaDon" xml:space="preserve">
+    <value>In hóa đơn</value>
+  </data>
+  <data name="Inv_Dong" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Inv_DaHuy" xml:space="preserve">
+    <value>ĐÃ HỦY</value>
+  </data>
+  <data name="Inv_KhauHieu" xml:space="preserve">
+    <value>Trà sữa • Cà phê • Kem • Bánh ngọt</value>
+  </data>
+  <data name="Inv_HoaDonBanHang" xml:space="preserve">
+    <value>HÓA ĐƠN BÁN HÀNG</value>
+  </data>
+  <data name="Inv_So" xml:space="preserve">
+    <value>Số:</value>
+  </data>
+  <data name="Inv_NgayDat" xml:space="preserve">
+    <value>Ngày đặt:</value>
+  </data>
+  <data name="Inv_ThongTinGiaoHang" xml:space="preserve">
+    <value>Thông tin giao hàng</value>
+  </data>
+  <data name="Inv_GhiChu" xml:space="preserve">
+    <value>Ghi chú:</value>
+  </data>
+  <data name="Inv_HinhThuc" xml:space="preserve">
+    <value>Hình thức:</value>
+  </data>
+  <data name="Inv_TrangThaiDon" xml:space="preserve">
+    <value>Trạng thái đơn:</value>
+  </data>
+  <data name="Inv_ChoHoanTien" xml:space="preserve">
+    <value>Chờ hoàn tiền</value>
+  </data>
+  <data name="Inv_DaThanhToan" xml:space="preserve">
+    <value>Đã thanh toán</value>
+  </data>
+  <data name="Inv_DaHoanTien" xml:space="preserve">
+    <value>Đã hoàn tiền</value>
+  </data>
+  <data name="Inv_ChuaThanhToan" xml:space="preserve">
+    <value>Chưa thanh toán</value>
+  </data>
+  <data name="Inv_SL" xml:space="preserve">
+    <value>SL</value>
+  </data>
+  <data name="Inv_TongCong" xml:space="preserve">
+    <value>TỔNG CỘNG</value>
+  </data>
+  <data name="Inv_ConPhaiThu" xml:space="preserve">
+    <value>Còn phải thu</value>
+  </data>
+  <data name="Inv_NguoiBan" xml:space="preserve">
+    <value>Người bán</value>
+  </data>
+  <data name="Inv_KyTen" xml:space="preserve">
+    <value>(Ký, ghi rõ họ tên)</value>
+  </data>
+  <data name="Inv_CamOn" xml:space="preserve">
+    <value>Cảm ơn quý khách đã ủng hộ SugarChills!</value>
+  </data>
+  <data name="Ord_ThanhToanFormat" xml:space="preserve">
+    <value>Thanh toán ({0})</value>
+  </data>
+  <data name="Ord_ConThuFormat" xml:space="preserve">
+    <value>Còn thu {0}</value>
+  </data>
+  <data name="Ord_ConPhaiThuNhan" xml:space="preserve">
+    <value>Còn phải thu:</value>
+  </data>
+  <data name="Cart_DaFreeshipTuDong" xml:space="preserve">
+    <value>Đã freeship tự động</value>
+  </data>
+  <data name="Cart_BamMaGoiY" xml:space="preserve">
+    <value>Bấm vào mã gợi ý để áp dụng ngay, hoặc nhập mã ở ô trên.</value>
+  </data>
+  <data name="Cart_MaFreeshipThua" xml:space="preserve">
+    <value>Đơn hàng của bạn đã được miễn phí giao hàng tự động. Mã này không mang lại thêm ưu đãi!</value>
+  </data>
+  <data name="Addr_TinhThanh" xml:space="preserve">
+    <value>Tỉnh / Thành phố</value>
+  </data>
+  <data name="Addr_PhuongXa" xml:space="preserve">
+    <value>Phường / Xã</value>
+  </data>
+  <data name="Addr_SoNhaPlaceholder" xml:space="preserve">
+    <value>Số nhà, tên đường (ví dụ: 12 Nguyễn Văn Bảo)</value>
+  </data>
+  <data name="Addr_GiaoToi" xml:space="preserve">
+    <value>Giao tới:</value>
+  </data>
+  <data name="Addr_DangTai" xml:space="preserve">
+    <value>Đang tải...</value>
+  </data>
+  <data name="Addr_KhongTaiDuoc" xml:space="preserve">
+    <value>Không tải được — thử lại</value>
+  </data>
+  <data name="Addr_ThieuDiaChi" xml:space="preserve">
+    <value>Vui lòng nhập địa chỉ giao hàng.</value>
+  </data>
+  <data name="Addr_ThieuTinh" xml:space="preserve">
+    <value>Vui lòng chọn Tỉnh / Thành phố.</value>
+  </data>
+  <data name="Addr_ThieuPhuong" xml:space="preserve">
+    <value>Vui lòng chọn Phường / Xã.</value>
+  </data>
+  <data name="Addr_ThieuSoNha" xml:space="preserve">
+    <value>Vui lòng nhập số nhà, tên đường.</value>
+  </data>
+  <data name="Home_AnhFormat" xml:space="preserve">
+    <value>Ảnh {0}</value>
+  </data>
+  <data name="Home_AltKhongGian" xml:space="preserve">
+    <value>Không gian quán SugarChills</value>
+  </data>
+  <data name="Home_AltTraChanh" xml:space="preserve">
+    <value>Ly trà chanh gừng mát lạnh</value>
+  </data>
+  <data name="Home_AltBanGhe" xml:space="preserve">
+    <value>Bàn ghế cạnh cửa sổ</value>
+  </data>
+  <data name="Home_AltLyCaPhe" xml:space="preserve">
+    <value>Ly cà phê</value>
+  </data>
+  <data name="Home_XemTatCa" xml:space="preserve">
+    <value>Xem tất cả</value>
+  </data>
+  <data name="Pop_PhiShip" xml:space="preserve">
+    <value>Phí ship</value>
+  </data>
+  <data name="Pop_Giam" xml:space="preserve">
+    <value>Giảm</value>
+  </data>
+  <data name="Pop_DonTuFormat" xml:space="preserve">
+    <value>Đơn từ {0}</value>
+  </data>
+  <data name="Pop_MoiDon" xml:space="preserve">
+    <value>Mọi đơn hàng</value>
+  </data>
+  <data name="Pop_GiamToiDa" xml:space="preserve">
+    <value>Giảm tối đa</value>
+  </data>
+  <data name="Pop_MoiDonHang" xml:space="preserve">
+    <value>Mỗi đơn hàng</value>
+  </data>
+  <data name="Pop_SaoChepMa" xml:space="preserve">
+    <value>Bấm để sao chép mã</value>
+  </data>
+  <data name="Pop_NhapMa" xml:space="preserve">
+    <value>Nhập mã</value>
+  </data>
+  <data name="Pop_XemUuDai" xml:space="preserve">
+    <value>XEM ƯU ĐÃI NGAY</value>
+  </data>
+  <data name="Promo_DangChay" xml:space="preserve">
+    <value>Khuyến mãi đang chạy</value>
+  </data>
+  <data name="Promo_KhuyenMai" xml:space="preserve">
+    <value>Khuyến mãi</value>
+  </data>
+  <data name="Promo_TatCa" xml:space="preserve">
+    <value>Tất cả khuyến mãi</value>
+  </data>
+  <data name="Promo_NhapMa" xml:space="preserve">
+    <value>Nhập mã ở bước giỏ hàng để được giảm ngay</value>
+  </data>
+  <data name="Promo_ChuaCo" xml:space="preserve">
+    <value>Hiện chưa có chương trình khuyến mãi nào.</value>
+  </data>
+  <data name="Contact_CanSdtEmail" xml:space="preserve">
+    <value>Cần ít nhất số điện thoại hoặc email để chúng tôi liên hệ lại.</value>
+  </data>
+  <data name="Detail_XemTruocNgungBan" xml:space="preserve">
+    <value>Chế độ xem trước: món này đang ngừng bán nên khách hàng không nhìn thấy. Bật “Đang bán” trong trang quản trị để hiển thị trên thực đơn.</value>
+  </data>
+  <data name="Acc_CuaToi" xml:space="preserve">
+    <value>Tài khoản của tôi</value>
+  </data>
+  <data name="Acc_ChinhSuaThongTin" xml:space="preserve">
+    <value>Chỉnh sửa thông tin</value>
+  </data>
+  <data name="Acc_ChinhSuaCaNhan" xml:space="preserve">
+    <value>Chỉnh sửa thông tin cá nhân</value>
+  </data>
+  <data name="Acc_DoiMatKhauO" xml:space="preserve">
+    <value>Đổi mật khẩu ở</value>
+  </data>
+  <data name="Acc_TrangRieng" xml:space="preserve">
+    <value>trang riêng</value>
+  </data>
+  <data name="Acc_DiaChiPlaceholder" xml:space="preserve">
+    <value>Số nhà, đường, phường, quận</value>
+  </data>
+  <data name="Acc_LuuThayDoi" xml:space="preserve">
+    <value>Lưu thay đổi</value>
+  </data>
+  <data name="Btn_Huy" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Acc_DoiMatKhau" xml:space="preserve">
+    <value>Đổi mật khẩu</value>
+  </data>
+  <data name="Acc_NhapMatKhauHienTai" xml:space="preserve">
+    <value>Nhập mật khẩu hiện tại để xác nhận trước khi đổi.</value>
+  </data>
+  <data name="Acc_ToiThieu6" xml:space="preserve">
+    <value>Tối thiểu 6 ký tự</value>
+  </data>
+  <data name="Acc_NhapLaiMatKhauMoi" xml:space="preserve">
+    <value>Nhập lại mật khẩu mới</value>
+  </data>
+  <data name="Acc_ChinhSua" xml:space="preserve">
+    <value>Chỉnh sửa</value>
+  </data>
+  <data name="Acc_NhapMatKhau" xml:space="preserve">
+    <value>Nhập mật khẩu</value>
+  </data>
+  <data name="Acc_HoacTiepTuc" xml:space="preserve">
+    <value>Hoặc tiếp tục với</value>
+  </data>
+  <data name="Otp_QuenMatKhau" xml:space="preserve">
+    <value>Quên mật khẩu</value>
+  </data>
+  <data name="Otp_DatLai" xml:space="preserve">
+    <value>Đặt lại mật khẩu</value>
+  </data>
+  <data name="Otp_GioiThieu" xml:space="preserve">
+    <value>Chúng tôi gửi mã OTP 6 số về email đã đăng ký để xác minh đó là bạn.</value>
+  </data>
+  <data name="Otp_Buoc1" xml:space="preserve">
+    <value>Bước 1: nhập email nhận mã</value>
+  </data>
+  <data name="Otp_Buoc2" xml:space="preserve">
+    <value>Bước 2: nhập mã OTP</value>
+  </data>
+  <data name="Otp_Buoc3" xml:space="preserve">
+    <value>Bước 3: đặt mật khẩu mới</value>
+  </data>
+  <data name="Otp_HieuLuc" xml:space="preserve">
+    <value>Mã có hiệu lực 5 phút</value>
+  </data>
+  <data name="Otp_QuenMatKhauHoi" xml:space="preserve">
+    <value>Quên mật khẩu?</value>
+  </data>
+  <data name="Otp_DaNhoLai" xml:space="preserve">
+    <value>Đã nhớ lại?</value>
+  </data>
+  <data name="Otp_EmailDangKy" xml:space="preserve">
+    <value>Email đăng ký</value>
+  </data>
+  <data name="Otp_GuiMa" xml:space="preserve">
+    <value>Gửi mã OTP</value>
+  </data>
+  <data name="Otp_DaGuiToi" xml:space="preserve">
+    <value>Mã OTP đã gửi tới</value>
+  </data>
+  <data name="Otp_DoiEmail" xml:space="preserve">
+    <value>Đổi email / gửi lại mã</value>
+  </data>
+  <data name="Otp_Ma6So" xml:space="preserve">
+    <value>Mã OTP (6 số)</value>
+  </data>
+  <data name="Otp_XacNhanMa" xml:space="preserve">
+    <value>Xác nhận mã</value>
+  </data>
+  <data name="Otp_DaXacMinh" xml:space="preserve">
+    <value>Đã xác minh</value>
+  </data>
+  <data name="Otp_HayDatMatKhau" xml:space="preserve">
+    <value>Hãy đặt mật khẩu mới.</value>
+  </data>
+  <data name="Otp_MatKhauMoi" xml:space="preserve">
+    <value>Mật khẩu mới</value>
+  </data>
+  <data name="Otp_It6" xml:space="preserve">
+    <value>Ít nhất 6 ký tự</value>
+  </data>
+  <data name="Otp_XacNhanMatKhauMoi" xml:space="preserve">
+    <value>Xác nhận mật khẩu mới</value>
+  </data>
+  <data name="Otp_QuayLaiDangNhap" xml:space="preserve">
+    <value>Quay lại đăng nhập</value>
+  </data>
+  <data name="KM_Loai" xml:space="preserve">
+    <value>Loại</value>
+  </data>
+  <data name="KM_TongTien" xml:space="preserve">
+    <value>Tổng tiền</value>
+  </data>
+  <data name="KM_LoaiGiam" xml:space="preserve">
+    <value>Loại giảm</value>
+  </data>
+  <data name="KM_GiamTongTien" xml:space="preserve">
+    <value>Giảm tổng tiền</value>
+  </data>
+  <data name="KM_GiamPhiGiao" xml:space="preserve">
+    <value>Giảm phí giao hàng (COD)</value>
+  </data>
+  <data name="KM_GoiYFreeship" xml:space="preserve">
+    <value>"Giảm phí giao hàng" dùng cho mã kiểu Freeship.</value>
+  </data>
+  <data name="KM_Buoc1" xml:space="preserve">
+    <value>Khách nhập mã ở trang giỏ hàng.</value>
+  </data>
+  <data name="KM_Buoc2" xml:space="preserve">
+    <value>Hệ thống kiểm tra mã còn hiệu lực và đơn hàng có đạt giá trị tối thiểu không.</value>
+  </data>
+  <data name="KM_Buoc3" xml:space="preserve">
+    <value>Tiền giảm = (tạm tính hoặc phí giao hàng, tùy loại) × phần trăm giảm, nhưng không vượt quá "Giảm tối đa".</value>
+  </data>
+  <data name="KM_Buoc4" xml:space="preserve">
+    <value>Số tiền giảm được lưu vào đơn hàng để phục vụ thống kê.</value>
+  </data>
+  <data name="Prod_BamDoiTrangThai" xml:space="preserve">
+    <value>Bấm để đổi trạng thái kinh doanh</value>
+  </data>
+  <data name="Prod_DaCoTrongDonTruoc" xml:space="preserve">
+    <value>Sản phẩm này đã xuất hiện trong</value>
+  </data>
+  <data name="Prod_DaCoTrongDonSau" xml:space="preserve">
+    <value>dòng chi tiết đơn hàng nên không thể xóa. Hãy chuyển sang trạng thái ngừng bán.</value>
+  </data>
+  <data name="Prod_NguonAnh" xml:space="preserve">
+    <value>Nguồn ảnh</value>
+  </data>
+  <data name="Prod_DanLink" xml:space="preserve">
+    <value>Dán link ảnh</value>
+  </data>
+  <data name="Prod_TaiTuMay" xml:space="preserve">
+    <value>Tải ảnh từ máy</value>
+  </data>
+  <data name="Prod_ChonAnh" xml:space="preserve">
+    <value>Chọn ảnh từ máy</value>
+  </data>
+  <data name="Prod_GioiHanAnh" xml:space="preserve">
+    <value>Ảnh JPG/PNG/GIF/WEBP, dung lượng tối đa 5MB.</value>
+  </data>
+  <data name="Err_TieuDeTab" xml:space="preserve">
+    <value>Đã có lỗi xảy ra</value>
+  </data>
+  <data name="Err_TieuDe" xml:space="preserve">
+    <value>Ối, có gì đó chưa đúng</value>
+  </data>
+  <data name="Err_MoTa" xml:space="preserve">
+    <value>Hệ thống gặp lỗi khi xử lý yêu cầu của bạn. Bạn thử tải lại trang, nếu vẫn lỗi hãy quay về trang chủ nhé.</value>
+  </data>
+  <data name="Err_VeTrangChu" xml:space="preserve">
+    <value>Về trang chủ</value>
+  </data>
+  <data name="Page_HienThi" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="Page_PhanTrang" xml:space="preserve">
+    <value>Phân trang</value>
+  </data>
+  <data name="Page_Truoc" xml:space="preserve">
+    <value>Trang trước</value>
+  </data>
+  <data name="Page_Sau" xml:space="preserve">
+    <value>Trang sau</value>
+  </data>
+  <data name="Rv_DangNhapDeDanhGia" xml:space="preserve">
+    <value>Đăng nhập để đánh giá món này.</value>
+  </data>
+  <data name="Rv_DaDanhGiaCamOn" xml:space="preserve">
+    <value>Bạn đã đánh giá món này rồi. Cảm ơn bạn!</value>
+  </data>
+  <data name="Rv_ChiKhachDaMuaTrangThai" xml:space="preserve">
+    <value>Chỉ khách đã mua món này và có đơn ở trạng thái "Hoàn thành" mới được đánh giá.</value>
+  </data>
+  <data name="Rv_ChonTu1Den5" xml:space="preserve">
+    <value>Vui lòng chọn số sao từ 1 đến 5.</value>
+  </data>
+  <data name="Rv_NoiDungToiDaFormat" xml:space="preserve">
+    <value>Nội dung đánh giá tối đa {0} ký tự.</value>
+  </data>
+  <data name="Rv_MonKhongTonTai" xml:space="preserve">
+    <value>Món bạn muốn đánh giá không tồn tại.</value>
+  </data>
+  <data name="Rv_DaDanhGia" xml:space="preserve">
+    <value>Bạn đã đánh giá món này rồi.</value>
+  </data>
+  <data name="Rv_ChiKhachDaMua" xml:space="preserve">
+    <value>Chỉ khách đã mua món này và có đơn "Hoàn thành" mới được đánh giá.</value>
+  </data>
+  <data name="Rv_CamOn" xml:space="preserve">
+    <value>Cảm ơn bạn đã đánh giá!</value>
+  </data>
+  <data name="RvAd_KhongTimThay" xml:space="preserve">
+    <value>Không tìm thấy đánh giá cần xóa.</value>
+  </data>
+  <data name="RvAd_DaXoaFormat" xml:space="preserve">
+    <value>Đã xóa đánh giá #{0}.</value>
+  </data>
+  <data name="Msg_ChuaCoBang" xml:space="preserve">
+    <value>Chưa có bảng LienLacs trong database. Hãy chạy file QL_MatHangAnUong_ToanBo.sql trong SSMS.</value>
+  </data>
+  <data name="Msg_KhongTimThay" xml:space="preserve">
+    <value>Không tìm thấy tin nhắn.</value>
+  </data>
+  <data name="Msg_ChiTietFormat" xml:space="preserve">
+    <value>Chi tiết tin nhắn #{0}</value>
+  </data>
+  <data name="Msg_DaDanhDauDoc" xml:space="preserve">
+    <value>Đã đánh dấu là đã đọc.</value>
+  </data>
+  <data name="Msg_DaDanhDauChuaDoc" xml:space="preserve">
+    <value>Đã đánh dấu là chưa đọc.</value>
+  </data>
+  <data name="Msg_DaXoaFormat" xml:space="preserve">
+    <value>Đã xóa tin nhắn #{0}.</value>
+  </data>
+  <data name="Msg_KhongTimThayCanXoa" xml:space="preserve">
+    <value>Không tìm thấy tin nhắn cần xóa.</value>
+  </data>
+  <data name="Inv_KhongCoQuyen" xml:space="preserve">
+    <value>Bạn không có quyền xem hóa đơn này.</value>
+  </data>
+  <data name="Cart_SoLuong1Den100" xml:space="preserve">
+    <value>Số lượng phải từ 1 đến 100.</value>
+  </data>
+  <data name="Cart_TuyChonKhongHopLe" xml:space="preserve">
+    <value>Tùy chọn sản phẩm không hợp lệ.</value>
+  </data>
+  <data name="Cart_ToiDa100" xml:space="preserve">
+    <value>Số lượng mỗi sản phẩm không được vượt quá 100.</value>
+  </data>
+  <data name="Cart_MaThuaFreeship" xml:space="preserve">
+    <value>Mã {0} đã được áp dụng, nhưng đơn hàng của bạn đã được miễn phí giao hàng tự động (đơn từ {1}). Mã này không mang lại thêm ưu đãi!</value>
+  </data>
+  <data name="Checkout_ThongTinKhongHopLe" xml:space="preserve">
+    <value>Thông tin đặt hàng không hợp lệ.</value>
+  </data>
+  <data name="Checkout_HinhThucKhongHopLe" xml:space="preserve">
+    <value>Hình thức thanh toán không hợp lệ.</value>
+  </data>
+  <data name="Cart_ChiConFormat" xml:space="preserve">
+    <value>Sản phẩm "{0}" chỉ còn {1} sản phẩm trong kho.</value>
+  </data>
+  <data name="Checkout_GioHangKhongHopLe" xml:space="preserve">
+    <value>Giỏ hàng đang trống hoặc dữ liệu đơn hàng không hợp lệ.</value>
+  </data>
+  <data name="Checkout_KhongTimThayTaiKhoan" xml:space="preserve">
+    <value>Không tìm thấy tài khoản đặt hàng.</value>
+  </data>
+  <data name="Checkout_SoLuongTuyChonSai" xml:space="preserve">
+    <value>Số lượng hoặc tùy chọn sản phẩm không hợp lệ.</value>
+  </data>
+  <data name="Checkout_SanPhamNgungBan" xml:space="preserve">
+    <value>Sản phẩm không tồn tại hoặc đã ngừng bán.</value>
+  </data>
+  <data name="Checkout_MaKhongTonTai" xml:space="preserve">
+    <value>Mã giảm giá không tồn tại.</value>
+  </data>
+  <data name="Checkout_MaHetHan" xml:space="preserve">
+    <value>Mã giảm giá đã hết hạn hoặc chưa được kích hoạt.</value>
+  </data>
+  <data name="Checkout_MaChiApDungFormat" xml:space="preserve">
+    <value>Mã {0} chỉ áp dụng cho đơn từ {1}.</value>
+  </data>
+  <data name="Contact_ThieuHoTen" xml:space="preserve">
+    <value>Vui lòng nhập họ và tên.</value>
+  </data>
+  <data name="Contact_HoTenDai" xml:space="preserve">
+    <value>Họ tên tối đa 100 ký tự.</value>
+  </data>
+  <data name="Contact_ThieuLienHe" xml:space="preserve">
+    <value>Vui lòng để lại số điện thoại hoặc email để chúng tôi liên hệ lại.</value>
+  </data>
+  <data name="Contact_SdtSai" xml:space="preserve">
+    <value>Số điện thoại không hợp lệ (10–11 số, bắt đầu bằng 0).</value>
+  </data>
+  <data name="Contact_EmailSai" xml:space="preserve">
+    <value>Email không đúng định dạng.</value>
+  </data>
+  <data name="Contact_EmailDai" xml:space="preserve">
+    <value>Email tối đa 150 ký tự.</value>
+  </data>
+  <data name="Contact_NoiDungNgan" xml:space="preserve">
+    <value>Nội dung cần ít nhất 10 ký tự.</value>
+  </data>
+  <data name="Contact_NoiDungDai" xml:space="preserve">
+    <value>Nội dung tối đa 2000 ký tự.</value>
+  </data>
+  <data name="Contact_CamOnFormat" xml:space="preserve">
+    <value>Cảm ơn {0}! Tin nhắn đã được gửi, SugarChills sẽ phản hồi sớm nhất có thể.</value>
+  </data>
+  <data name="Contact_LoiGui" xml:space="preserve">
+    <value>Có lỗi khi gửi tin nhắn. Vui lòng thử lại sau hoặc gọi hotline 1900 6789.</value>
+  </data>
+  <data name="SP_MonNoiBat" xml:space="preserve">
+    <value>Món nổi bật</value>
+  </data>
+  <data name="SP_DangGiamGia" xml:space="preserve">
+    <value>Đang giảm giá</value>
+  </data>
+  <data name="SP_MonMoi" xml:space="preserve">
+    <value>Món mới lên kệ</value>
+  </data>
+  <data name="SP_KhongTonTai" xml:space="preserve">
+    <value>Món bạn tìm không tồn tại hoặc đã ngừng bán.</value>
+  </data>
+  <data name="Acc_CapNhatThanhCong" xml:space="preserve">
+    <value>Cập nhật thông tin cá nhân thành công.</value>
+  </data>
+  <data name="Acc_MatKhauHienTaiSai" xml:space="preserve">
+    <value>Mật khẩu hiện tại không đúng.</value>
+  </data>
+  <data name="Acc_DoiMatKhauThanhCong" xml:space="preserve">
+    <value>Đổi mật khẩu thành công.</value>
+  </data>
+  <data name="Otp_EmailKhongHopLe" xml:space="preserve">
+    <value>Vui lòng nhập email hợp lệ.</value>
+  </data>
+  <data name="Otp_ChuaCauHinh" xml:space="preserve">
+    <value>Chức năng gửi mã chưa được cấu hình (thiếu SmtpUser/SmtpPass trong Secrets.config).</value>
+  </data>
+  <data name="Otp_YeuCauQuaNhieu" xml:space="preserve">
+    <value>Bạn đã yêu cầu mã quá nhiều lần. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="Otp_ChoGiayFormat" xml:space="preserve">
+    <value>Vui lòng chờ {0} giây rồi gửi lại mã.</value>
+  </data>
+  <data name="Otp_MailTieuDe" xml:space="preserve">
+    <value>SugarChills - Mã xác nhận đặt lại mật khẩu</value>
+  </data>
+  <data name="Otp_MailXinChao" xml:space="preserve">
+    <value>Xin chào</value>
+  </data>
+  <data name="Otp_MailMaCuaBan" xml:space="preserve">
+    <value>Mã xác nhận đặt lại mật khẩu của bạn là:</value>
+  </data>
+  <data name="Otp_MailHieuLucFormat" xml:space="preserve">
+    <value>Mã có hiệu lực trong {0} phút. Nếu bạn không yêu cầu, hãy bỏ qua email này.</value>
+  </data>
+  <data name="Otp_KhongGuiDuoc" xml:space="preserve">
+    <value>Không gửi được email. Vui lòng kiểm tra cấu hình SMTP hoặc thử lại sau.</value>
+  </data>
+  <data name="Otp_DaGuiNeuCoFormat" xml:space="preserve">
+    <value>Nếu email này đã đăng ký, mã OTP đã được gửi (hiệu lực {0} phút). Hãy kiểm tra cả hòm thư Spam.</value>
+  </data>
+  <data name="Otp_HetHan" xml:space="preserve">
+    <value>Mã OTP đã hết hạn hoặc nhập sai quá nhiều lần. Vui lòng bấm "Đổi email / gửi lại mã".</value>
+  </data>
+  <data name="Otp_Sai" xml:space="preserve">
+    <value>Mã OTP không đúng.</value>
+  </data>
+  <data name="Otp_PhienHetHan" xml:space="preserve">
+    <value>Phiên xác minh đã hết hạn. Vui lòng yêu cầu mã mới.</value>
+  </data>
+  <data name="Otp_KhongTheDatLai" xml:space="preserve">
+    <value>Không thể đặt lại mật khẩu cho tài khoản này.</value>
+  </data>
+  <data name="Otp_DatLaiThanhCong" xml:space="preserve">
+    <value>Đặt lại mật khẩu thành công! Vui lòng đăng nhập với mật khẩu mới.</value>
+  </data>
+  <data name="OAuth_ChuaCauHinhFormat" xml:space="preserve">
+    <value>Chưa cấu hình đăng nhập {0}. Hãy điền Client ID / Secret trong Secrets.config (xem Secrets.config.example).</value>
+  </data>
+  <data name="OAuth_DaHuyFormat" xml:space="preserve">
+    <value>Bạn đã hủy đăng nhập bằng {0}.</value>
+  </data>
+  <data name="OAuth_PhienSaiFormat" xml:space="preserve">
+    <value>Phiên đăng nhập {0} không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.</value>
+  </data>
+  <data name="OAuth_KhongKetNoiFormat" xml:space="preserve">
+    <value>Không kết nối được với {0}. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="OAuth_KhongTaoDuocFormat" xml:space="preserve">
+    <value>Không tạo được tài khoản từ {0}. Vui lòng đăng ký bằng email.</value>
+  </data>
+  <data name="OAuth_ChaoFormat" xml:space="preserve">
+    <value>Chào {0}! Bạn đã đăng nhập bằng {1}. Vui lòng cập nhật số điện thoại để đặt hàng và nhận hàng.</value>
+  </data>
+  <data name="Prod_KhongTimThay" xml:space="preserve">
+    <value>Không tìm thấy sản phẩm.</value>
+  </data>
+  <data name="Prod_KhongXoaDuocFormat" xml:space="preserve">
+    <value>Không thể xóa "{0}" vì đã có trong đơn hàng. Hãy tắt trạng thái bán thay vì xóa.</value>
+  </data>
+  <data name="Prod_KhongLuuDuoc" xml:space="preserve">
+    <value>Không thể lưu vào cơ sở dữ liệu. Dữ liệu vi phạm ràng buộc hoặc đang được sử dụng ở nơi khác.</value>
+  </data>
+  <data name="Prod_ChonTepAnh" xml:space="preserve">
+    <value>Vui lòng chọn một tệp ảnh để tải lên.</value>
+  </data>
+  <data name="Prod_DinhDangAnh" xml:space="preserve">
+    <value>Chỉ chấp nhận ảnh định dạng JPG, PNG, GIF hoặc WEBP.</value>
+  </data>
+  <data name="Prod_AnhQuaLon" xml:space="preserve">
+    <value>Dung lượng ảnh tối đa 5MB.</value>
+  </data>
+  <data name="Prod_ThieuTen" xml:space="preserve">
+    <value>Vui lòng nhập tên sản phẩm.</value>
+  </data>
+  <data name="Prod_TenDai" xml:space="preserve">
+    <value>Tên sản phẩm tối đa 150 ký tự.</value>
+  </data>
+  <data name="Prod_GiaSai" xml:space="preserve">
+    <value>Giá bán phải từ 1.000đ đến 10.000.000đ.</value>
+  </data>
+  <data name="Prod_TonAm" xml:space="preserve">
+    <value>Số lượng tồn không được âm.</value>
+  </data>
+  <data name="KM_KhongLuuDuoc" xml:space="preserve">
+    <value>Không thể lưu vào cơ sở dữ liệu. Mã giảm giá có thể bị trùng hoặc dữ liệu vi phạm ràng buộc.</value>
+  </data>
+  <data name="KM_ThieuTen" xml:space="preserve">
+    <value>Vui lòng nhập tên chương trình.</value>
+  </data>
+  <data name="KM_ThieuMa" xml:space="preserve">
+    <value>Vui lòng nhập mã giảm giá.</value>
+  </data>
+  <data name="KM_PhanTramToiDa" xml:space="preserve">
+    <value>Phần trăm giảm tối đa là 100.</value>
+  </data>
+  <data name="KM_GiamAm" xml:space="preserve">
+    <value>Mức giảm tối đa không được âm.</value>
+  </data>
+  <data name="KM_DonAm" xml:space="preserve">
+    <value>Đơn tối thiểu không được âm.</value>
+  </data>
+  <data name="KM_LoaiSai" xml:space="preserve">
+    <value>Loại giảm không hợp lệ.</value>
+  </data>
+  <data name="Loai_DuLieuSai" xml:space="preserve">
+    <value>Dữ liệu loại sản phẩm không hợp lệ.</value>
+  </data>
+  <data name="Loai_KhongTimThay" xml:space="preserve">
+    <value>Không tìm thấy loại.</value>
+  </data>
+  <data name="Loai_ConSanPhamFormat" xml:space="preserve">
+    <value>Không thể xóa loại "{0}" vì còn sản phẩm thuộc loại này.</value>
+  </data>
+  <data name="Loai_ThieuTen" xml:space="preserve">
+    <value>Vui lòng nhập tên loại sản phẩm.</value>
+  </data>
+  <data name="Loai_TenDai" xml:space="preserve">
+    <value>Tên loại sản phẩm không được vượt quá 100 ký tự.</value>
+  </data>
+  <data name="Loai_MoTaDai" xml:space="preserve">
+    <value>Mô tả loại sản phẩm không được vượt quá 500 ký tự.</value>
+  </data>
+  <data name="Loai_LinkAnhDai" xml:space="preserve">
+    <value>Đường dẫn hình ảnh không được vượt quá 500 ký tự.</value>
+  </data>
+  <data name="Loai_ThuTuAm" xml:space="preserve">
+    <value>Thứ tự phải là số không âm.</value>
+  </data>
+  <data name="Js_CanDangNhap" xml:space="preserve">
+    <value>Bạn cần đăng nhập để tiếp tục.</value>
+  </data>
+  <data name="Js_KhongThemDuoc" xml:space="preserve">
+    <value>Không thêm được sản phẩm.</value>
+  </data>
+  <data name="Js_LoiThemGio" xml:space="preserve">
+    <value>Có lỗi khi thêm vào giỏ, vui lòng thử lại.</value>
+  </data>
+  <data name="Js_ChacChanXoa" xml:space="preserve">
+    <value>Bạn chắc chắn muốn xóa?</value>
+  </data>
+  <data name="Status_ChoThanhToan" xml:space="preserve">
+    <value>Chờ thanh toán</value>
+  </data>
+  <data name="Status_ChoXacNhan" xml:space="preserve">
+    <value>Chờ xác nhận</value>
+  </data>
+  <data name="Status_DaXacNhan" xml:space="preserve">
+    <value>Đã xác nhận</value>
+  </data>
+  <data name="Status_DangGiao" xml:space="preserve">
+    <value>Đang giao</value>
+  </data>
+  <data name="Status_HoanThanh" xml:space="preserve">
+    <value>Hoàn thành</value>
+  </data>
+  <data name="Status_DaHuy" xml:space="preserve">
+    <value>Đã hủy</value>
+  </data>
+  <data name="Opt_Duong" xml:space="preserve">
+    <value>Đường</value>
+  </data>
+  <data name="Opt_Da" xml:space="preserve">
+    <value>Đá</value>
+  </data>
+  <data name="Top_TranChauDen" xml:space="preserve">
+    <value>Trân châu đen</value>
+  </data>
+  <data name="Top_TranChauTrang" xml:space="preserve">
+    <value>Trân châu trắng</value>
+  </data>
+  <data name="Top_ThachPhoMai" xml:space="preserve">
+    <value>Thạch phô mai</value>
+  </data>
+  <data name="Top_KemCheese" xml:space="preserve">
+    <value>Kem cheese</value>
+  </data>
+  <data name="Top_PuddingTrung" xml:space="preserve">
+    <value>Pudding trứng</value>
+  </data>
+  <data name="Top_ThachDua" xml:space="preserve">
+    <value>Thạch dừa</value>
+  </data>
+  <data name="Val_NhapHoTen" xml:space="preserve">
+    <value>Vui lòng nhập họ tên</value>
+  </data>
+  <data name="Val_NhapSdt" xml:space="preserve">
+    <value>Vui lòng nhập số điện thoại</value>
+  </data>
+  <data name="Val_SdtSai" xml:space="preserve">
+    <value>Số điện thoại không hợp lệ (10 số, đầu số 03, 05, 07, 08, 09 hoặc 02)</value>
+  </data>
+  <data name="Val_NhapDiaChiGiao" xml:space="preserve">
+    <value>Vui lòng nhập địa chỉ giao hàng</value>
+  </data>
+  <data name="Val_DiaChiDoDai" xml:space="preserve">
+    <value>Địa chỉ cần từ 10 đến 250 ký tự (số nhà, đường, phường, quận)</value>
+  </data>
+  <data name="Val_NhapEmail" xml:space="preserve">
+    <value>Vui lòng nhập email</value>
+  </data>
+  <data name="Val_EmailKhongHopLe" xml:space="preserve">
+    <value>Email không hợp lệ</value>
+  </data>
+  <data name="Val_EmailSaiDinhDang" xml:space="preserve">
+    <value>Email không đúng định dạng</value>
+  </data>
+  <data name="Val_NhapMatKhauMoi" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu mới</value>
+  </data>
+  <data name="Val_MatKhauTu6TroLen" xml:space="preserve">
+    <value>Mật khẩu phải từ 6 ký tự trở lên</value>
+  </data>
+  <data name="Val_XacNhanMatKhau" xml:space="preserve">
+    <value>Vui lòng xác nhận mật khẩu</value>
+  </data>
+  <data name="Val_XacNhanKhongKhop" xml:space="preserve">
+    <value>Mật khẩu xác nhận không khớp</value>
+  </data>
+  <data name="Val_NhapMatKhauHienTai" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu hiện tại</value>
+  </data>
+  <data name="Val_MatKhauTu6" xml:space="preserve">
+    <value>Mật khẩu phải từ 6 ký tự</value>
+  </data>
+  <data name="Val_NhapLaiMatKhauMoi" xml:space="preserve">
+    <value>Vui lòng nhập lại mật khẩu mới</value>
+  </data>
+  <data name="Val_NhapLaiKhongKhop" xml:space="preserve">
+    <value>Mật khẩu nhập lại không khớp</value>
+  </data>
+  <data name="Val_NhapMatKhau" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu</value>
+  </data>
+  <data name="Val_NhapLaiMatKhau" xml:space="preserve">
+    <value>Vui lòng nhập lại mật khẩu</value>
+  </data>
+  <data name="Val_NhapNguoiNhan" xml:space="preserve">
+    <value>Vui lòng nhập tên người nhận</value>
+  </data>
+  <data name="Val_ChonHinhThuc" xml:space="preserve">
+    <value>Vui lòng chọn hình thức thanh toán</value>
+  </data>
+  <data name="Val_ToiDaKyTu" xml:space="preserve">
+    <value>{0} tối đa {1} ký tự</value>
+  </data>
+  <data name="Fld_HoTen" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="Fld_Sdt" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Fld_DiaChi" xml:space="preserve">
+    <value>Địa chỉ</value>
+  </data>
+  <data name="Fld_EmailDangKy" xml:space="preserve">
+    <value>Email đăng ký</value>
+  </data>
+  <data name="Fld_MatKhauMoi" xml:space="preserve">
+    <value>Mật khẩu mới</value>
+  </data>
+  <data name="Fld_XacNhanMatKhauMoi" xml:space="preserve">
+    <value>Xác nhận mật khẩu mới</value>
+  </data>
+  <data name="Fld_MatKhauHienTai" xml:space="preserve">
+    <value>Mật khẩu hiện tại</value>
+  </data>
+  <data name="Fld_NhapLaiMatKhauMoi" xml:space="preserve">
+    <value>Nhập lại mật khẩu mới</value>
+  </data>
+  <data name="Fld_MatKhau" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Fld_GhiNho" xml:space="preserve">
+    <value>Ghi nhớ đăng nhập</value>
+  </data>
+  <data name="Fld_NhapLaiMatKhau" xml:space="preserve">
+    <value>Nhập lại mật khẩu</value>
+  </data>
+  <data name="Fld_NguoiNhan" xml:space="preserve">
+    <value>Người nhận</value>
+  </data>
+  <data name="Fld_DiaChiGiao" xml:space="preserve">
+    <value>Địa chỉ giao hàng</value>
+  </data>
+  <data name="Fld_GhiChu" xml:space="preserve">
+    <value>Ghi chú cho quán</value>
+  </data>
+  <data name="Fld_HinhThuc" xml:space="preserve">
+    <value>Hình thức thanh toán</value>
+  </data>
+  <data name="Cart_DaMienPhiShip" xml:space="preserve">
+    <value>Đơn hàng đã được miễn phí ship tự động</value>
+  </data>
+  <data name="Cart_PhiShipThuong" xml:space="preserve">
+    <value>phí ship</value>
+  </data>
+  <data name="Home_DaSaoChep" xml:space="preserve">
+    <value>Đã sao chép</value>
+  </data>
 </root>

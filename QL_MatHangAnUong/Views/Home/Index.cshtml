@@ -32,30 +32,30 @@
                 <!-- Banner ảnh tự chuyển (Bootstrap Carousel) — 4 ảnh ngang 16:9, tự chạy mỗi 4s -->
                 <div id="heroCarousel" class="carousel slide carousel-fade sc-hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
                     <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="&#7842;nh 1"></button>
-                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="&#7842;nh 2"></button>
-                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="&#7842;nh 3"></button>
-                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="&#7842;nh 4"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="@string.Format(Resources.Strings.Home_AnhFormat, 1)"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="@string.Format(Resources.Strings.Home_AnhFormat, 2)"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="@string.Format(Resources.Strings.Home_AnhFormat, 3)"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="@string.Format(Resources.Strings.Home_AnhFormat, 4)"></button>
                     </div>
                     <div class="carousel-inner">
                         <div class="carousel-item active">
                             <img src="https://images.unsplash.com/photo-1741265805852-32186a6d0dd3?auto=format&fit=crop&crop=entropy&w=1280&h=720&q=80"
-                                 class="sc-hero-img" alt="Kh&#244;ng gian qu&#225;n SugarChills"
+                                 class="sc-hero-img" alt="@Resources.Strings.Home_AltKhongGian"
                                  data-fallback="https://placehold.co/1280x720/FFE6EE/E8517F?text=SugarChills" />
                         </div>
                         <div class="carousel-item">
                             <img src="https://images.unsplash.com/photo-1531264071041-3a69924b182d?auto=format&fit=crop&crop=entropy&w=1280&h=720&q=80"
-                                 class="sc-hero-img" alt="Ly tr&#224; chanh g&#7915;ng m&#225;t l&#7841;nh"
+                                 class="sc-hero-img" alt="@Resources.Strings.Home_AltTraChanh"
                                  data-fallback="https://placehold.co/1280x720/FFE6EE/E8517F?text=SugarChills" />
                         </div>
                         <div class="carousel-item">
                             <img src="https://images.unsplash.com/photo-1694339487658-0ef17dacae9b?auto=format&fit=crop&crop=entropy&w=1280&h=720&q=80"
-                                 class="sc-hero-img" alt="B&#224;n gh&#7871; c&#7841;nh c&#7917;a s&#7893;"
+                                 class="sc-hero-img" alt="@Resources.Strings.Home_AltBanGhe"
                                  data-fallback="https://placehold.co/1280x720/FFE6EE/E8517F?text=SugarChills" />
                         </div>
                         <div class="carousel-item">
                             <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&crop=entropy&w=1280&h=720&q=80"
-                                 class="sc-hero-img" alt="Ly c&#224; ph&#234;"
+                                 class="sc-hero-img" alt="@Resources.Strings.Home_AltLyCaPhe"
                                  data-fallback="https://placehold.co/1280x720/FFE6EE/E8517F?text=SugarChills" />
                         </div>
                     </div>
@@ -158,7 +158,7 @@
             <div class="sc-sub">@Resources.Strings.Home_UuDaiMoTa</div>
         </div>
         <a href="@Url.Action("KhuyenMai", "Home")" class="btn btn-sc-soft">
-            Xem tất cả <i class="bi bi-arrow-right"></i>
+            @Resources.Strings.Home_XemTatCa <i class="bi bi-arrow-right"></i>
         </a>
     </div>
 
@@ -201,7 +201,7 @@
                 <div class="sc-sub">@Resources.Strings.Home_DangGiamGiaMoTa</div>
             </div>
             <a href="@Url.Action("Index", "SanPham", new { sapXep = "giam-gia", an = true })" class="btn btn-sc-soft">
-                Xem tất cả <i class="bi bi-arrow-right"></i>
+                @Resources.Strings.Home_XemTatCa <i class="bi bi-arrow-right"></i>
             </a>
         </div>
         <div class="row g-3 g-lg-4">
@@ -223,7 +223,7 @@
             <div class="sc-sub">@Resources.Strings.Home_MonMoiMoTa</div>
         </div>
         <a href="@Url.Action("Index", "SanPham", new { sapXep = "moi", an = true })" class="btn btn-sc-soft">
-            Xem tất cả <i class="bi bi-arrow-right"></i>
+            @Resources.Strings.Home_XemTatCa <i class="bi bi-arrow-right"></i>
         </a>
     </div>
     <div class="row g-3 g-lg-4">
@@ -265,16 +265,16 @@
     decimal mucFreeship = QL_MatHangAnUong.Controllers.GioHangController.MucMienPhiGiaoHang;
 
     // Cột 1: ưu đãi của mã
-    string nhan1 = laFreeship ? "Ph\u00ed ship" : "Gi\u1ea3m";
+    string nhan1 = laFreeship ? Resources.Strings.Pop_PhiShip : Resources.Strings.Pop_Giam;
     string so1 = (laFreeship && kmPopup.PhanTramGiam >= 100) ? "0\u0111" : kmPopup.PhanTramGiam + "%";
-    string phu1 = kmPopup.DonToiThieu > 0 ? "\u0110\u01a1n t\u1eeb " + DinhDang.Tien(kmPopup.DonToiThieu) : "M\u1ecdi \u0111\u01a1n h\u00e0ng";
+    string phu1 = kmPopup.DonToiThieu > 0 ? string.Format(Resources.Strings.Pop_DonTuFormat, DinhDang.Tien(kmPopup.DonToiThieu)) : Resources.Strings.Pop_MoiDon;
 
     // Cột 2: mã giảm tổng tiền -> nhắc chính sách freeship của quán; mã freeship -> mức giảm tối đa
-    string nhan2 = laFreeship ? "Gi\u1ea3m t\u1ed1i \u0111a" : "Freeship";
+    string nhan2 = laFreeship ? Resources.Strings.Pop_GiamToiDa : "Freeship";
     string so2 = laFreeship
         ? (kmPopup.GiamToiDa > 0 ? (kmPopup.GiamToiDa / 1000m).ToString("0") + "K" : "100%")
         : "0\u0111";
-    string phu2 = laFreeship ? "M\u1ed7i \u0111\u01a1n h\u00e0ng" : "\u0110\u01a1n t\u1eeb " + DinhDang.Tien(mucFreeship);
+    string phu2 = laFreeship ? Resources.Strings.Pop_MoiDonHang : string.Format(Resources.Strings.Pop_DonTuFormat, DinhDang.Tien(mucFreeship));
 
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&display=swap" rel="stylesheet">
 
@@ -284,7 +284,7 @@
                 <span class="sc-promo-glow"></span>
                 <span class="sc-promo-circle"></span>
 
-                <button type="button" class="sc-promo-close" data-bs-dismiss="modal" aria-label="&#272;&#243;ng">
+                <button type="button" class="sc-promo-close" data-bs-dismiss="modal" aria-label="@Resources.Strings.Inv_Dong">
                     <i class="bi bi-x-lg"></i>
                 </button>
 
@@ -310,11 +310,11 @@
                     <p class="sc-promo-desc">@kmPopup.MoTa</p>
                 }
 
-                <button type="button" class="sc-promo-code" data-ma="@kmPopup.MaGiamGia.ToUpper()" title="B&#7845;m &#273;&#7875; sao ch&#233;p m&#227;">
-                    Nh&#7853;p m&#227; <strong>@kmPopup.MaGiamGia.ToUpper()</strong> <i class="bi bi-copy"></i>
+                <button type="button" class="sc-promo-code" data-ma="@kmPopup.MaGiamGia.ToUpper()" title="@Resources.Strings.Pop_SaoChepMa">
+                    @Resources.Strings.Pop_NhapMa <strong>@kmPopup.MaGiamGia.ToUpper()</strong> <i class="bi bi-copy"></i>
                 </button>
 
-                <a href="@Url.Action("KhuyenMai", "Home")" class="sc-promo-cta">XEM &#431;U &#272;&#195;I NGAY</a>
+                <a href="@Url.Action("KhuyenMai", "Home")" class="sc-promo-cta">@Resources.Strings.Pop_XemUuDai</a>
             </div>
         </div>
     </div>
@@ -391,7 +391,7 @@
             nutMa.addEventListener('click', function () {
                 var ma = nutMa.getAttribute('data-ma');
                 if (navigator.clipboard) navigator.clipboard.writeText(ma);
-                nutMa.innerHTML = '<i class="bi bi-check2"></i> \u0110\u00e3 sao ch\u00e9p <strong>' + ma + '</strong>';
+                nutMa.innerHTML = '<i class="bi bi-check2"></i> ' + @Html.Raw(Json.Encode(Resources.Strings.Home_DaSaoChep)) + ' <strong>' + ma + '</strong>';
             });
 
             var KEY = 'sc_promo_@(kmPopup.MaKM)';

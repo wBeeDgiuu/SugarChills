@@ -25,7 +25,7 @@
                 <tr>
                     <th>@Resources.Strings.SellerKM_ColChuongTrinh</th>
                     <th>@Resources.Strings.SellerKM_ColMaGiamGia</th>
-                    <th class="text-center">Loại</th>
+                    <th class="text-center">@Resources.Strings.KM_Loai</th>
                     <th class="text-center">@Resources.Strings.SellerKM_ColGiam</th>
                     <th class="text-end">@Resources.Strings.SellerKM_ColToiDa</th>
                     <th class="text-end">@Resources.Strings.SellerKM_ColDonToiThieu</th>
@@ -52,11 +52,11 @@
                             <td class="text-center" style="font-size:12px">
                                 @if (km.LoaiGiam == "PhiGiaoHang")
                                 {
-                                    <span class="sc-badge badge-info">Phí giao hàng</span>
+                                    <span class="sc-badge badge-info">@Resources.Strings.Cart_PhiGiaoHang</span>
                                 }
                                 else
                                 {
-                                    <span class="sc-badge badge-muted">Tổng tiền</span>
+                                    <span class="sc-badge badge-muted">@Resources.Strings.KM_TongTien</span>
                                 }
                             </td>
                             <td class="text-center fw-bold sc-text-primary">@km.PhanTramGiam%</td>

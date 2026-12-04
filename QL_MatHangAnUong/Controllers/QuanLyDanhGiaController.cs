@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QL_MatHangAnUong.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -30,7 +31,7 @@ namespace QL_MatHangAnUong.Controllers
         // GET: /QuanLyDanhGia?tuKhoa=tra&soSao=1&trang=1
         public ActionResult Index(string tuKhoa, int? soSao, int trang = 1)
         {
-            ViewBag.Title = "Đánh giá sản phẩm";
+            ViewBag.Title = Ngu.S("Seller_DanhGiaSanPham");
 
             var q = from d in db.DanhGias
                     join s in db.SanPhams on d.MaSP equals s.MaSP
@@ -89,13 +90,13 @@ namespace QL_MatHangAnUong.Controllers
             var dg = db.DanhGias.Find(id);
             if (dg == null)
             {
-                ThongBao("Không tìm thấy đánh giá cần xóa.", "danger");
+                ThongBao(Ngu.S("RvAd_KhongTimThay"), "danger");
             }
             else
             {
                 db.DanhGias.Remove(dg);
                 db.SaveChanges();
-                ThongBao("Đã xóa đánh giá #" + id + ".", "info");
+                ThongBao(string.Format(Ngu.S("RvAd_DaXoaFormat"), id), "info");
             }
 
             return RedirectToAction("Index", new { tuKhoa, soSao, trang });

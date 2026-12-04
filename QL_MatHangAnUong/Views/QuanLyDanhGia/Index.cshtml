@@ -2,7 +2,7 @@
 @model List<QL_MatHangAnUong.Controllers.DanhGiaQuanTriDong>
 @{
     Layout = "~/Views/Shared/_LayoutSeller.cshtml";
-    ViewBag.Title = "Đánh giá sản phẩm";
+    ViewBag.Title = Resources.Strings.Seller_DanhGiaSanPham;
     string tuKhoa = ViewBag.TuKhoa as string;
     int? soSao = ViewBag.SoSao as int?;
     int[] soTheoSao = ViewBag.SoTheoSao as int[] ?? new int[6];
@@ -14,12 +14,12 @@
 <div class="sc-table-card">
     <div class="sc-table-head">
         <div>
-            <h5>Đánh giá của khách hàng</h5>
+            <h5>@Resources.Strings.RvAd_TieuDe</h5>
             <small class="sc-text-muted">
-                Tổng @tongSo đánh giá
+                @string.Format(Resources.Strings.RvAd_TongFormat, tongSo)
                 @if (tongSo > 0)
                 {
-                    <span> — điểm trung bình <strong class="sc-text-primary">@trungBinh.ToString("0.0")</strong>/5 <i class="bi bi-star-fill text-warning"></i></span>
+                    <span> — @Resources.Strings.RvAd_DiemTrungBinh <strong class="sc-text-primary">@trungBinh.ToString("0.0")</strong>/5 <i class="bi bi-star-fill text-warning"></i></span>
                 }
             </small>
         </div>
@@ -32,16 +32,16 @@
                     <input type="hidden" name="soSao" value="@soSao.Value" />
                 }
                 <input type="text" name="tuKhoa" value="@tuKhoa" class="form-control form-control-sm" style="width:210px"
-                       placeholder="Tìm tên món hoặc khách..." />
+                       placeholder="@Resources.Strings.RvAd_TimPlaceholder" />
                 <button type="submit" class="btn btn-sm btn-sc"><i class="bi bi-search"></i></button>
             }
 
             <div class="btn-group">
-                <a href="@Url.Action("Index", new { tuKhoa = tuKhoa })" class="btn btn-sm @(!soSao.HasValue ? "btn-sc" : "btn-sc-outline")">Tất cả</a>
+                <a href="@Url.Action("Index", new { tuKhoa = tuKhoa })" class="btn btn-sm @(!soSao.HasValue ? "btn-sc" : "btn-sc-outline")">@Resources.Strings.Common_TatCa</a>
                 @for (int s = 5; s >= 1; s--)
                 {
                     <a href="@Url.Action("Index", new { tuKhoa = tuKhoa, soSao = s })"
-                       class="btn btn-sm @(soSao == s ? "btn-sc" : "btn-sc-outline")" title="@s sao">@s <i class="bi bi-star-fill"></i> (@soTheoSao[s])</a>
+                       class="btn btn-sm @(soSao == s ? "btn-sc" : "btn-sc-outline")" title="@string.Format(Resources.Strings.Rv_SoSaoFormat, s)">@s <i class="bi bi-star-fill"></i> (@soTheoSao[s])</a>
                 }
             </div>
         </div>
@@ -52,18 +52,18 @@
             <thead>
                 <tr>
                     <th style="width:60px">#</th>
-                    <th style="width:200px">Món</th>
-                    <th style="width:190px">Khách hàng</th>
-                    <th style="width:120px">Số sao</th>
-                    <th>Nhận xét</th>
-                    <th style="width:140px">Ngày</th>
-                    <th class="text-end" style="width:110px">Thao tác</th>
+                    <th style="width:200px">@Resources.Strings.Success_Mon</th>
+                    <th style="width:190px">@Resources.Strings.Auth_KhachHang</th>
+                    <th style="width:120px">@Resources.Strings.RvAd_SoSao</th>
+                    <th>@Resources.Strings.RvAd_NhanXet</th>
+                    <th style="width:140px">@Resources.Strings.RvAd_Ngay</th>
+                    <th class="text-end" style="width:110px">@Resources.Strings.Admin_ThaoTac</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model.Count == 0)
                 {
-                    <tr><td colspan="7" class="text-center py-5 sc-text-muted"><i class="bi bi-chat-square-heart"></i> Chưa có đánh giá nào.</td></tr>
+                    <tr><td colspan="7" class="text-center py-5 sc-text-muted"><i class="bi bi-chat-square-heart"></i> @Resources.Strings.RvAd_ChuaCo</td></tr>
                 }
                 else
                 {
@@ -89,7 +89,7 @@
                             <td>
                                 @if (string.IsNullOrWhiteSpace(t.NoiDung))
                                 {
-                                    <span class="sc-text-muted">(không có nhận xét)</span>
+                                    <span class="sc-text-muted">@Resources.Strings.RvAd_KhongCoNhanXet</span>
                                 }
                                 else
                                 {
@@ -98,9 +98,9 @@
                             </td>
                             <td><small>@DinhDang.NgayGio(t.NgayDanh)</small></td>
                             <td class="text-end text-nowrap">
-                                <a href="@Url.Action("ChiTiet", "SanPham", new { id = t.MaSP })#khungDanhGia" target="_blank" class="btn btn-sm btn-sc-soft" title="Xem trên website"><i class="bi bi-eye"></i></a>
+                                <a href="@Url.Action("ChiTiet", "SanPham", new { id = t.MaSP })#khungDanhGia" target="_blank" class="btn btn-sm btn-sc-soft" title="@Resources.Strings.RvAd_XemTrenWeb"><i class="bi bi-eye"></i></a>
                                 @using (Html.BeginForm("Xoa", "QuanLyDanhGia", FormMethod.Post,
-                                    new { @class = "d-inline", onsubmit = "return confirm('Xóa đánh giá này? Khách sẽ được đánh giá lại món này. Không thể khôi phục.');" }))
+                                    new { @class = "d-inline can-xac-nhan", data_hoi = Resources.Strings.RvAd_XacNhanXoa }))
                                 {
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@t.MaDG" />
@@ -110,7 +110,7 @@
                                         <input type="hidden" name="soSao" value="@soSao.Value" />
                                     }
                                     <input type="hidden" name="trang" value="@trangHienTai" />
-                                    <button type="submit" class="btn btn-sm btn-sc-outline" title="Xóa"><i class="bi bi-trash"></i></button>
+                                    <button type="submit" class="btn btn-sm btn-sc-outline" title="@Resources.Strings.Btn_Xoa"><i class="bi bi-trash"></i></button>
                                 }
                             </td>
                         </tr>

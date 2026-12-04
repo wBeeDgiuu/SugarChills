@@ -1,0 +1,10 @@
+@* Chuỗi theo ngôn ngữ đang xem cho Scripts/sugarchills.js; nhúng ngay trước file đó trong cả hai layout *@
+<script>
+    window.scChuoi = @Html.Raw(Json.Encode(new
+    {
+        canDangNhap = Resources.Strings.Js_CanDangNhap,
+        khongThemDuoc = Resources.Strings.Js_KhongThemDuoc,
+        loiThemGio = Resources.Strings.Js_LoiThemGio,
+        chacChanXoa = Resources.Strings.Js_ChacChanXoa
+    }));
+</script>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QL_MatHangAnUong.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
@@ -37,6 +38,8 @@ namespace QL_MatHangAnUong.Controllers
         public int[] PhanBo { get; set; }
         public List<DanhGiaDong> Dong { get; set; }
         public bool DuocDanhGia { get; set; }
+        /// <summary>True khi khách chưa đăng nhập (view hiện link đăng nhập).</summary>
+        public bool CanDangNhap { get; set; }
         /// <summary>Lý do chưa được đánh giá (khi DuocDanhGia = false).</summary>
         public string LyDo { get; set; }
     }
@@ -101,12 +104,13 @@ namespace QL_MatHangAnUong.Controllers
                       .Take(SoDanhGiaHienToiDa)
                       .ToList();
 
+            vm.CanDangNhap = nd == null;
             if (nd == null)
-                vm.LyDo = "Đăng nhập để đánh giá món này.";
+                vm.LyDo = Ngu.S("Rv_DangNhapDeDanhGia");
             else if (db.DanhGias.Any(d => d.MaSP == maSP && d.MaND == maND))
-                vm.LyDo = "Bạn đã đánh giá món này rồi. Cảm ơn bạn!";
+                vm.LyDo = Ngu.S("Rv_DaDanhGiaCamOn");
             else if (!DaMuaVaNhanHang(maSP, maND))
-                vm.LyDo = "Chỉ khách đã mua món này và có đơn ở trạng thái \"Hoàn thành\" mới được đánh giá.";
+                vm.LyDo = Ngu.S("Rv_ChiKhachDaMuaTrangThai");
             else
                 vm.DuocDanhGia = true;
 
@@ -123,20 +127,20 @@ namespace QL_MatHangAnUong.Controllers
 
             if (soSao < 1 || soSao > 5)
             {
-                ThongBao("Vui lòng chọn số sao từ 1 đến 5.", "warning");
+                ThongBao(Ngu.S("Rv_ChonTu1Den5"), "warning");
                 return Redirect(quayVe);
             }
 
             noiDung = (noiDung ?? "").Trim();
             if (noiDung.Length > DoDaiNoiDungToiDa)
             {
-                ThongBao("Nội dung đánh giá tối đa " + DoDaiNoiDungToiDa + " ký tự.", "warning");
+                ThongBao(string.Format(Ngu.S("Rv_NoiDungToiDaFormat"), DoDaiNoiDungToiDa), "warning");
                 return Redirect(quayVe);
             }
 
             if (!db.SanPhams.Any(s => s.MaSP == maSP))
             {
-                ThongBao("Món bạn muốn đánh giá không tồn tại.", "danger");
+                ThongBao(Ngu.S("Rv_MonKhongTonTai"), "danger");
                 return RedirectToAction("Index", "SanPham");
             }
 
@@ -144,13 +148,13 @@ namespace QL_MatHangAnUong.Controllers
 
             if (db.DanhGias.Any(d => d.MaSP == maSP && d.MaND == maND))
             {
-                ThongBao("Bạn đã đánh giá món này rồi.", "warning");
+                ThongBao(Ngu.S("Rv_DaDanhGia"), "warning");
                 return Redirect(quayVe);
             }
 
             if (!DaMuaVaNhanHang(maSP, maND))
             {
-                ThongBao("Chỉ khách đã mua món này và có đơn \"Hoàn thành\" mới được đánh giá.", "warning");
+                ThongBao(Ngu.S("Rv_ChiKhachDaMua"), "warning");
                 return Redirect(quayVe);
             }
 
@@ -170,11 +174,11 @@ namespace QL_MatHangAnUong.Controllers
             catch (DbUpdateException)
             {
                 // Gửi 2 lần liên tiếp -> vi phạm UNIQUE (MaND, MaSP) trong CSDL
-                ThongBao("Bạn đã đánh giá món này rồi.", "warning");
+                ThongBao(Ngu.S("Rv_DaDanhGia"), "warning");
                 return Redirect(quayVe);
             }
 
-            ThongBao("Cảm ơn bạn đã đánh giá!");
+            ThongBao(Ngu.S("Rv_CamOn"));
             return Redirect(quayVe);
         }
 

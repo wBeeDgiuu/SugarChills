@@ -38,7 +38,7 @@ namespace QL_MatHangAnUong.Controllers
             if (loai == null)
             {
                 loai = new LoaiSanPham();
-                ModelState.AddModelError("", "Dữ liệu loại sản phẩm không hợp lệ.");
+                ModelState.AddModelError("", Ngu.S("Loai_DuLieuSai"));
             }
 
             loai.MaLoai = 0;
@@ -76,7 +76,7 @@ namespace QL_MatHangAnUong.Controllers
             if (loai == null)
             {
                 loai = new LoaiSanPham();
-                ModelState.AddModelError("", "Dữ liệu loại sản phẩm không hợp lệ.");
+                ModelState.AddModelError("", Ngu.S("Loai_DuLieuSai"));
             }
 
             KiemTraTrungTen(loai);
@@ -123,13 +123,13 @@ namespace QL_MatHangAnUong.Controllers
             var loai = db.LoaiSanPhams.Find(id);
             if (loai == null)
             {
-                ThongBao("Không tìm thấy loại.", "danger");
+                ThongBao(Ngu.S("Loai_KhongTimThay"), "danger");
                 return RedirectToAction("Index");
             }
 
             if (db.SanPhams.Any(s => s.MaLoai == id))
             {
-                ThongBao(string.Format("Không thể xóa loại \"{0}\" vì còn sản phẩm thuộc loại này.", loai.TenLoai), "danger");
+                ThongBao(string.Format(Ngu.S("Loai_ConSanPhamFormat"), loai.TenLoai), "danger");
                 return RedirectToAction("Index");
             }
 
@@ -156,16 +156,16 @@ namespace QL_MatHangAnUong.Controllers
             if (loai == null) return;
 
             if (string.IsNullOrWhiteSpace(loai.TenLoai))
-                ModelState.AddModelError("TenLoai", "Vui lòng nhập tên loại sản phẩm.");
+                ModelState.AddModelError("TenLoai", Ngu.S("Loai_ThieuTen"));
             else if (loai.TenLoai.Trim().Length > 100)
-                ModelState.AddModelError("TenLoai", "Tên loại sản phẩm không được vượt quá 100 ký tự.");
+                ModelState.AddModelError("TenLoai", Ngu.S("Loai_TenDai"));
 
             if (loai.MoTa != null && loai.MoTa.Length > 500)
-                ModelState.AddModelError("MoTa", "Mô tả loại sản phẩm không được vượt quá 500 ký tự.");
+                ModelState.AddModelError("MoTa", Ngu.S("Loai_MoTaDai"));
             if (loai.HinhAnh != null && loai.HinhAnh.Length > 500)
-                ModelState.AddModelError("HinhAnh", "Đường dẫn hình ảnh không được vượt quá 500 ký tự.");
+                ModelState.AddModelError("HinhAnh", Ngu.S("Loai_LinkAnhDai"));
             if (loai.ThuTu < 0)
-                ModelState.AddModelError("ThuTu", "Thứ tự phải là số không âm.");
+                ModelState.AddModelError("ThuTu", Ngu.S("Loai_ThuTuAm"));
         }
     }
 }

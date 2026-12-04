@@ -1,3 +1,4 @@
+using QL_MatHangAnUong.Helpers;
 using System;
 using System.Linq;
 
@@ -59,6 +60,9 @@ namespace QL_MatHangAnUong.Models
 
         /// <summary>Nội dung chuyển khoản khách phải ghi, dùng để nhận ra tiền của đơn nào.</summary>
         public string NoiDungChuyenKhoan => "SC" + MaDH;
+
+        /// <summary>Tên trạng thái theo ngôn ngữ đang xem (giá trị TrangThai trong DB giữ nguyên).</summary>
+        public string TenTrangThai => Ngu.TrangThai(TrangThai);
 
         /// <summary>
         /// Trả về CSS class badge tương ứng với trạng thái đơn hàng.

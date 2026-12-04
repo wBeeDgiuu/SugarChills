@@ -111,7 +111,7 @@
                                 {
                                     @Html.AntiForgeryToken()
                                     <button type="submit" class="btn btn-link p-0 border-0" style="text-decoration:none"
-                                            title="Bấm để đổi trạng thái kinh doanh">
+                                            title="@Resources.Strings.Prod_BamDoiTrangThai">
                                         @if (sp.DangBan)
                                         {
                                             <span class="sc-badge badge-success">@Resources.Strings.SellerProd_DangBan</span>

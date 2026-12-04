@@ -102,9 +102,9 @@ namespace QL_MatHangAnUong.Controllers
             {
                 switch (sapXep)
                 {
-                    case "ban-chay": tieuDeTrang = "Món nổi bật"; break;
-                    case "giam-gia": tieuDeTrang = "Đang giảm giá"; break;
-                    case "moi": tieuDeTrang = "Món mới lên kệ"; break;
+                    case "ban-chay": tieuDeTrang = Ngu.S("SP_MonNoiBat"); break;
+                    case "giam-gia": tieuDeTrang = Ngu.S("SP_DangGiamGia"); break;
+                    case "moi": tieuDeTrang = Ngu.S("SP_MonMoi"); break;
                 }
             }
 
@@ -158,7 +158,7 @@ namespace QL_MatHangAnUong.Controllers
             bool laNguoiBan = PhienLamViec.LaNguoiBan(Session);
             if (sp == null || (!sp.DangBan && !laNguoiBan))
             {
-                ThongBao("Món bạn tìm không tồn tại hoặc đã ngừng bán.", "warning");
+                ThongBao(Ngu.S("SP_KhongTonTai"), "warning");
                 return RedirectToAction("Index");
             }
             ViewBag.XemTruocMonNgungBan = !sp.DangBan;

@@ -21,7 +21,7 @@
         @foreach (var tt in DonHang.CacTrangThai)
         {
             <a href="@Url.Action("Index", new { trangThai = tt })" class="sc-chip"
-               style="@(dangChon == tt ? "background:var(--sc-primary);color:#fff" : "")">@tt</a>
+               style="@(dangChon == tt ? "background:var(--sc-primary);color:#fff" : "")">@QL_MatHangAnUong.Helpers.Ngu.TrangThai(tt)</a>
         }
     </div>
 
@@ -44,7 +44,7 @@
                         <span class="fw-bold" style="font-size:17px;color:var(--sc-brown)">@(string.Format(Resources.Strings.Order_DonFormat, dh.MaDH))</span>
                         <span class="sc-text-muted small ms-2">@DinhDang.NgayGio(dh.NgayDat)</span>
                     </div>
-                    <span class="sc-badge @dh.CssTrangThai">@dh.TrangThai</span>
+                    <span class="sc-badge @dh.CssTrangThai">@dh.TenTrangThai</span>
                 </div>
 
                 <div class="row g-2">

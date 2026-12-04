@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QL_MatHangAnUong.Helpers;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -80,71 +81,71 @@ namespace QL_MatHangAnUong.Models.ViewModels
     /// <summary>Form đăng nhập.</summary>
     public class DangNhapViewModel
     {
-        [Required(ErrorMessage = "Vui lòng nhập email")]
-        [EmailAddress(ErrorMessage = "Email không đúng định dạng")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapEmail")]
+        [EmailAddress(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_EmailSaiDinhDang")]
         [Display(Name = "Email")]
         public string Email { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập mật khẩu")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapMatKhau")]
         [DataType(DataType.Password)]
-        [Display(Name = "Mật khẩu")]
+        [Display(Name = "Fld_MatKhau", ResourceType = typeof(ChuoiKiemTra))]
         public string MatKhau { get; set; }
 
-        [Display(Name = "Ghi nhớ đăng nhập")]
+        [Display(Name = "Fld_GhiNho", ResourceType = typeof(ChuoiKiemTra))]
         public bool GhiNho { get; set; }
     }
 
     /// <summary>Form đăng ký tài khoản khách hàng.</summary>
     public class DangKyViewModel
     {
-        [Required(ErrorMessage = "Vui lòng nhập họ tên")]
-        [StringLength(100)]
-        [Display(Name = "Họ và tên")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapHoTen")]
+        [StringLength(100, ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_ToiDaKyTu")]
+        [Display(Name = "Fld_HoTen", ResourceType = typeof(ChuoiKiemTra))]
         public string HoTen { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập email")]
-        [EmailAddress(ErrorMessage = "Email không đúng định dạng")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapEmail")]
+        [EmailAddress(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_EmailSaiDinhDang")]
         [Display(Name = "Email")]
         public string Email { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập số điện thoại")]
-        [RegularExpression(@"^0[235789]\d{8}$", ErrorMessage = "Số điện thoại không hợp lệ (10 số, đầu số 03, 05, 07, 08, 09 hoặc 02)")]
-        [Display(Name = "Số điện thoại")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapSdt")]
+        [RegularExpression(@"^0[235789]\d{8}$", ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_SdtSai")]
+        [Display(Name = "Fld_Sdt", ResourceType = typeof(ChuoiKiemTra))]
         public string DienThoai { get; set; }
 
-        [StringLength(250)]
-        [Display(Name = "Địa chỉ")]
+        [StringLength(250, ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_ToiDaKyTu")]
+        [Display(Name = "Fld_DiaChi", ResourceType = typeof(ChuoiKiemTra))]
         public string DiaChi { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập mật khẩu")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "Mật khẩu phải từ 6 ký tự")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapMatKhau")]
+        [StringLength(100, MinimumLength = 6, ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_MatKhauTu6")]
         [DataType(DataType.Password)]
-        [Display(Name = "Mật khẩu")]
+        [Display(Name = "Fld_MatKhau", ResourceType = typeof(ChuoiKiemTra))]
         public string MatKhau { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập lại mật khẩu")]
-        [Compare("MatKhau", ErrorMessage = "Mật khẩu nhập lại không khớp")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapLaiMatKhau")]
+        [Compare("MatKhau", ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapLaiKhongKhop")]
         [DataType(DataType.Password)]
-        [Display(Name = "Nhập lại mật khẩu")]
+        [Display(Name = "Fld_NhapLaiMatKhau", ResourceType = typeof(ChuoiKiemTra))]
         public string XacNhanMatKhau { get; set; }
     }
 
     /// <summary>Form đặt hàng (thanh toán).</summary>
     public class DatHangViewModel
     {
-        [Required(ErrorMessage = "Vui lòng nhập tên người nhận")]
-        [StringLength(100)]
-        [Display(Name = "Người nhận")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapNguoiNhan")]
+        [StringLength(100, ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_ToiDaKyTu")]
+        [Display(Name = "Fld_NguoiNhan", ResourceType = typeof(ChuoiKiemTra))]
         public string TenNguoiNhan { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập số điện thoại")]
-        [RegularExpression(@"^0[235789]\d{8}$", ErrorMessage = "Số điện thoại không hợp lệ (10 số, đầu số 03, 05, 07, 08, 09 hoặc 02)")]
-        [Display(Name = "Số điện thoại")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapSdt")]
+        [RegularExpression(@"^0[235789]\d{8}$", ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_SdtSai")]
+        [Display(Name = "Fld_Sdt", ResourceType = typeof(ChuoiKiemTra))]
         public string DienThoai { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng nhập địa chỉ giao hàng")]
-        [StringLength(250)]
-        [Display(Name = "Địa chỉ giao hàng")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_NhapDiaChiGiao")]
+        [StringLength(250, ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_ToiDaKyTu")]
+        [Display(Name = "Fld_DiaChiGiao", ResourceType = typeof(ChuoiKiemTra))]
         public string DiaChi { get; set; }
 
         // Khách có địa chỉ đã lưu phải tự chọn một trong hai, không chọn sẵn
@@ -153,12 +154,12 @@ namespace QL_MatHangAnUong.Models.ViewModels
         public string LuaChonDiaChi { get; set; }
         public string DiaChiDaLuu { get; set; }
 
-        [StringLength(500)]
-        [Display(Name = "Ghi chú cho quán")]
+        [StringLength(500, ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_ToiDaKyTu")]
+        [Display(Name = "Fld_GhiChu", ResourceType = typeof(ChuoiKiemTra))]
         public string GhiChu { get; set; }
 
-        [Required(ErrorMessage = "Vui lòng chọn hình thức thanh toán")]
-        [Display(Name = "Hình thức thanh toán")]
+        [Required(ErrorMessageResourceType = typeof(ChuoiKiemTra), ErrorMessageResourceName = "Val_ChonHinhThuc")]
+        [Display(Name = "Fld_HinhThuc", ResourceType = typeof(ChuoiKiemTra))]
         public string HinhThucThanhToan { get; set; }
 
         // Thông tin hiển thị lại ở cột tóm tắt đơn hàng

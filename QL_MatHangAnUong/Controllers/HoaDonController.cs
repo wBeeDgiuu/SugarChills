@@ -1,4 +1,5 @@
-﻿using System.Data.Entity;
+﻿using QL_MatHangAnUong.Helpers;
+using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using QL_MatHangAnUong.Filters;
@@ -21,11 +22,11 @@ namespace QL_MatHangAnUong.Controllers
                 .FirstOrDefault(d => d.MaDH == id);
 
             if (dh == null)
-                return HttpNotFound("Không tìm thấy đơn hàng.");
+                return HttpNotFound(Ngu.S("Order_KhongTimThayDonHang"));
 
             var nd = NguoiDungHienTai;
             if (dh.MaND != nd.MaND && nd.VaiTro != NguoiDung.RoleSeller)
-                return new HttpUnauthorizedResult("Bạn không có quyền xem hóa đơn này.");
+                return new HttpUnauthorizedResult(Ngu.S("Inv_KhongCoQuyen"));
 
             ViewBag.TuDongIn = tuDongIn;
             return View(dh);

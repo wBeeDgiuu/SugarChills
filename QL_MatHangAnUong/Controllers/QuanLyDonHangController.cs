@@ -102,7 +102,7 @@ namespace QL_MatHangAnUong.Controllers
             if (dh.TrangThai == DonHang.HoanThanh || dh.TrangThai == DonHang.DaHuy)
             {
                 ThongBao(string.Format(Ngu.S("SellerOrder_KhongTheDoiTiepFormat"),
-                    dh.MaDH, dh.TrangThai), "warning");
+                    dh.MaDH, dh.TenTrangThai), "warning");
                 return RedirectToAction("ChiTiet", new { id = id });
             }
 
@@ -135,7 +135,7 @@ namespace QL_MatHangAnUong.Controllers
             if (dh.TrangThai == DonHang.DaHuy && dh.SoTienCanHoan > 0)
                 ThongBao(string.Format(Ngu.S("Pay_DaHuyCanHoanFormat"), id, DinhDang.Tien(dh.SoTienCanHoan)), "warning");
             else
-                ThongBao(string.Format(Ngu.S("SellerOrder_DaChuyenSangFormat"), id, trangThai));
+                ThongBao(string.Format(Ngu.S("SellerOrder_DaChuyenSangFormat"), id, Ngu.TrangThai(trangThai)));
 
             return QuayVe(id, quayVe);
         }

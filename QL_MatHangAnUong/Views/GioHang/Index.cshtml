@@ -58,7 +58,7 @@
                                                 <div>
                                                     <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSP })"
                                                        class="fw-bold" style="color:var(--sc-brown)">@item.TenSP</a>
-                                                    <div class="small sc-text-muted mt-1">@item.MoTaTuyChon</div>
+                                                    <div class="small sc-text-muted mt-1">@QL_MatHangAnUong.Helpers.Ngu.TuyChon(item.MoTaTuyChon)</div>
                                                 </div>
                                             </div>
                                         </td>
@@ -138,9 +138,9 @@
                                     <input type="hidden" name="maGiamGia" value="@km.MaGiamGia" />
                                     <button type="submit" class="sc-chip sc-chip-btn"
                                             style="@(freeshipDaAp ? "border-color:#fd7e14;color:#7c4700;background:#fff5ec;" : "")"
-                                            title="@(freeshipDaAp ? "\u0110\u01a1n h\u00e0ng \u0111\u00e3 \u0111\u01b0\u1ee3c mi\u1ec5n ph\u00ed ship t\u1ef1 \u0111\u1ed9ng" : km.MoTa)">
+                                            title="@(freeshipDaAp ? Resources.Strings.Cart_DaMienPhiShip : km.MoTa)">
                                         <i class="bi bi-tag"></i> @km.MaGiamGia.ToUpper() — @(string.Format(Resources.Strings.Cart_GiamFormat, km.PhanTramGiam))
-                                        @(laFreeshipMa ? "ph\u00ed ship" : "")
+                                        @(laFreeshipMa ? Resources.Strings.Cart_PhiShipThuong : "")
                                         @if (freeshipDaAp)
                                         {
                                             <i class="bi bi-exclamation-triangle-fill ms-1" style="font-size:12px"></i>
@@ -150,13 +150,13 @@
                                 if (freeshipDaAp)
                                 {
                                     <small class="text-warning d-block ms-1" style="font-size:11px">
-                                        <i class="bi bi-truck-front-fill"></i> &#272;&#227; freeship t&#7921; &#273;&#7897;ng
+                                        <i class="bi bi-truck-front-fill"></i> @Resources.Strings.Cart_DaFreeshipTuDong
                                     </small>
                                 }
                             }
                         </div>
                         <div class="small sc-text-muted mt-1">
-                            <i class="bi bi-info-circle"></i> Bấm vào mã gợi ý để áp dụng ngay, hoặc nhập mã ở ô trên.
+                            <i class="bi bi-info-circle"></i> @Resources.Strings.Cart_BamMaGoiY
                         </div>
                     }
                     else
@@ -177,7 +177,7 @@
                         {
                             <div class="alert alert-warning py-2 px-3 mt-2 small d-flex align-items-center gap-2 mb-0" style="border-radius:10px">
                                 <i class="bi bi-exclamation-triangle-fill"></i>
-                                <span>&#272;&#417;n h&#224;ng c&#7911;a b&#7841;n &#273;&#227; &#273;&#432;&#7907;c mi&#7877;n ph&#237; giao h&#224;ng t&#7921; &#273;&#7897;ng. M&#227; n&#224;y kh&#244;ng mang l&#7841;i th&#234;m &#432;u &#273;&#227;i!</span>
+                                <span>@Resources.Strings.Cart_MaFreeshipThua</span>
                             </div>
                         }
                     }

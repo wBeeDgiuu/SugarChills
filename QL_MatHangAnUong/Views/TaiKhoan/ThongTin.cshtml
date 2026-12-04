@@ -34,10 +34,10 @@
 
                 <div class="d-flex gap-2 mt-3">
                     <a href="@Url.Action("CapNhatThongTin")" class="btn btn-sc-soft flex-fill">
-                        <i class="bi bi-pencil-square"></i> Chỉnh sửa
+                        <i class="bi bi-pencil-square"></i> @Resources.Strings.Acc_ChinhSua
                     </a>
                     <a href="@Url.Action("DoiMatKhau")" class="btn btn-sc-soft flex-fill">
-                        <i class="bi bi-shield-lock"></i> Đổi mật khẩu
+                        <i class="bi bi-shield-lock"></i> @Resources.Strings.Acc_DoiMatKhau
                     </a>
                 </div>
 
@@ -119,7 +119,7 @@
                                         <td>@DinhDang.NgayGio(dh.NgayDat)</td>
                                         <td class="text-center">@dh.ChiTietDonHangs.Sum(c => c.SoLuong)</td>
                                         <td class="text-end fw-bold">@DinhDang.Tien(dh.TongTien)</td>
-                                        <td class="text-center"><span class="sc-badge @dh.CssTrangThai">@dh.TrangThai</span></td>
+                                        <td class="text-center"><span class="sc-badge @dh.CssTrangThai">@dh.TenTrangThai</span></td>
                                         <td class="text-end">
                                             <a href="@Url.Action("ChiTiet", "DonHang", new { id = dh.MaDH })" class="btn btn-sm btn-sc-soft">
                                                 <i class="bi bi-eye"></i>

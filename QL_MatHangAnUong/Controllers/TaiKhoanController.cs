@@ -122,7 +122,7 @@ namespace QL_MatHangAnUong.Controllers
         [KiemTraDangNhap]
         public ActionResult CapNhatThongTin()
         {
-            ViewBag.Title = "Chỉnh sửa thông tin cá nhân";
+            ViewBag.Title = Ngu.S("Acc_ChinhSuaCaNhan");
 
             var nd = NguoiDungHienTai;
             var model = new CapNhatThongTinViewModel
@@ -142,7 +142,7 @@ namespace QL_MatHangAnUong.Controllers
         [KiemTraDangNhap]
         public ActionResult CapNhatThongTin(CapNhatThongTinViewModel model)
         {
-            ViewBag.Title = "Chỉnh sửa thông tin cá nhân";
+            ViewBag.Title = Ngu.S("Acc_ChinhSuaCaNhan");
 
             // Chặn trường hợp cố tình sửa MaND trong request để đụng vào tài khoản khác
             model.MaND = NguoiDungHienTai.MaND;
@@ -162,7 +162,7 @@ namespace QL_MatHangAnUong.Controllers
             var ndMoi = db.NguoiDungs.Find(model.MaND);
             PhienLamViec.DangNhap(Session, ndMoi);
 
-            ThongBao("Cập nhật thông tin cá nhân thành công.");
+            ThongBao(Ngu.S("Acc_CapNhatThanhCong"));
             return RedirectToAction("ThongTin");
         }
 
@@ -170,7 +170,7 @@ namespace QL_MatHangAnUong.Controllers
         [KiemTraDangNhap]
         public ActionResult DoiMatKhau()
         {
-            ViewBag.Title = "Đổi mật khẩu";
+            ViewBag.Title = Ngu.S("Acc_DoiMatKhau");
             return View(new DoiMatKhauViewModel());
         }
 
@@ -180,7 +180,7 @@ namespace QL_MatHangAnUong.Controllers
         [KiemTraDangNhap]
         public ActionResult DoiMatKhau(DoiMatKhauViewModel model)
         {
-            ViewBag.Title = "Đổi mật khẩu";
+            ViewBag.Title = Ngu.S("Acc_DoiMatKhau");
 
             if (!ModelState.IsValid)
                 return View(model);
@@ -196,7 +196,7 @@ namespace QL_MatHangAnUong.Controllers
             }
             if (!thanhCong)
             {
-                ModelState.AddModelError("MatKhauHienTai", "Mật khẩu hiện tại không đúng.");
+                ModelState.AddModelError("MatKhauHienTai", Ngu.S("Acc_MatKhauHienTaiSai"));
                 return View(model);
             }
 
@@ -204,7 +204,7 @@ namespace QL_MatHangAnUong.Controllers
             var ndMoi = db.NguoiDungs.Find(NguoiDungHienTai.MaND);
             PhienLamViec.DangNhap(Session, ndMoi);
 
-            ThongBao("Đổi mật khẩu thành công.");
+            ThongBao(Ngu.S("Acc_DoiMatKhauThanhCong"));
             return RedirectToAction("ThongTin");
         }
 
@@ -236,7 +236,7 @@ namespace QL_MatHangAnUong.Controllers
         public ActionResult QuenMatKhau()
         {
             if (NguoiDungHienTai != null) return RedirectToAction("Index", "Home");
-            ViewBag.Title = "Quên mật khẩu";
+            ViewBag.Title = Ngu.S("Otp_QuenMatKhau");
             string email = Session[SkEmail] as string;
             ViewBag.Buoc = BuocHienTai();        // 1 = nhập email, 2 = nhập OTP, 3 = mật khẩu mới
             return View(new QuenMatKhauViewModel { Email = email });
@@ -265,20 +265,20 @@ namespace QL_MatHangAnUong.Controllers
 
             if (email.Length == 0 || !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email))
             {
-                ThongBao("Vui lòng nhập email hợp lệ.", "danger");
+                ThongBao(Ngu.S("Otp_EmailKhongHopLe"), "danger");
                 return RedirectToAction("QuenMatKhau");
             }
 
             if (!GuiMail.DaCauHinh())
             {
-                ThongBao("Chức năng gửi mã chưa được cấu hình (thiếu SmtpUser/SmtpPass trong Secrets.config).", "danger");
+                ThongBao(Ngu.S("Otp_ChuaCauHinh"), "danger");
                 return RedirectToAction("QuenMatKhau");
             }
 
             int soLanGui = Session[SkSoLanGui] is int ? (int)Session[SkSoLanGui] : 0;
             if (soLanGui >= OtpToiDaGui)
             {
-                ThongBao("Bạn đã yêu cầu mã quá nhiều lần. Vui lòng thử lại sau.", "warning");
+                ThongBao(Ngu.S("Otp_YeuCauQuaNhieu"), "warning");
                 return RedirectToAction("QuenMatKhau");
             }
 
@@ -288,7 +288,7 @@ namespace QL_MatHangAnUong.Controllers
                 double daQua = (DateTime.Now - lanCuoi.Value).TotalSeconds;
                 if (daQua < OtpCho)
                 {
-                    ThongBao("Vui lòng chờ " + (int)Math.Ceiling(OtpCho - daQua) + " giây rồi gửi lại mã.", "warning");
+                    ThongBao(string.Format(Ngu.S("Otp_ChoGiayFormat"), (int)Math.Ceiling(OtpCho - daQua)), "warning");
                     return RedirectToAction("QuenMatKhau");
                 }
             }
@@ -305,16 +305,16 @@ namespace QL_MatHangAnUong.Controllers
                 }
                 try
                 {
-                    GuiMail.Gui(nd.Email, "SugarChills - Mã xác nhận đặt lại mật khẩu",
+                    GuiMail.Gui(nd.Email, Ngu.S("Otp_MailTieuDe"),
                         "<div style=\"font-family:Arial,sans-serif;font-size:15px;color:#333\">" +
-                        "<p>Xin chào <b>" + System.Net.WebUtility.HtmlEncode(nd.HoTen) + "</b>,</p>" +
-                        "<p>Mã xác nhận đặt lại mật khẩu của bạn là:</p>" +
+                        "<p>" + Ngu.S("Otp_MailXinChao") + " <b>" + System.Net.WebUtility.HtmlEncode(nd.HoTen) + "</b>,</p>" +
+                        "<p>" + Ngu.S("Otp_MailMaCuaBan") + "</p>" +
                         "<p style=\"font-size:30px;font-weight:bold;letter-spacing:6px;color:#e8517f\">" + ma + "</p>" +
-                        "<p>Mã có hiệu lực trong " + OtpHieuLucPhut + " phút. Nếu bạn không yêu cầu, hãy bỏ qua email này.</p></div>");
+                        "<p>" + string.Format(Ngu.S("Otp_MailHieuLucFormat"), OtpHieuLucPhut) + "</p></div>");
                 }
                 catch (Exception)
                 {
-                    ThongBao("Không gửi được email. Vui lòng kiểm tra cấu hình SMTP hoặc thử lại sau.", "danger");
+                    ThongBao(Ngu.S("Otp_KhongGuiDuoc"), "danger");
                     return RedirectToAction("QuenMatKhau");
                 }
             }
@@ -327,7 +327,7 @@ namespace QL_MatHangAnUong.Controllers
             Session[SkSoLanGui] = soLanGui + 1;
             Session[SkLanGuiCuoi] = DateTime.Now;
 
-            ThongBao("Nếu email này đã đăng ký, mã OTP đã được gửi (hiệu lực " + OtpHieuLucPhut + " phút). Hãy kiểm tra cả hòm thư Spam.", "info");
+            ThongBao(string.Format(Ngu.S("Otp_DaGuiNeuCoFormat"), OtpHieuLucPhut), "info");
             return RedirectToAction("QuenMatKhau");
         }
 
@@ -336,7 +336,7 @@ namespace QL_MatHangAnUong.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult XacNhanOtp(string otp)
         {
-            ViewBag.Title = "Quên mật khẩu";
+            ViewBag.Title = Ngu.S("Otp_QuenMatKhau");
             string emailPhien = Session[SkEmail] as string;
             if (emailPhien == null) return RedirectToAction("QuenMatKhau");
 
@@ -350,13 +350,13 @@ namespace QL_MatHangAnUong.Controllers
 
             if (soSai >= OtpToiDaSai || !hetHan.HasValue || DateTime.Now > hetHan.Value)
             {
-                ModelState.AddModelError("", "Mã OTP đã hết hạn hoặc nhập sai quá nhiều lần. Vui lòng bấm \"Đổi email / gửi lại mã\".");
+                ModelState.AddModelError("", Ngu.S("Otp_HetHan"));
                 return View("QuenMatKhau", model);
             }
             if (maPhien == null || otp != maPhien)
             {
                 Session[SkSai] = soSai + 1;
-                ModelState.AddModelError("", "Mã OTP không đúng.");
+                ModelState.AddModelError("", Ngu.S("Otp_Sai"));
                 return View("QuenMatKhau", model);
             }
 
@@ -372,7 +372,7 @@ namespace QL_MatHangAnUong.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult QuenMatKhau(QuenMatKhauViewModel model)
         {
-            ViewBag.Title = "Quên mật khẩu";
+            ViewBag.Title = Ngu.S("Otp_QuenMatKhau");
             string emailPhien = Session[SkEmail] as string;
             var hetHan = Session[SkHetHan] as DateTime?;
             bool daXacMinh = Session[SkDaXacMinh] is bool && (bool)Session[SkDaXacMinh];
@@ -380,7 +380,7 @@ namespace QL_MatHangAnUong.Controllers
             if (emailPhien == null || !daXacMinh || !hetHan.HasValue || DateTime.Now > hetHan.Value)
             {
                 XoaPhienOtp();
-                ThongBao("Phiên xác minh đã hết hạn. Vui lòng yêu cầu mã mới.", "warning");
+                ThongBao(Ngu.S("Otp_PhienHetHan"), "warning");
                 return RedirectToAction("QuenMatKhau");
             }
 
@@ -393,7 +393,7 @@ namespace QL_MatHangAnUong.Controllers
             if (nd == null || nd.VaiTro == NguoiDung.RoleSeller)
             {
                 XoaPhienOtp();
-                ThongBao("Không thể đặt lại mật khẩu cho tài khoản này.", "danger");
+                ThongBao(Ngu.S("Otp_KhongTheDatLai"), "danger");
                 return RedirectToAction("QuenMatKhau");
             }
 
@@ -401,7 +401,7 @@ namespace QL_MatHangAnUong.Controllers
             db.SaveChanges();
             XoaPhienOtp();
 
-            ThongBao("Đặt lại mật khẩu thành công! Vui lòng đăng nhập với mật khẩu mới.");
+            ThongBao(Ngu.S("Otp_DatLaiThanhCong"));
             return RedirectToAction("DangNhap");
         }
 
@@ -427,8 +427,7 @@ namespace QL_MatHangAnUong.Controllers
 
             if (!DangNhapMangXaHoi.DaCauHinh(nhaCungCap))
             {
-                ThongBao("Chưa cấu hình đăng nhập " + (nhaCungCap == "google" ? "Google" : "Facebook")
-                       + ". Hãy điền Client ID / Secret trong Web.config (xem hướng dẫn trong file).", "warning");
+                ThongBao(string.Format(Ngu.S("OAuth_ChuaCauHinhFormat"), nhaCungCap == "google" ? "Google" : "Facebook"), "warning");
                 return RedirectToAction("DangNhap", new { returnUrl });
             }
 
@@ -469,13 +468,13 @@ namespace QL_MatHangAnUong.Controllers
             // Người dùng bấm "Hủy" trên trang Google/Facebook
             if (!string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
             {
-                ThongBao("Bạn đã hủy đăng nhập bằng " + ten + ".", "info");
+                ThongBao(string.Format(Ngu.S("OAuth_DaHuyFormat"), ten), "info");
                 return RedirectToAction("DangNhap", new { returnUrl });
             }
 
             if (string.IsNullOrEmpty(stateDaLuu) || stateDaLuu != state)
             {
-                ThongBao("Phiên đăng nhập " + ten + " không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.", "danger");
+                ThongBao(string.Format(Ngu.S("OAuth_PhienSaiFormat"), ten), "danger");
                 return RedirectToAction("DangNhap", new { returnUrl });
             }
 
@@ -487,7 +486,7 @@ namespace QL_MatHangAnUong.Controllers
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine("[OAuth " + ten + "] " + ex);
-                ThongBao("Không kết nối được với " + ten + ". Vui lòng thử lại sau.", "danger");
+                ThongBao(string.Format(Ngu.S("OAuth_KhongKetNoiFormat"), ten), "danger");
                 return RedirectToAction("DangNhap", new { returnUrl });
             }
 
@@ -522,7 +521,7 @@ namespace QL_MatHangAnUong.Controllers
                 catch (Exception ex)
                 {
                     System.Diagnostics.Debug.WriteLine("[OAuth tạo tài khoản] " + ex);
-                    ThongBao("Không tạo được tài khoản từ " + ten + ". Vui lòng đăng ký bằng email.", "danger");
+                    ThongBao(string.Format(Ngu.S("OAuth_KhongTaoDuocFormat"), ten), "danger");
                     return RedirectToAction("DangKy");
                 }
             }
@@ -531,8 +530,8 @@ namespace QL_MatHangAnUong.Controllers
 
             if (laTaiKhoanMoi || nd.DienThoai == SoDienThoaiTam)
             {
-                ThongBao("Chào " + nd.HoTen + "! Bạn đã đăng nhập bằng " + ten
-                       + ". Vui lòng cập nhật số điện thoại để đặt hàng và nhận hàng.", "warning");
+                ThongBao(string.Format(Ngu.S("OAuth_ChaoFormat"), nd.HoTen, ten)
+                       , "warning");
                 return RedirectToAction("CapNhatThongTin");
             }
 

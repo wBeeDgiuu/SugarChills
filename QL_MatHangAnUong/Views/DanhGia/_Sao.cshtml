@@ -24,10 +24,10 @@
     @if (Model.Tong > 0)
     {
         <span class="fw-bold small">@Model.TrungBinh.ToString("0.0")</span>
-        <a href="#khungDanhGia" class="sc-text-muted small">(@Model.Tong đánh giá)</a>
+        <a href="#khungDanhGia" class="sc-text-muted small">@string.Format(Resources.Strings.Rv_SoDanhGiaFormat, Model.Tong)</a>
     }
     else
     {
-        <a href="#khungDanhGia" class="sc-text-muted small">Chưa có đánh giá</a>
+        <a href="#khungDanhGia" class="sc-text-muted small">@Resources.Strings.Rv_ChuaCoDanhGia</a>
     }
 </span>

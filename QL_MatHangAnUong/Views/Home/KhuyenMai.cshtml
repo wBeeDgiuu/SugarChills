@@ -1,20 +1,20 @@
 ﻿@using QL_MatHangAnUong.Helpers
 @model System.Collections.Generic.List<QL_MatHangAnUong.Models.KhuyenMai>
 @{
-    ViewBag.Title = "Khuyến mãi đang chạy";
+    ViewBag.Title = Resources.Strings.Promo_DangChay;
 }
 
 <div class="container pb-5">
     <div class="sc-breadcrumb">
-        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+        <a href="@Url.Action("Index", "Home")">@Resources.Strings.Common_TrangChu</a>
         <i class="bi bi-chevron-right" style="font-size:11px"></i>
-        <span>Khuyến mãi</span>
+        <span>@Resources.Strings.Promo_KhuyenMai</span>
     </div>
 
     <div class="sc-section-head">
         <div>
-            <h2>Tất cả khuyến mãi</h2>
-            <div class="sc-sub">Nhập mã ở bước giỏ hàng để được giảm ngay</div>
+            <h2>@Resources.Strings.Promo_TatCa</h2>
+            <div class="sc-sub">@Resources.Strings.Promo_NhapMa</div>
         </div>
     </div>
 
@@ -30,8 +30,8 @@
                         <div class="fw-bold" style="color:var(--sc-brown)">@km.TenKM</div>
                         <div class="small sc-text-muted">@km.MoTa</div>
                         <div class="mt-2">
-                            <span class="sc-chip">Mã: @km.MaGiamGia.ToUpper()</span>
-                            <span class="small sc-text-muted">HSD @DinhDang.Ngay(km.NgayKetThuc)</span>
+                            <span class="sc-chip">@Resources.Strings.Home_Ma @km.MaGiamGia.ToUpper()</span>
+                            <span class="small sc-text-muted">@Resources.Strings.Home_HSD @DinhDang.Ngay(km.NgayKetThuc)</span>
                         </div>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
         @if (Model.Count == 0)
         {
             <div class="col-12">
-                <div class="sc-panel text-center sc-text-muted">Hiện chưa có chương trình khuyến mãi nào.</div>
+                <div class="sc-panel text-center sc-text-muted">@Resources.Strings.Promo_ChuaCo</div>
             </div>
         }
     </div>

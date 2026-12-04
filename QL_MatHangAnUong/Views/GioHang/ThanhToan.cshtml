@@ -65,17 +65,17 @@
                                 <div id="khungChonDiaChi" class="row g-2">
                                     <div class="col-md-6">
                                         <select id="selTinh" class="form-select" disabled>
-                                            <option value="">Tỉnh / Thành phố</option>
+                                            <option value="">@Resources.Strings.Addr_TinhThanh</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6">
                                         <select id="selPhuong" class="form-select" disabled>
-                                            <option value="">Phường / Xã</option>
+                                            <option value="">@Resources.Strings.Addr_PhuongXa</option>
                                         </select>
                                     </div>
                                     <div class="col-12">
                                         <input type="text" id="txtSoNha" class="form-control" maxlength="120"
-                                               placeholder="Số nhà, tên đường (ví dụ: 12 Nguyễn Văn Bảo)" />
+                                               placeholder="@Resources.Strings.Addr_SoNhaPlaceholder" />
                                     </div>
                                 </div>
 
@@ -132,7 +132,7 @@
                                  data-fallback="https://placehold.co/200x200/FFE6EE/E8517F?text=SC" />
                             <div class="flex-fill">
                                 <div class="fw-bold" style="font-size:14px">@item.TenSP <span class="sc-text-muted">× @item.SoLuong</span></div>
-                                <div class="small sc-text-muted">@item.MoTaTuyChon</div>
+                                <div class="small sc-text-muted">@QL_MatHangAnUong.Helpers.Ngu.TuyChon(item.MoTaTuyChon)</div>
                             </div>
                             <div class="text-nowrap fw-bold">@DinhDang.Tien(item.ThanhTien)</div>
                         </div>
@@ -193,7 +193,7 @@
             vungKhac = document.getElementById("vungDiaChiKhac");   // radLuu/radKhac chỉ có khi đã lưu địa chỉ
         var daChon = false;   // true khi khách bắt đầu tự chọn trên các ô địa chỉ
 
-        function hienXemTruoc() { xem.innerHTML = $dc.value ? '<i class="bi bi-geo-alt-fill"></i> Giao tới: <b></b>' : ""; if ($dc.value) xem.querySelector("b").textContent = $dc.value; }
+        function hienXemTruoc() { xem.innerHTML = $dc.value ? '<i class="bi bi-geo-alt-fill"></i> ' + @Html.Raw(Json.Encode(Resources.Strings.Addr_GiaoToi)) + ' <b></b>' : ""; if ($dc.value) xem.querySelector("b").textContent = $dc.value; }
         function ghep() {
             var t = selT.selectedIndex > 0 ? selT.options[selT.selectedIndex].text : "";
             var p = selP.selectedIndex > 0 ? selP.options[selP.selectedIndex].text : "";
@@ -217,17 +217,17 @@
         hienXemTruoc();
         layJson(API).then(function (ds) {
             ds.sort(function (a, b) { return a.name.localeCompare(b.name, "vi"); });
-            doDropdown(selT, ds, "Tỉnh / Thành phố");
+            doDropdown(selT, ds, @Html.Raw(Json.Encode(Resources.Strings.Addr_TinhThanh)));
         }).catch(dungTuDo);
 
         selT.addEventListener("change", function () {
-            doDropdown(selP, [], "Phường / Xã");
+            doDropdown(selP, [], @Html.Raw(Json.Encode(Resources.Strings.Addr_PhuongXa)));
             if (selT.value) {
-                selP.innerHTML = '<option value="">Đang tải...</option>';
+                doDropdown(selP, [], @Html.Raw(Json.Encode(Resources.Strings.Addr_DangTai)));
                 layJson(API + "p/" + selT.value + "?depth=2").then(function (p) {
                     var ws = (p.wards || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name, "vi"); });
-                    doDropdown(selP, ws, "Phường / Xã");
-                }).catch(function () { doDropdown(selP, [], "Không tải được — thử lại"); });
+                    doDropdown(selP, ws, @Html.Raw(Json.Encode(Resources.Strings.Addr_PhuongXa)));
+                }).catch(function () { doDropdown(selP, [], @Html.Raw(Json.Encode(Resources.Strings.Addr_KhongTaiDuoc))); });
             }
             ghep();
         });
@@ -255,11 +255,11 @@
                 thieu = @Html.Raw(Json.Encode(Resources.Strings.Checkout_ChuaChonDiaChi));
             } else if (!(radLuu && radLuu.checked)) {
                 if (khung.style.display === "none") {
-                    if (!$dc.value.trim()) thieu = "Vui lòng nhập địa chỉ giao hàng.";
+                    if (!$dc.value.trim()) thieu = @Html.Raw(Json.Encode(Resources.Strings.Addr_ThieuDiaChi));
                 } else if (daChon || !$dc.value) {
-                    thieu = !selT.value ? "Vui lòng chọn Tỉnh / Thành phố."
-                          : !selP.value ? "Vui lòng chọn Phường / Xã."
-                          : !soNha.value.trim() ? "Vui lòng nhập số nhà, tên đường." : "";
+                    thieu = !selT.value ? @Html.Raw(Json.Encode(Resources.Strings.Addr_ThieuTinh))
+                          : !selP.value ? @Html.Raw(Json.Encode(Resources.Strings.Addr_ThieuPhuong))
+                          : !soNha.value.trim() ? @Html.Raw(Json.Encode(Resources.Strings.Addr_ThieuSoNha)) : "";
                 }
             }
             if (thieu) { e.preventDefault(); loi.textContent = thieu; loi.style.display = ""; }

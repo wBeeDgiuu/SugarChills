@@ -1,7 +1,7 @@
 ﻿@model List<QL_MatHangAnUong.Models.LienLac>
 @{
     Layout = "~/Views/Shared/_LayoutSeller.cshtml";
-    ViewBag.Title = "Tin nhắn khách hàng";
+    ViewBag.Title = Resources.Strings.Seller_TinNhanKhachHang;
     string loc = ViewBag.Loc as string ?? "tatca";
     int tongSo = ViewBag.TongSo ?? 0;
     int soChuaDoc = ViewBag.SoChuaDoc ?? 0;
@@ -10,13 +10,13 @@
 <div class="sc-table-card">
     <div class="sc-table-head">
         <div>
-            <h5>Tin nhắn liên hệ</h5>
-            <small class="sc-text-muted">Tổng @tongSo tin — <strong class="sc-text-primary">@soChuaDoc chưa đọc</strong></small>
+            <h5>@Resources.Strings.Msg_TinNhanLienHe</h5>
+            <small class="sc-text-muted">@string.Format(Resources.Strings.Msg_TongFormat, tongSo) — <strong class="sc-text-primary">@string.Format(Resources.Strings.Msg_ChuaDocFormat, soChuaDoc)</strong></small>
         </div>
         <div class="btn-group">
-            <a href="@Url.Action("Index", new { loc = "tatca" })" class="btn btn-sm @(loc == "tatca" ? "btn-sc" : "btn-sc-outline")">Tất cả</a>
-            <a href="@Url.Action("Index", new { loc = "chuadoc" })" class="btn btn-sm @(loc == "chuadoc" ? "btn-sc" : "btn-sc-outline")">Chưa đọc (@soChuaDoc)</a>
-            <a href="@Url.Action("Index", new { loc = "dadoc" })" class="btn btn-sm @(loc == "dadoc" ? "btn-sc" : "btn-sc-outline")">Đã đọc</a>
+            <a href="@Url.Action("Index", new { loc = "tatca" })" class="btn btn-sm @(loc == "tatca" ? "btn-sc" : "btn-sc-outline")">@Resources.Strings.Common_TatCa</a>
+            <a href="@Url.Action("Index", new { loc = "chuadoc" })" class="btn btn-sm @(loc == "chuadoc" ? "btn-sc" : "btn-sc-outline")">@string.Format(Resources.Strings.Msg_LocChuaDocFormat, soChuaDoc)</a>
+            <a href="@Url.Action("Index", new { loc = "dadoc" })" class="btn btn-sm @(loc == "dadoc" ? "btn-sc" : "btn-sc-outline")">@Resources.Strings.Msg_DaDoc</a>
         </div>
     </div>
 
@@ -25,17 +25,17 @@
             <thead>
                 <tr>
                     <th style="width:60px">#</th>
-                    <th>Khách hàng</th>
-                    <th>Nội dung</th>
-                    <th style="width:150px">Ngày gửi</th>
-                    <th class="text-center" style="width:110px">Trạng thái</th>
-                    <th class="text-end" style="width:150px">Thao tác</th>
+                    <th>@Resources.Strings.Auth_KhachHang</th>
+                    <th>@Resources.Strings.Msg_NoiDung</th>
+                    <th style="width:150px">@Resources.Strings.Msg_NgayGui</th>
+                    <th class="text-center" style="width:110px">@Resources.Strings.Account_TrangThai</th>
+                    <th class="text-end" style="width:150px">@Resources.Strings.Admin_ThaoTac</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model.Count == 0)
                 {
-                    <tr><td colspan="6" class="text-center py-5 sc-text-muted"><i class="bi bi-inbox"></i> Không có tin nhắn nào.</td></tr>
+                    <tr><td colspan="6" class="text-center py-5 sc-text-muted"><i class="bi bi-inbox"></i> @Resources.Strings.Msg_KhongCo</td></tr>
                 }
                 else
                 {
@@ -56,32 +56,32 @@
                             <td class="text-center">
                                 @if (t.DaDoc)
                                 {
-                                    <span class="sc-badge badge-muted">Đã đọc</span>
+                                    <span class="sc-badge badge-muted">@Resources.Strings.Msg_DaDoc</span>
                                 }
                                 else
                                 {
-                                    <span class="sc-badge badge-info">Mới</span>
+                                    <span class="sc-badge badge-info">@Resources.Strings.Msg_Moi</span>
                                 }
                             </td>
                             <td class="text-end text-nowrap">
-                                <a href="@Url.Action("ChiTiet", new { id = t.MaLienLac })" class="btn btn-sm btn-sc-soft" title="Xem"><i class="bi bi-eye"></i></a>
+                                <a href="@Url.Action("ChiTiet", new { id = t.MaLienLac })" class="btn btn-sm btn-sc-soft" title="@Resources.Strings.Msg_Xem"><i class="bi bi-eye"></i></a>
                                 @using (Html.BeginForm("DanhDau", "QuanLyLienLac", FormMethod.Post, new { @class = "d-inline" }))
                                 {
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@t.MaLienLac" />
                                     <input type="hidden" name="daDoc" value="@(t.DaDoc ? "false" : "true")" />
                                     <input type="hidden" name="loc" value="@loc" />
-                                    <button type="submit" class="btn btn-sm btn-sc-soft" title="@(t.DaDoc ? "Đánh dấu chưa đọc" : "Đánh dấu đã đọc")">
+                                    <button type="submit" class="btn btn-sm btn-sc-soft" title="@(t.DaDoc ? Resources.Strings.Msg_DanhDauChuaDoc : Resources.Strings.Msg_DanhDauDaDoc)">
                                         <i class="bi @(t.DaDoc ? "bi-envelope" : "bi-envelope-open")"></i>
                                     </button>
                                 }
                                 @using (Html.BeginForm("Xoa", "QuanLyLienLac", FormMethod.Post,
-                                    new { @class = "d-inline", onsubmit = "return confirm('Xóa tin nhắn này? Không thể khôi phục.');" }))
+                                    new { @class = "d-inline can-xac-nhan", data_hoi = Resources.Strings.Msg_XacNhanXoa }))
                                 {
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@t.MaLienLac" />
                                     <input type="hidden" name="loc" value="@loc" />
-                                    <button type="submit" class="btn btn-sm btn-sc-outline" title="Xóa"><i class="bi bi-trash"></i></button>
+                                    <button type="submit" class="btn btn-sm btn-sc-outline" title="@Resources.Strings.Btn_Xoa"><i class="bi bi-trash"></i></button>
                                 }
                             </td>
                         </tr>

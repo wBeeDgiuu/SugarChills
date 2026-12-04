@@ -106,7 +106,7 @@
                             <i class="bi bi-lock me-1"></i>@Resources.Strings.Auth_MatKhau
                         </label>
                         <div class="sc-pass-wrap">
-                            @Html.PasswordFor(m => m.MatKhau, new { @class = "form-control", placeholder = "Nhập mật khẩu", id = "MatKhauInput", autocomplete = "current-password" })
+                            @Html.PasswordFor(m => m.MatKhau, new { @class = "form-control", placeholder = Resources.Strings.Acc_NhapMatKhau, id = "MatKhauInput", autocomplete = "current-password" })
                             <button type="button" class="sc-pass-toggle" id="togglePass">
                                 <i class="bi bi-eye" id="eyeIcon"></i>
                             </button>
@@ -130,7 +130,7 @@
                 }
 
                 <div class="sc-or-divider">
-                    <span>Ho&#7863;c ti&#7871;p t&#7909;c v&#7899;i</span>
+                    <span>@Resources.Strings.Acc_HoacTiepTuc</span>
                 </div>
 
                 <div class="d-flex flex-row gap-2 mb-4">

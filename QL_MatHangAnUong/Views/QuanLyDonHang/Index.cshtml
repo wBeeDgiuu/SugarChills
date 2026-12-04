@@ -79,7 +79,7 @@
                     <option value="Tất cả">@Resources.Strings.Common_TatCa</option>
                     @foreach (var tt in DonHang.CacTrangThai)
                     {
-                        <option value="@tt" selected="@(ttChon == tt)">@tt</option>
+                        <option value="@tt" selected="@(ttChon == tt)">@QL_MatHangAnUong.Helpers.Ngu.TrangThai(tt)</option>
                     }
                 </select>
             </div>
@@ -150,7 +150,7 @@
                             <td class="text-center">
                                 @if (dh.TrangThai == DonHang.HoanThanh || dh.TrangThai == DonHang.DaHuy)
                                 {
-                                    <span class="sc-badge @dh.CssTrangThai">@dh.TrangThai</span>
+                                    <span class="sc-badge @dh.CssTrangThai">@dh.TenTrangThai</span>
                                 }
                                 else
                                 {
@@ -162,7 +162,7 @@
                                                 onchange="this.form.submit()">
                                             @foreach (var tt in dh.TrangThaiCoTheChon)
                                             {
-                                                <option value="@tt" selected="@(dh.TrangThai == tt)">@tt</option>
+                                                <option value="@tt" selected="@(dh.TrangThai == tt)">@QL_MatHangAnUong.Helpers.Ngu.TrangThai(tt)</option>
                                             }
                                         </select>
                                     }

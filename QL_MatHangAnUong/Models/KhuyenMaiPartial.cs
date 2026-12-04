@@ -1,3 +1,4 @@
+using QL_MatHangAnUong.Helpers;
 using System;
 
 namespace QL_MatHangAnUong.Models
@@ -17,7 +18,7 @@ namespace QL_MatHangAnUong.Models
 
         /// <summary>Nhãn loại giảm dùng trong View.</summary>
         public string TenLoaiGiam =>
-            LoaiGiam == GiamPhiGiaoHang ? "Phí giao hàng" : "Tổng tiền";
+            LoaiGiam == GiamPhiGiaoHang ? Ngu.S("Cart_PhiGiaoHang") : Ngu.S("KM_TongTien");
 
         /// <summary>
         /// Tính số tiền được giảm.

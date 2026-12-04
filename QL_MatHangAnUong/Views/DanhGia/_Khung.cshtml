@@ -16,7 +16,7 @@
 </style>
 
 <div class="sc-panel mt-4" id="khungDanhGia">
-    <h4 class="mb-3"><i class="bi bi-chat-heart"></i> Đánh giá sản phẩm</h4>
+    <h4 class="mb-3"><i class="bi bi-chat-heart"></i> @Resources.Strings.Seller_DanhGiaSanPham</h4>
 
     <div class="row g-4 align-items-center mb-3">
         <div class="col-md-4 text-center">
@@ -29,7 +29,7 @@
                     else { <i class="bi bi-star"></i> }
                 }
             </div>
-            <div class="sc-text-muted small">@Model.Tong lượt đánh giá</div>
+            <div class="sc-text-muted small">@string.Format(Resources.Strings.Rv_LuotDanhGiaFormat, Model.Tong)</div>
         </div>
 
         <div class="col-md-8">
@@ -56,23 +56,23 @@
             <input type="hidden" name="maSP" value="@Model.MaSP" />
 
             <div class="mb-3">
-                <div class="sc-option-title">Chọn số sao</div>
+                <div class="sc-option-title">@Resources.Strings.Rv_ChonSoSao</div>
                 <div class="sc-rate-input">
                     @for (int s = 5; s >= 1; s--)
                     {
                         <input type="radio" name="soSao" id="soSao@(s)" value="@s" required />
-                        <label for="soSao@(s)" title="@s sao"><i class="bi bi-star-fill"></i></label>
+                        <label for="soSao@(s)" title="@string.Format(Resources.Strings.Rv_SoSaoFormat, s)"><i class="bi bi-star-fill"></i></label>
                     }
                 </div>
             </div>
 
             <div class="mb-3">
-                <div class="sc-option-title">Nhận xét (không bắt buộc)</div>
+                <div class="sc-option-title">@Resources.Strings.Rv_NhanXetKhongBatBuoc</div>
                 <textarea name="noiDung" class="form-control" rows="3" maxlength="500"
-                          placeholder="Món này thế nào? Chia sẻ để mọi người chọn món dễ hơn nhé..."></textarea>
+                          placeholder="@Resources.Strings.Rv_NhanXetPlaceholder"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-sc"><i class="bi bi-send"></i> Gửi đánh giá</button>
+            <button type="submit" class="btn btn-sc"><i class="bi bi-send"></i> @Resources.Strings.Rv_GuiDanhGia</button>
         }
     }
     else
@@ -81,9 +81,9 @@
             <i class="bi bi-info-circle"></i>
             <span>
                 @Model.LyDo
-                @if (Model.LyDo != null && Model.LyDo.StartsWith("Đăng nhập"))
+                @if (Model.CanDangNhap)
                 {
-                    <a href="@Url.Action("DangNhap", "TaiKhoan", new { returnUrl = Request.RawUrl })" class="fw-bold">Đăng nhập ngay</a>
+                    <a href="@Url.Action("DangNhap", "TaiKhoan", new { returnUrl = Request.RawUrl })" class="fw-bold">@Resources.Strings.Rv_DangNhapNgay</a>
                 }
             </span>
         </div>
@@ -100,7 +100,7 @@
                         <strong>@d.HoTen</strong>
                         @if (d.LaCuaToi)
                         {
-                            <span class="sc-badge badge-primary">Của bạn</span>
+                            <span class="sc-badge badge-primary">@Resources.Strings.Rv_CuaBan</span>
                         }
                         <span class="text-warning">
                             @for (int i = 1; i <= 5; i++)
@@ -120,6 +120,6 @@
     }
     else
     {
-        <div class="sc-text-muted text-center py-3">Chưa có đánh giá nào. Hãy là người đầu tiên!</div>
+        <div class="sc-text-muted text-center py-3">@Resources.Strings.Rv_ChuaCoLaDauTien</div>
     }
 </div>

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Web.Mvc;
+using System.Web.Routing;
 using QL_MatHangAnUong.Helpers;
 using QL_MatHangAnUong.Models;
 
@@ -28,6 +29,17 @@ namespace QL_MatHangAnUong.Controllers
 
         /// Mã ngôn ngữ đang hiển thị: "vi" (mặc định) hoặc "en" — đọc từ cookie "scNgonNgu".
         protected string NgonNguHienTai { get; private set; }
+
+        /// <summary>
+        /// Chạy trước khi đọc dữ liệu form, để thông báo kiểm tra dữ liệu đúng ngôn ngữ.
+        /// Chỉ đổi UICulture (chọn chuỗi); cách đọc số, ngày từ form giữ nguyên.
+        /// </summary>
+        protected override void Initialize(RequestContext requestContext)
+        {
+            base.Initialize(requestContext);
+            var cookie = requestContext.HttpContext.Request.Cookies["scNgonNgu"];
+            Thread.CurrentThread.CurrentUICulture = new CultureInfo(cookie != null && cookie.Value == "en" ? "en-US" : "vi-VN");
+        }
 
         protected override void OnActionExecuting(ActionExecutingContext filterContext)
         {
